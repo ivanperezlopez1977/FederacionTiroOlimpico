@@ -1,0 +1,108 @@
+﻿using FederacionTiroOlimpicoModelo;
+using Microsoft.EntityFrameworkCore;
+
+namespace FederacionTiroOlimpicoEntity
+{
+    public class FederacionTiroOlimpicoContexto : DbContext
+    {
+        /*
+         * add-migration CreateFederacionDB
+         * To undo this action, use Remove-Migration.
+         * update-database –verbose
+         */
+
+        public virtual DbSet<Deportista> Deportista { get; set; }
+        public virtual DbSet<Arbitro> Arbitro { get; set; }
+        public virtual DbSet<Inscripcion> Inscripcion { get; set; }
+        public virtual DbSet<Competicion> Competicion { get; set; }
+        public virtual DbSet<Modalidad> Modalidad { get; set; }
+        public virtual DbSet<Arbitraje> Arbitraje { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
+                optionsBuilder.UseSqlServer(@"Server=.\SQLExpress;Database=FederacionTiroOlimpicoDB;Trusted_Connection=True;");
+            }
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            #region Deportista
+            modelBuilder.Entity<Deportista>(x =>
+            {
+                x.ToTable("Deportistas");
+
+                x.HasKey(y => y.Id);
+                x.HasMany(y => y.Inscripciones);
+
+                x.Property(y => y.Nombre).IsRequired(true).HasMaxLength(50).IsUnicode(false);
+                x.Property(y => y.Apellidos).IsRequired(true).HasMaxLength(120).IsUnicode(false);
+                //x.Property(y => y.Categoria).IsRequired(true).HasDefaultValue("Senior");
+                x.Property(y => y.FechaAlta).IsRequired(true);
+            });
+            #endregion
+
+            #region Árbitro
+            modelBuilder.Entity<Arbitro>(x =>
+            {
+                x.ToTable("Arbitro");
+
+                x.HasKey(y => y.Id);
+            });
+            #endregion
+
+            #region Inscripción
+            modelBuilder.Entity<Inscripcion>(x =>
+            {
+                x.ToTable("Inscripciones");
+
+                x.HasKey(y => y.Id);
+
+                x.HasOne(y => y.Deportista).WithMany(y => y.Inscripciones).HasForeignKey(y => y.DeportistaId);
+                x.HasOne(y => y.Competicion).WithMany(y => y.Inscripciones).HasForeignKey(y => y.CompeticionId);
+            });
+            #endregion
+
+            #region Competición
+            modelBuilder.Entity<Competicion>(x =>
+            {
+                x.ToTable("Competiciones");
+
+                x.HasKey(y => y.Id);
+
+                x.Property(y => y.Observaciones).IsRequired(false).HasMaxLength(1000).IsUnicode(false);
+            });
+            #endregion
+
+            #region Modalidad
+            modelBuilder.Entity<Modalidad>(x =>
+            {
+                x.ToTable("Modalidades");
+
+                x.HasKey(y => y.Id);
+
+                x.Property(y => y.Nombre).IsRequired(true).HasMaxLength(120).IsUnicode(false);
+                x.Property(y => y.Observaciones).IsRequired(false).HasMaxLength(1000).IsUnicode(false);
+            });
+            #endregion
+
+            #region Arbitraje
+            modelBuilder.Entity<Arbitraje>(x =>
+            {
+                x.ToTable("Arbitrajes");
+
+                x.HasKey(y => new { y.CompeticionId, y.ArbitroId });
+
+                x.HasOne(y => y.Arbitro)
+                    .WithMany(y => y.Arbitrajes)
+                    .HasForeignKey(y => y.ArbitroId);
+                x.HasOne(y => y.Competicion)
+                    .WithMany(y => y.Arbitrajes)
+                    .HasForeignKey(y => y.CompeticionId);
+            });
+            #endregion
+        }
+    }
+}

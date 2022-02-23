@@ -1,0 +1,37 @@
+﻿namespace FederacionTiroOlimpicoModelo
+{
+    public class Modalidad
+    {
+        public int Id { get; set; }
+
+        /// <summary>
+        /// Nombre de la modalidad
+        /// </summary>
+        public string Nombre { get; set; }
+
+        /// <summary>
+        /// Observaciones
+        /// </summary>
+        public string? Observaciones { get; set; }
+
+        /// <summary>
+        /// Número de series
+        /// </summary>
+        public int? Series { get; set; }
+
+        /// <summary>
+        /// Número de disparos por serie
+        /// </summary>
+        public int? DisparosSerie { get; set; }
+
+        /// <summary>
+        /// Puntuación máxima
+        /// </summary>
+        public int? PuntuacionMaxima { get; set; }
+
+        /// <summary>
+        /// True si es una disciplina olímpica
+        /// </summary>
+        public bool? Olimpica { get; set; }
+    }
+}
