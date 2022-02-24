@@ -6,14 +6,14 @@ Console.WriteLine("Test para aplicación de ensayo");
 
 FederacionTiroOlimpicoContexto contexto = new FederacionTiroOlimpicoContexto();
 
-Deportista deportista = new Deportista()
+Integrante integrante = new Integrante()
 {
     Nombre = "Iván",
     Apellidos = "Pérez López",
     FechaAlta = DateTime.Now
 };
 
-contexto.Deportista.Add(deportista);
+contexto.Integrante.Add(integrante);
 contexto.SaveChanges();
 
 Console.WriteLine("Fin de la ejecución");

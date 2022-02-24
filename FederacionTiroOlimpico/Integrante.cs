@@ -1,9 +1,9 @@
-﻿namespace FederacionTiroOlimpico
+﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
-    /// Clase abstracta para el Federado
+    /// Clase para el socio integrante de la Federación
     /// </summary>
-    public abstract class Federado
+    public class Integrante
     {
         public int Id { get; set; }
 
@@ -31,5 +31,9 @@
         /// Fotografía del federado
         /// </summary>
         public byte[]? Foto { get; set; }
+
+        public Deportista Deportista { get; set; }
+
+        public Arbitro Arbitro { get; set; }
     }
 }

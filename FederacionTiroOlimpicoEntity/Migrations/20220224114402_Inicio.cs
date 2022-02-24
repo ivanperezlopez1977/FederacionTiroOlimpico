@@ -5,36 +5,16 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace FederacionTiroOlimpicoEntity.Migrations
 {
-    public partial class CreateFederacionDB : Migration
+    public partial class Inicio : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Arbitro",
+                name: "Integrantes",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    AltaArbitro = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Internacional = table.Column<bool>(type: "bit", nullable: false),
-                    Nombre = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Apellidos = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FechaAlta = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    FechaBaja = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    Foto = table.Column<byte[]>(type: "varbinary(max)", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Arbitro", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Deportistas",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Categoria = table.Column<int>(type: "int", nullable: false),
                     Nombre = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: false),
                     Apellidos = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false),
                     FechaAlta = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -43,7 +23,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Deportistas", x => x.Id);
+                    table.PrimaryKey("PK_Integrantes", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -62,6 +42,47 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Modalidades", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Arbitro",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    AltaArbitro = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Internacional = table.Column<bool>(type: "bit", nullable: false),
+                    IntegranteId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Arbitro", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Arbitro_Integrantes_IntegranteId",
+                        column: x => x.IntegranteId,
+                        principalTable: "Integrantes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Deportistas",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Categoria = table.Column<int>(type: "int", nullable: false),
+                    IntegranteId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Deportistas", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Deportistas_Integrantes_IntegranteId",
+                        column: x => x.IntegranteId,
+                        principalTable: "Integrantes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -146,9 +167,21 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 column: "ArbitroId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Arbitro_IntegranteId",
+                table: "Arbitro",
+                column: "IntegranteId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Competiciones_ModalidadId",
                 table: "Competiciones",
                 column: "ModalidadId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Deportistas_IntegranteId",
+                table: "Deportistas",
+                column: "IntegranteId",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Inscripciones_CompeticionId",
@@ -180,6 +213,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
             migrationBuilder.DropTable(
                 name: "Modalidades");
+
+            migrationBuilder.DropTable(
+                name: "Integrantes");
         }
     }
 }

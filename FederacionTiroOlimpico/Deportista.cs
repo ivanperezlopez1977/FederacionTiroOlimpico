@@ -1,12 +1,12 @@
-﻿using FederacionTiroOlimpico;
-
-namespace FederacionTiroOlimpicoModelo
+﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Deportista de la Federación
     /// </summary>
-    public class Deportista : Federado
+    public class Deportista
     {
+        public int Id { get; set; }
+
         public enum CategoriaDeportiva { Junior, Senior, Veterano }
         /// <summary>
         /// Categría deportiva del Federado
@@ -17,5 +17,9 @@ namespace FederacionTiroOlimpicoModelo
         /// Inscripciones del deportista en competiciones
         /// </summary>
         public ICollection<Inscripcion> Inscripciones { get; set; }
+
+        public int IntegranteId { get; set; }
+
+        public Integrante Integrante { get; set; }
     }
 }

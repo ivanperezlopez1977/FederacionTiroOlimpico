@@ -1,8 +1,4 @@
-﻿using FederacionTiroOlimpico;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-
-namespace FederacionTiroOlimpicoModelo
+﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Inscripción de un deportista para una tirada

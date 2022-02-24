@@ -1,12 +1,12 @@
-﻿using FederacionTiroOlimpico;
-
-namespace FederacionTiroOlimpicoModelo
+﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Árbitro de competiciones
     /// </summary>
-    public class Arbitro : Federado
+    public class Arbitro
     {
+        public int Id { get; set; }
+
         /// <summary>
         /// Fecha de alta como árbitro
         /// </summary>
@@ -16,6 +16,16 @@ namespace FederacionTiroOlimpicoModelo
         /// True si es árbitro internacional
         /// </summary>
         public bool Internacional { get; set; }
+
+        /// <summary>
+        /// Clave foránea de Integrante
+        /// </summary>
+        public int IntegranteId { get; set; }
+
+        /// <summary>
+        /// Integrante de la federacíón
+        /// </summary>
+        public Integrante Integrante { get; set; }
 
         /// <summary>
         /// Lista con arbitrajes

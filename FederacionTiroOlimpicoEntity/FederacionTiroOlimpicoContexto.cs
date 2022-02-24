@@ -17,6 +17,7 @@ namespace FederacionTiroOlimpicoEntity
         public virtual DbSet<Competicion> Competicion { get; set; }
         public virtual DbSet<Modalidad> Modalidad { get; set; }
         public virtual DbSet<Arbitraje> Arbitraje { get; set; }
+        public virtual DbSet<Integrante> Integrante { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -29,13 +30,15 @@ namespace FederacionTiroOlimpicoEntity
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            #region Deportista
-            modelBuilder.Entity<Deportista>(x =>
+            #region Integrante
+            modelBuilder.Entity<Integrante>(x =>
             {
-                x.ToTable("Deportistas");
+                x.ToTable("Integrantes");
 
                 x.HasKey(y => y.Id);
-                x.HasMany(y => y.Inscripciones);
+
+                x.HasOne<Deportista>(y => y.Deportista).WithOne(y => y.Integrante).HasForeignKey<Deportista>(y => y.IntegranteId);
+                x.HasOne<Arbitro>(y => y.Arbitro).WithOne(y => y.Integrante).HasForeignKey<Arbitro>(y => y.IntegranteId);
 
                 x.Property(y => y.Nombre).IsRequired(true).HasMaxLength(50).IsUnicode(false);
                 x.Property(y => y.Apellidos).IsRequired(true).HasMaxLength(120).IsUnicode(false);
@@ -44,10 +47,20 @@ namespace FederacionTiroOlimpicoEntity
             });
             #endregion
 
+            #region Deportista
+            modelBuilder.Entity<Deportista>(x =>
+            {
+                x.ToTable("Deportistas");
+
+                x.HasKey(y => y.Id);
+                x.HasMany(y => y.Inscripciones);
+            });
+            #endregion
+
             #region Árbitro
             modelBuilder.Entity<Arbitro>(x =>
             {
-                x.ToTable("Arbitro");
+                x.ToTable("Arbitros");
 
                 x.HasKey(y => y.Id);
             });

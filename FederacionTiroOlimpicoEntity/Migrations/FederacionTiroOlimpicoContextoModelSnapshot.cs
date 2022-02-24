@@ -48,27 +48,16 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.Property<DateTime>("AltaArbitro")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Apellidos")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("FechaAlta")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("FechaBaja")
-                        .HasColumnType("datetime2");
-
-                    b.Property<byte[]>("Foto")
-                        .HasColumnType("varbinary(max)");
+                    b.Property<int>("IntegranteId")
+                        .HasColumnType("int");
 
                     b.Property<bool>("Internacional")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("IntegranteId")
+                        .IsUnique();
 
                     b.ToTable("Arbitro", (string)null);
                 });
@@ -113,31 +102,16 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
-                    b.Property<string>("Apellidos")
-                        .IsRequired()
-                        .HasMaxLength(120)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(120)");
-
                     b.Property<int>("Categoria")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("FechaAlta")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("FechaBaja")
-                        .HasColumnType("datetime2");
-
-                    b.Property<byte[]>("Foto")
-                        .HasColumnType("varbinary(max)");
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
+                    b.Property<int>("IntegranteId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IntegranteId")
+                        .IsUnique();
 
                     b.ToTable("Deportistas", (string)null);
                 });
@@ -172,6 +146,40 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.HasIndex("DeportistaId");
 
                     b.ToTable("Inscripciones", (string)null);
+                });
+
+            modelBuilder.Entity("FederacionTiroOlimpicoModelo.Integrante", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("Apellidos")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(120)");
+
+                    b.Property<DateTime>("FechaAlta")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaBaja")
+                        .HasColumnType("datetime2");
+
+                    b.Property<byte[]>("Foto")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Integrantes", (string)null);
                 });
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Modalidad", b =>
@@ -229,6 +237,17 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.Navigation("Competicion");
                 });
 
+            modelBuilder.Entity("FederacionTiroOlimpicoModelo.Arbitro", b =>
+                {
+                    b.HasOne("FederacionTiroOlimpicoModelo.Integrante", "Integrante")
+                        .WithOne("Arbitro")
+                        .HasForeignKey("FederacionTiroOlimpicoModelo.Arbitro", "IntegranteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Integrante");
+                });
+
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Competicion", b =>
                 {
                     b.HasOne("FederacionTiroOlimpicoModelo.Modalidad", "Modalidad")
@@ -238,6 +257,17 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .IsRequired();
 
                     b.Navigation("Modalidad");
+                });
+
+            modelBuilder.Entity("FederacionTiroOlimpicoModelo.Deportista", b =>
+                {
+                    b.HasOne("FederacionTiroOlimpicoModelo.Integrante", "Integrante")
+                        .WithOne("Deportista")
+                        .HasForeignKey("FederacionTiroOlimpicoModelo.Deportista", "IntegranteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Integrante");
                 });
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Inscripcion", b =>
@@ -274,6 +304,15 @@ namespace FederacionTiroOlimpicoEntity.Migrations
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Deportista", b =>
                 {
                     b.Navigation("Inscripciones");
+                });
+
+            modelBuilder.Entity("FederacionTiroOlimpicoModelo.Integrante", b =>
+                {
+                    b.Navigation("Arbitro")
+                        .IsRequired();
+
+                    b.Navigation("Deportista")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
