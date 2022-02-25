@@ -42,7 +42,7 @@ namespace FederacionTiroOlimpicoEntity
 
                 x.Property(y => y.Nombre).IsRequired(true).HasMaxLength(50).IsUnicode(false);
                 x.Property(y => y.Apellidos).IsRequired(true).HasMaxLength(120).IsUnicode(false);
-                //x.Property(y => y.Categoria).IsRequired(true).HasDefaultValue("Senior");
+                x.Property(y => y.Email).IsRequired(false).HasMaxLength(200).IsUnicode(false);
                 x.Property(y => y.FechaAlta).IsRequired(true);
             });
             #endregion

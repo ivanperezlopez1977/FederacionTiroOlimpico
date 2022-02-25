@@ -32,6 +32,11 @@
         /// </summary>
         public byte[]? Foto { get; set; }
 
+        /// <summary>
+        /// Correo electrónico del socio federado
+        /// </summary>
+        public string Email { get; set; }
+
         public Deportista Deportista { get; set; }
 
         public Arbitro Arbitro { get; set; }

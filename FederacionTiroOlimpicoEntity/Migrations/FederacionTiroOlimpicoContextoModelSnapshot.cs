@@ -59,7 +59,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.HasIndex("IntegranteId")
                         .IsUnique();
 
-                    b.ToTable("Arbitro", (string)null);
+                    b.ToTable("Arbitros", (string)null);
                 });
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Competicion", b =>
@@ -161,6 +161,10 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasMaxLength(120)
                         .IsUnicode(false)
                         .HasColumnType("varchar(120)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("FechaAlta")
                         .HasColumnType("datetime2");
