@@ -1,29 +1,176 @@
 ﻿// See https://aka.ms/new-console-template for more information
+
+
+
 using FederacionTiroOlimpicoEntity;
 using FederacionTiroOlimpicoModelo;
+using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Linq;
 
-Console.WriteLine("Test para aplicación de ensayo");
+ConsoleKeyInfo key;
 
 FederacionTiroOlimpicoContexto contexto = new FederacionTiroOlimpicoContexto();
 
-Integrante? integrante = null;
-
-if (!contexto.Integrante.Any(x => x.Nombre.Contains("Iván")))
+do
 {
-    integrante = new Integrante()
+    Console.Clear();
+    Console.WriteLine("Aplicación de test\n");
+    Console.WriteLine("Inserte la opción de menú que desee: ");
+    Console.WriteLine("1 - Insertar valores en las tablas.");
+    Console.WriteLine("2 - Truncar las tablas");
+    Console.WriteLine("Escape - Salir de la ejecución (pulse dos veces para cerrar la ventana)");
+
+    key = Console.ReadKey();
+    Console.Write('\n');
+
+    switch (key.KeyChar)
     {
-        Nombre = "Iván",
-        Apellidos = "Pérez López",
-        FechaAlta = DateTime.Now
-    };
-
-    contexto.Integrante.Add(integrante);
-    contexto.SaveChanges();
+        case '1':
+            InsertarValores();
+            break;
+        case '2':
+            TruncarValores();
+            break;
+    }
 }
+while (key.Key != ConsoleKey.Escape);
 
-if ((integrante = contexto.Integrante.FirstOrDefault(x => x.Nombre == "Iván")) != null)
+/// <summary>
+/// Inserta valores creados aleatoriamente para pruebas
+/// </summary>
+void InsertarValores()
 {
-    Console.WriteLine($"{integrante.Nombre} {integrante.Apellidos}");
+    Random random = new Random();
+
+    JObject json = JObject.Parse(File.ReadAllText(".\\ValoresTablas\\DatosDePrueba.json"));
+
+    var integrantes = json["integrantes"].ToList();
+
+    foreach (var i in integrantes)
+    {
+        Integrante integrante = i.ToObject<Integrante>();
+        integrante.FechaAlta = DateTime.Now;
+
+        if (!contexto.Integrante.Any(x => x.Nombre == integrante.Nombre && x.Apellidos == integrante.Apellidos))
+        {
+            _ = contexto.Integrante.Add(integrante);
+        }
+    }
+
+    var modalidades = json["modalidades"].ToList();
+
+    foreach (var m in modalidades)
+    {
+        Modalidad modalidad = m.ToObject<Modalidad>();
+
+        if (!contexto.Modalidad.Any(x => x.Nombre == modalidad.Nombre))
+        {
+            contexto.Modalidad.Add(modalidad);
+        }
+    }
+
+    List<int> idIntegrantes = contexto.Integrante.Select(x => x.Id).ToList();
+
+    //Deportistas
+    foreach (var i in idIntegrantes)
+    {
+        Deportista deportista = new Deportista
+        {
+            IntegranteId = i,
+            Categoria = Deportista.CategoriaDeportiva.Senior
+        };
+
+        contexto.Add(deportista);
+    }
+
+    //Árbitros
+    if (!contexto.Arbitro.Any())
+    {
+        for (int i = 0; i < idIntegrantes.Count / 3; i++)
+        {
+            Arbitro arbitro = new Arbitro
+            {
+                IntegranteId = idIntegrantes[random.Next(0, idIntegrantes.Count - 1)],
+                AltaArbitro = DateTime.Now,
+                Internacional = Convert.ToBoolean(random.Next(0, 1))
+            };
+
+            contexto.Arbitro.Add(arbitro);
+        }
+    }
+
+    //Competiciones
+    if (!contexto.Competicion.Any())
+    {
+        List<int> idModalidades = contexto.Modalidad.Select(x => x.Id).ToList();
+
+        int numeroCompeticiones = random.Next(20, 70);
+
+        for (int i = 0; i < numeroCompeticiones; i++)
+        {
+            Competicion competicion = new Competicion
+            {
+                Fecha = DateTime.Now.AddDays(random.Next(5, 30)),
+                Tipo = Competicion.TipoCompeticiones.Preparatoria,
+                ModalidadId = idModalidades[random.Next(0, idModalidades.Count - 1)]
+            };
+
+            contexto.Competicion.Add(competicion);
+        }
+
+        if (!contexto.Inscripcion.Any())
+        {
+            List<int> idCompeticiones = contexto.Competicion.Select(x => x.Id).ToList();
+            List<int> idDeportista = contexto.Deportista.Select(x => x.Id).ToList();
+
+            for (int i = 0; i < idIntegrantes.Count * 3; i++)
+            {
+                Inscripcion inscripcion = new Inscripcion
+                {
+                    CompeticionId = idCompeticiones[random.Next(0, idCompeticiones.Count - 1)],
+                    DeportistaId = idDeportista[random.Next(0, idDeportista.Count - 1)],
+                    Fecha = DateTime.Now
+                };
+
+                contexto.Inscripcion.Add(inscripcion);
+            }
+
+            //if(!contexto.Arbitraje.Any())
+            //{
+            //    List<int> idArbitro = contexto.Arbitro.Select(x => x.Id).ToList();
+
+            //    for (int i = 0; i < idCompeticiones.Count; i++)
+            //    {
+            //        Arbitraje  arbitraje = new Arbitraje
+            //        {
+            //            CompeticionId=idCompeticiones[i],
+
+            //        }
+            //    }
+            //}
+        }
+    }
+
+    _ = contexto.SaveChanges();
+
+    Console.WriteLine("Datos insertados. Presione cualquier tecla para continuar...");
+    Console.ReadKey();
 }
 
-Console.WriteLine("Fin de la ejecución");
+/// <summary>
+/// Borra los datos de todas las tablas
+/// </summary>
+void TruncarValores()
+{
+    Console.WriteLine("¿Desea continuar (S/N)?");
+    key = Console.ReadKey();
+
+    if (key.KeyChar == 'S' || key.KeyChar == 's')
+    {
+        contexto.Database.ExecuteSqlRaw("truncate table arbitros");
+        contexto.Database.ExecuteSqlRaw("truncate table modalidades");
+        contexto.Database.ExecuteSqlRaw("truncate table integrantes");
+
+        Console.WriteLine("Datos borrados");
+    }
+}
