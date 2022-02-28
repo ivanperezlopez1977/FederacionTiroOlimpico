@@ -134,7 +134,9 @@ void InsertarValores()
                 {
                     CompeticionId = Math.Abs(idCompeticiones[random.Next(idCompeticiones.Count - 1)]),
                     DeportistaId = Math.Abs(idDeportista[random.Next(idDeportista.Count - 1)]),
-                    Fecha = DateTime.Now
+                    Fecha = DateTime.Now,
+                    Puesto = random.Next(20),
+                    Tanda = random.Next(3)
                 };
 
                 _ = contexto.Inscripcion.Add(inscripcion);
@@ -156,8 +158,6 @@ void InsertarValores()
             //}
         }
     }
-
-
 
     Console.WriteLine("Datos insertados. Presione cualquier tecla para continuar...");
     Console.ReadKey();
