@@ -56,6 +56,7 @@ void InsertarValores()
             _ = contexto.Integrante.Add(integrante);
         }
     }
+    _ = contexto.SaveChanges();
 
     var modalidades = json["modalidades"].ToList();
 
@@ -68,6 +69,7 @@ void InsertarValores()
             contexto.Modalidad.Add(modalidad);
         }
     }
+    _ = contexto.SaveChanges();
 
     List<int> idIntegrantes = contexto.Integrante.Select(x => x.Id).ToList();
 
@@ -80,8 +82,9 @@ void InsertarValores()
             Categoria = Deportista.CategoriaDeportiva.Senior
         };
 
-        contexto.Add(deportista);
+        _ = contexto.Add(deportista);
     }
+    _ = contexto.SaveChanges();
 
     //Árbitros
     if (!contexto.Arbitro.Any())
@@ -95,9 +98,10 @@ void InsertarValores()
                 Internacional = Convert.ToBoolean(random.Next(0, 1))
             };
 
-            contexto.Arbitro.Add(arbitro);
+            _ = contexto.Arbitro.Add(arbitro);
         }
     }
+    _ = contexto.SaveChanges();
 
     //Competiciones
     if (!contexto.Competicion.Any())
@@ -115,8 +119,9 @@ void InsertarValores()
                 ModalidadId = idModalidades[random.Next(0, idModalidades.Count - 1)]
             };
 
-            contexto.Competicion.Add(competicion);
+            _ = contexto.Competicion.Add(competicion);
         }
+        _ = contexto.SaveChanges();
 
         if (!contexto.Inscripcion.Any())
         {
@@ -127,13 +132,14 @@ void InsertarValores()
             {
                 Inscripcion inscripcion = new Inscripcion
                 {
-                    CompeticionId = idCompeticiones[random.Next(0, idCompeticiones.Count - 1)],
-                    DeportistaId = idDeportista[random.Next(0, idDeportista.Count - 1)],
+                    CompeticionId = Math.Abs(idCompeticiones[random.Next(idCompeticiones.Count - 1)]),
+                    DeportistaId = Math.Abs(idDeportista[random.Next(idDeportista.Count - 1)]),
                     Fecha = DateTime.Now
                 };
 
-                contexto.Inscripcion.Add(inscripcion);
+                _ = contexto.Inscripcion.Add(inscripcion);
             }
+            _ = contexto.SaveChanges();
 
             //if(!contexto.Arbitraje.Any())
             //{
@@ -151,7 +157,7 @@ void InsertarValores()
         }
     }
 
-    _ = contexto.SaveChanges();
+
 
     Console.WriteLine("Datos insertados. Presione cualquier tecla para continuar...");
     Console.ReadKey();
