@@ -3,11 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.1.32210.238
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoModelo", "FederacionTiroOlimpico\FederacionTiroOlimpicoModelo.csproj", "{34E1590C-DD7B-4EA7-88BE-BC12356D8E4D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FederacionTiroOlimpicoModelo", "FederacionTiroOlimpico\FederacionTiroOlimpicoModelo.csproj", "{34E1590C-DD7B-4EA7-88BE-BC12356D8E4D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoEntity", "FederacionTiroOlimpicoEntity\FederacionTiroOlimpicoEntity.csproj", "{9CDB6B0F-763C-4654-99DD-5D9CA5F4B2BA}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FederacionTiroOlimpicoEntity", "FederacionTiroOlimpicoEntity\FederacionTiroOlimpicoEntity.csproj", "{9CDB6B0F-763C-4654-99DD-5D9CA5F4B2BA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoTest", "FederacionTiroOlimpicoTest\FederacionTiroOlimpicoTest.csproj", "{7B21F565-DD1D-4C62-AF56-33113F0907C5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FederacionTiroOlimpicoTest", "FederacionTiroOlimpicoTest\FederacionTiroOlimpicoTest.csproj", "{7B21F565-DD1D-4C62-AF56-33113F0907C5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoConsultasLectura", "FederacionTiroOlimpicoConsultasLectura\FederacionTiroOlimpicoConsultasLectura.csproj", "{89F6DD64-9DEB-4132-B8FA-D9BC3DA36F13}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoConsultasEscritura", "FederacionTiroOlimpicoConsultasEscritura\FederacionTiroOlimpicoConsultasEscritura.csproj", "{1667CCD2-F071-459E-9A05-151001E9D8BE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +31,14 @@ Global
 		{7B21F565-DD1D-4C62-AF56-33113F0907C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7B21F565-DD1D-4C62-AF56-33113F0907C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7B21F565-DD1D-4C62-AF56-33113F0907C5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{89F6DD64-9DEB-4132-B8FA-D9BC3DA36F13}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89F6DD64-9DEB-4132-B8FA-D9BC3DA36F13}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89F6DD64-9DEB-4132-B8FA-D9BC3DA36F13}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89F6DD64-9DEB-4132-B8FA-D9BC3DA36F13}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1667CCD2-F071-459E-9A05-151001E9D8BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1667CCD2-F071-459E-9A05-151001E9D8BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1667CCD2-F071-459E-9A05-151001E9D8BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1667CCD2-F071-459E-9A05-151001E9D8BE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
