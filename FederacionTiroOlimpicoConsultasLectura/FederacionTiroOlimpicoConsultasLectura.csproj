@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\FederacionTiroOlimpicoEntity\FederacionTiroOlimpicoEntity.csproj" />
+    <ProjectReference Include="..\FederacionTiroOlimpico\FederacionTiroOlimpicoModelo.csproj" />
+  </ItemGroup>
+
 </Project>

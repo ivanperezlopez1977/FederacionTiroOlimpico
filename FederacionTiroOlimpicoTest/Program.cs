@@ -1,7 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
-
-
+using FederacionTiroOlimpicoConsultasLectura;
 using FederacionTiroOlimpicoEntity;
 using FederacionTiroOlimpicoModelo;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +17,7 @@ do
     Console.WriteLine("Inserte la opción de menú que desee: ");
     Console.WriteLine("1 - Insertar valores en las tablas.");
     Console.WriteLine("2 - Truncar las tablas");
+    Console.WriteLine("3 - Seleccionar lista de integrantes");
     Console.WriteLine("Escape - Salir de la ejecución (pulse dos veces para cerrar la ventana)");
 
     key = Console.ReadKey();
@@ -30,6 +30,9 @@ do
             break;
         case '2':
             TruncarValores();
+            break;
+        case '3':
+            SeleccionarIntegrantes();
             break;
     }
 }
@@ -51,9 +54,9 @@ void InsertarValores()
         Integrante integrante = i.ToObject<Integrante>();
         integrante.FechaAlta = DateTime.Now;
 
-        if (!contexto.Integrante.Any(x => x.Nombre == integrante.Nombre && x.Apellidos == integrante.Apellidos))
+        if (!contexto.IntegranteDB.Any(x => x.Nombre == integrante.Nombre && x.Apellidos == integrante.Apellidos))
         {
-            _ = contexto.Integrante.Add(integrante);
+            _ = contexto.IntegranteDB.Add(integrante);
         }
     }
     _ = contexto.SaveChanges();
@@ -71,7 +74,7 @@ void InsertarValores()
     }
     _ = contexto.SaveChanges();
 
-    List<int> idIntegrantes = contexto.Integrante.Select(x => x.Id).ToList();
+    List<int> idIntegrantes = contexto.IntegranteDB.Select(x => x.Id).ToList();
 
     //Deportistas
     foreach (var i in idIntegrantes)
@@ -179,4 +182,21 @@ void TruncarValores()
 
         Console.WriteLine("Datos borrados");
     }
+}
+
+/// <summary
+/// Ejemplo de lista
+/// </summary>
+void SeleccionarIntegrantes()
+{
+    IntegrantesLista lista = new IntegrantesLista();
+
+    List<Integrante> integrantes = lista.listaIntegrantes();
+
+    foreach (Integrante integrante in integrantes)
+    {
+        Console.WriteLine(integrante.Nombre);
+    }
+
+    Console.ReadKey();
 }

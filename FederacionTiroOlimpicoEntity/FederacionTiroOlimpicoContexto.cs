@@ -17,7 +17,7 @@ namespace FederacionTiroOlimpicoEntity
         public virtual DbSet<Competicion> Competicion { get; set; }
         public virtual DbSet<Modalidad> Modalidad { get; set; }
         public virtual DbSet<Arbitraje> Arbitraje { get; set; }
-        public virtual DbSet<Integrante> Integrante { get; set; }
+        public virtual DbSet<Integrante> IntegranteDB { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
