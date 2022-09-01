@@ -11,12 +11,12 @@ namespace FederacionTiroOlimpicoEntity
          * update-database –verbose
          */
 
-        public virtual DbSet<Deportista> Deportista { get; set; }
-        public virtual DbSet<Arbitro> Arbitro { get; set; }
-        public virtual DbSet<Inscripcion> Inscripcion { get; set; }
-        public virtual DbSet<Competicion> Competicion { get; set; }
-        public virtual DbSet<Modalidad> Modalidad { get; set; }
-        public virtual DbSet<Arbitraje> Arbitraje { get; set; }
+        public virtual DbSet<Deportista> DeportistaDB { get; set; }
+        public virtual DbSet<Arbitro> ArbitroDB { get; set; }
+        public virtual DbSet<Inscripcion> InscripcionDB { get; set; }
+        public virtual DbSet<Competicion> CompeticionDB { get; set; }
+        public virtual DbSet<Modalidad> ModalidadDB { get; set; }
+        public virtual DbSet<Arbitraje> ArbitrajeDB { get; set; }
         public virtual DbSet<Integrante> IntegranteDB { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

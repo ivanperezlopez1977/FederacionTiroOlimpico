@@ -20,7 +20,7 @@ namespace FederacionTiroOlimpicoConsultasEscritura
             {
                 arbitro.AltaArbitro = DateTime.Now;
 
-                contexto.Arbitro.Add(arbitro);
+                contexto.ArbitroDB.Add(arbitro);
                 contexto.SaveChanges();
             }
             else
@@ -44,14 +44,14 @@ namespace FederacionTiroOlimpicoConsultasEscritura
         /// <param name="Id"></param>
         public void Elimina(int Id)
         {
-            Arbitro arbitro = contexto.Arbitro.SingleOrDefault(x => x.Id == Id);
+            Arbitro arbitro = contexto.ArbitroDB.SingleOrDefault(x => x.Id == Id);
 
             if (arbitro == null)
                 throw new ArgumentNullException(nameof(arbitro));
 
             if (arbitro != null && !arbitro.Arbitrajes.Any())
             {
-                contexto.Arbitro.Remove(arbitro);
+                contexto.ArbitroDB.Remove(arbitro);
             }
             else
             {
@@ -65,7 +65,7 @@ namespace FederacionTiroOlimpicoConsultasEscritura
         /// <param name="arbitro">Árbitro de la federación</param>
         public void Actualiza(Arbitro arbitro)
         {
-            Arbitro arbitroOld = contexto.Arbitro.SingleOrDefault(x => x == arbitro);
+            Arbitro arbitroOld = contexto.ArbitroDB.SingleOrDefault(x => x == arbitro);
             if (arbitroOld != null)
             {
                 arbitroOld = arbitro;

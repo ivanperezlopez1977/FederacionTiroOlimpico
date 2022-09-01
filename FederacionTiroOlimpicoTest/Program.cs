@@ -67,9 +67,9 @@ void InsertarValores()
     {
         Modalidad modalidad = m.ToObject<Modalidad>();
 
-        if (!contexto.Modalidad.Any(x => x.Nombre == modalidad.Nombre))
+        if (!contexto.ModalidadDB.Any(x => x.Nombre == modalidad.Nombre))
         {
-            contexto.Modalidad.Add(modalidad);
+            contexto.ModalidadDB.Add(modalidad);
         }
     }
     _ = contexto.SaveChanges();
@@ -90,7 +90,7 @@ void InsertarValores()
     _ = contexto.SaveChanges();
 
     //Árbitros
-    if (!contexto.Arbitro.Any())
+    if (!contexto.ArbitroDB.Any())
     {
         for (int i = 0; i < idIntegrantes.Count / 3; i++)
         {
@@ -101,15 +101,15 @@ void InsertarValores()
                 Internacional = Convert.ToBoolean(random.Next(0, 1))
             };
 
-            _ = contexto.Arbitro.Add(arbitro);
+            _ = contexto.ArbitroDB.Add(arbitro);
         }
     }
     _ = contexto.SaveChanges();
 
     //Competiciones
-    if (!contexto.Competicion.Any())
+    if (!contexto.CompeticionDB.Any())
     {
-        List<int> idModalidades = contexto.Modalidad.Select(x => x.Id).ToList();
+        List<int> idModalidades = contexto.ModalidadDB.Select(x => x.Id).ToList();
 
         int numeroCompeticiones = random.Next(20, 70);
 
@@ -122,14 +122,14 @@ void InsertarValores()
                 ModalidadId = idModalidades[random.Next(0, idModalidades.Count - 1)]
             };
 
-            _ = contexto.Competicion.Add(competicion);
+            _ = contexto.CompeticionDB.Add(competicion);
         }
         _ = contexto.SaveChanges();
 
-        if (!contexto.Inscripcion.Any())
+        if (!contexto.InscripcionDB.Any())
         {
-            List<int> idCompeticiones = contexto.Competicion.Select(x => x.Id).ToList();
-            List<int> idDeportista = contexto.Deportista.Select(x => x.Id).ToList();
+            List<int> idCompeticiones = contexto.CompeticionDB.Select(x => x.Id).ToList();
+            List<int> idDeportista = contexto.DeportistaDB.Select(x => x.Id).ToList();
 
             for (int i = 0; i < idIntegrantes.Count * 3; i++)
             {
@@ -142,7 +142,7 @@ void InsertarValores()
                     Tanda = random.Next(3)
                 };
 
-                _ = contexto.Inscripcion.Add(inscripcion);
+                _ = contexto.InscripcionDB.Add(inscripcion);
             }
             _ = contexto.SaveChanges();
 
