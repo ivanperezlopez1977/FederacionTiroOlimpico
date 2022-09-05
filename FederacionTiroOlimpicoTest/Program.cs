@@ -189,9 +189,9 @@ void TruncarValores()
 /// </summary>
 void SeleccionarIntegrantes()
 {
-    IntegrantesLista lista = new IntegrantesLista();
+    IntegrantesLectura lista = new IntegrantesLectura();
 
-    List<Integrante> integrantes = lista.listaIntegrantes();
+    List<Integrante> integrantes = lista.listaIntegrantes().ToList();
 
     foreach (Integrante integrante in integrantes)
     {

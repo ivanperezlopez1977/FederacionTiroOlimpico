@@ -1,0 +1,45 @@
+﻿using FederacionTiroOlimpicoConsultasLectura;
+using FederacionTiroOlimpicoModelo;
+using Microsoft.AspNetCore.Mvc;
+
+// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+namespace FederacionTiroOlimpicoAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class IntegrantesController : ControllerBase
+    {
+        // GET: api/<IntegrantesController>
+        [HttpGet]
+        public IEnumerable<Integrante>? Get()
+        {
+            return new IntegrantesLectura().listaIntegrantes();
+        }
+
+        // GET api/<IntegrantesController>/5
+        [HttpGet("{id}")]
+        public Integrante? Get(int id)
+        {
+            return new IntegrantesLectura().listaIntegrantes(id);
+        }
+
+        // POST api/<IntegrantesController>
+        [HttpPost]
+        public void Post([FromBody] string value)
+        {
+        }
+
+        // PUT api/<IntegrantesController>/5
+        [HttpPut("{id}")]
+        public void Put(int id, [FromBody] string value)
+        {
+        }
+
+        // DELETE api/<IntegrantesController>/5
+        [HttpDelete("{id}")]
+        public void Delete(int id)
+        {
+        }
+    }
+}
