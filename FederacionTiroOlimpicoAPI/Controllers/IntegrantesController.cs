@@ -29,14 +29,26 @@ namespace FederacionTiroOlimpicoAPI.Controllers
         [HttpPost]
         public void Post([FromBody] Integrante value)
         {
+            if (value == null)
+            {
+                BadRequest();
+            }
+
             new IntegranteEscritura().Inserta(value);
+
+            Ok(value);
         }
 
         // PUT api/<IntegrantesController>/5
         [HttpPut("{id}")]
         public void Put(int id, [FromBody] Integrante value)
         {
+            if (value == null)
+            {
+                BadRequest();
+            }
 
+            new IntegranteEscritura().Actualiza(value);
         }
 
         // DELETE api/<IntegrantesController>/5

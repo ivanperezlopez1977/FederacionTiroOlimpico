@@ -38,6 +38,7 @@ namespace FederacionTiroOlimpicoConsultasEscritura
         public void Actualiza(Integrante integrante)
         {
             Integrante? integranteOld = contexto.IntegranteDB.SingleOrDefault(x => x.Id == integrante.Id);
+
             if (integranteOld != null)
             {
                 integranteOld = integrante;
