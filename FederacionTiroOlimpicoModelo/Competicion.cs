@@ -1,7 +1,7 @@
 ﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
-    /// Competición
+    /// Competición que se celebra en la federación
     /// </summary>
     public class Competicion
     {

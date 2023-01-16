@@ -1,7 +1,7 @@
 ﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
-    /// Clase para el socio integrante de la Federación
+    /// Socio integrante de la Federación
     /// </summary>
     public class Integrante
     {

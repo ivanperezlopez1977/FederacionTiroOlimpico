@@ -11,18 +11,18 @@ namespace FederacionTiroOlimpicoConsultasLectura
         /// Lista con todos los integrantes
         /// </summary>
         /// <returns>Lista de integrantes de la federación</returns>
-        public IEnumerable<Integrante>? listaIntegrantes() 
+        public IEnumerable<Integrante>? listaIntegrantes()
         {
-            return contexto.IntegranteDB.ToList().AsEnumerable(); 
+            return contexto.IntegranteDB.ToArray() ?? null;
         }
 
         /// <summary>
-        /// Lista con todos los integrantes
+        /// Datos de un integrante
         /// </summary>
         /// <returns>Lista de integrantes de la federación</returns>
         public Integrante? listaIntegrantes(int id)
         {
-            return contexto.IntegranteDB.FirstOrDefault(x=>x.Id==id);
+            return contexto.IntegranteDB.FirstOrDefault(x => x.Id == id) ?? null;
         }
     }
 }

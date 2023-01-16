@@ -1,7 +1,7 @@
 ﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
-    /// Relación de arbitros por competición
+    /// Relación de árbitros por competición
     /// </summary>
     public class Arbitraje
     {

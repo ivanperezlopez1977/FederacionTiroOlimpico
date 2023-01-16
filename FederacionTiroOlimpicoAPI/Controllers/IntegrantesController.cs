@@ -1,4 +1,5 @@
-﻿using FederacionTiroOlimpicoConsultasLectura;
+﻿using FederacionTiroOlimpicoConsultasEscritura;
+using FederacionTiroOlimpicoConsultasLectura;
 using FederacionTiroOlimpicoModelo;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +15,7 @@ namespace FederacionTiroOlimpicoAPI.Controllers
         [HttpGet]
         public IEnumerable<Integrante>? Get()
         {
-            return new IntegrantesLectura().listaIntegrantes();
+            return new IntegrantesLectura().listaIntegrantes(); ;
         }
 
         // GET api/<IntegrantesController>/5
@@ -26,14 +27,16 @@ namespace FederacionTiroOlimpicoAPI.Controllers
 
         // POST api/<IntegrantesController>
         [HttpPost]
-        public void Post([FromBody] string value)
+        public void Post([FromBody] Integrante value)
         {
+            new IntegranteEscritura().Inserta(value);
         }
 
         // PUT api/<IntegrantesController>/5
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public void Put(int id, [FromBody] Integrante value)
         {
+
         }
 
         // DELETE api/<IntegrantesController>/5

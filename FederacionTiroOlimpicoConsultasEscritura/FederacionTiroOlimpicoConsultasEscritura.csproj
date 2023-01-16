@@ -8,7 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\FederacionTiroOlimpicoEntity\FederacionTiroOlimpicoEntity.csproj" />
-    <ProjectReference Include="..\FederacionTiroOlimpico\FederacionTiroOlimpicoModelo.csproj" />
+    <ProjectReference Include="..\FederacionTiroOlimpicoModelo\FederacionTiroOlimpicoModelo.csproj" />
   </ItemGroup>
 
 </Project>

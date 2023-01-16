@@ -1,5 +1,8 @@
 ﻿namespace FederacionTiroOlimpicoModelo
 {
+    /// <summary>
+    /// Modalidad de la conpetición
+    /// </summary>
     public class Modalidad
     {
         public int Id { get; set; }

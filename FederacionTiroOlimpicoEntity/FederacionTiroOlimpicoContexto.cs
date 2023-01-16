@@ -24,7 +24,8 @@ namespace FederacionTiroOlimpicoEntity
             if (!optionsBuilder.IsConfigured)
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
-                optionsBuilder.UseSqlServer(@"Server=.\SQLExpress;Database=FederacionTiroOlimpicoDB;Trusted_Connection=True;");
+
+                optionsBuilder.UseSqlServer(@"Server=.\SQLExpress;Database=FederacionTiroOlimpicoDB;Trusted_Connection=True;TrustServerCertificate=True;");
             }
         }
 
@@ -37,8 +38,8 @@ namespace FederacionTiroOlimpicoEntity
 
                 x.HasKey(y => y.Id);
 
-                x.HasOne<Deportista>(y => y.Deportista).WithOne(y => y.Integrante).HasForeignKey<Deportista>(y => y.IntegranteId);
-                x.HasOne<Arbitro>(y => y.Arbitro).WithOne(y => y.Integrante).HasForeignKey<Arbitro>(y => y.IntegranteId);
+                x.HasOne<Deportista>(y => y.Deportista).WithOne(y => y.Integrante).HasForeignKey<Deportista>(y => y.IntegranteId).IsRequired(false);
+                x.HasOne<Arbitro>(y => y.Arbitro).WithOne(y => y.Integrante).HasForeignKey<Arbitro>(y => y.IntegranteId).IsRequired(false);
 
                 x.Property(y => y.Nombre).IsRequired(true).HasMaxLength(50).IsUnicode(false);
                 x.Property(y => y.Apellidos).IsRequired(true).HasMaxLength(120).IsUnicode(false);
