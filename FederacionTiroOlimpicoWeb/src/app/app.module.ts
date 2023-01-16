@@ -2,15 +2,27 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
+import { IntegranteComponent } from './integrante/integrante.component';
+
+import  { ApiIntegrantesService } from './services/api-integrantes.service'
+
+import { HttpClientModule } from '@angular/common/http'
+
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    IntegranteComponent
   ],
   imports: [
-    BrowserModule
+    BrowserModule,
+    HttpClientModule
   ],
-  providers: [],
-  bootstrap: [AppComponent]
+  providers: [
+    ApiIntegrantesService
+  ],
+  bootstrap: [
+    AppComponent
+  ]
 })
 export class AppModule { }
