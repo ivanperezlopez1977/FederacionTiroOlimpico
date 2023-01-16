@@ -13,14 +13,14 @@ namespace FederacionTiroOlimpicoAPI.Controllers
     {
         // GET: api/<IntegrantesController>
         [HttpGet]
-        public IEnumerable<Integrante>? Get()
+        public IEnumerable<Integrante> Get()
         {
             return new IntegrantesLectura().listaIntegrantes(); ;
         }
 
         // GET api/<IntegrantesController>/5
         [HttpGet("{id}")]
-        public Integrante? Get(int id)
+        public Integrante Get(int id)
         {
             return new IntegrantesLectura().listaIntegrantes(id);
         }
@@ -49,12 +49,17 @@ namespace FederacionTiroOlimpicoAPI.Controllers
             }
 
             new IntegranteEscritura().Actualiza(value);
+
+            Ok(value);
         }
 
         // DELETE api/<IntegrantesController>/5
         [HttpDelete("{id}")]
         public void Delete(int id)
         {
+            new IntegranteEscritura().Elimina(Get(id));
+
+            Ok();
         }
     }
 }

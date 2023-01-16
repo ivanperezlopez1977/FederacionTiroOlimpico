@@ -30,7 +30,7 @@
         /// <summary>
         /// Desportista en la inscripción
         /// </summary>
-        public Deportista Deportista { get; set; }
+        public Deportista? Deportista { get; set; }
 
         /// <summary>
         /// Clave foranea de la competición
@@ -40,6 +40,6 @@
         /// <summary>
         /// Competición en la que se inscribe un deportista
         /// </summary>
-        public Competicion Competicion { get; set; }
+        public Competicion? Competicion { get; set; }
     }
 }

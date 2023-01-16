@@ -23,6 +23,6 @@
         /// <summary>
         /// Competición con árbitro
         /// </summary>
-        public Competicion Competicion { get; set; }
+        public Competicion? Competicion { get; set; }
     }
 }

@@ -16,10 +16,10 @@
         /// <summary>
         /// Inscripciones del deportista en competiciones
         /// </summary>
-        public ICollection<Inscripcion> Inscripciones { get; set; }
+        public ICollection<Inscripcion>? Inscripciones { get; set; }
 
         public int IntegranteId { get; set; }
 
-        public Integrante Integrante { get; set; }
+        public Integrante? Integrante { get; set; }
     }
 }

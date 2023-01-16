@@ -35,7 +35,7 @@
         /// </summary>
         public string? Observaciones { get; set; }
 
-        public enum TipoCompeticiones { Preparatoria, FinalRegional, FinalNacional, Complementaria }
+        public enum TipoCompeticiones { Preparatoria, FinalRegional, FinalNacional, Complementaria, Open, InterClubs }
         /// <summary>
         /// Tipo de competición
         /// </summary>
@@ -49,16 +49,16 @@
         /// <summary>
         /// Modalidad de tiro
         /// </summary>
-        public Modalidad Modalidad { get; set; }
+        public Modalidad? Modalidad { get; set; }
 
         /// <summary>
         /// Lista con arbitrajes
         /// </summary>
-        public ICollection<Arbitraje> Arbitrajes { get; set; }
+        public ICollection<Arbitraje>? Arbitrajes { get; set; }
 
         /// <summary>
         /// Inscripciones en la competición
         /// </summary>
-        public ICollection<Inscripcion> Inscripciones { get; set; }
+        public ICollection<Inscripcion>? Inscripciones { get; set; }
     }
 }
