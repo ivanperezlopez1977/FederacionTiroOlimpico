@@ -16,8 +16,8 @@ export class IntegranteComponent implements OnInit {
 
   ngOnInit(): void {
     this.apiIntegrantesService.getAll().subscribe(
-      (data) => {
-        //this.integrantes=data;
+      (data: Integrante[]) => {
+        this.integrantes = data;
         console.log(data);
     });
   }

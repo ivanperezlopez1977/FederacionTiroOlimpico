@@ -1,6 +1,7 @@
 ﻿using FederacionTiroOlimpicoConsultasEscritura;
 using FederacionTiroOlimpicoConsultasLectura;
 using FederacionTiroOlimpicoModelo;
+using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -15,6 +16,10 @@ namespace FederacionTiroOlimpicoAPI.Controllers
         [HttpGet]
         public IEnumerable<Integrante> Get()
         {
+            //HttpContext.Response.Headers.Add("Content-Type", "application/json");
+            HttpContext.Response.Headers.Add("Access-Control-Allow-Origin", "*");
+            //HttpContext.Response.Headers.Add("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PUT, DELETE");
+
             return new IntegrantesLectura().listaIntegrantes(); ;
         }
 
