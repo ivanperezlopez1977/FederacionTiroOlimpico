@@ -8,7 +8,7 @@ import { Integrante } from '../../interface/integrante';
   styleUrls: ['./integrantes.component.css']
 })
 
-export class IntegranteComponent implements OnInit {
+export class IntegrantesComponent implements OnInit {
 
   integrantes: Integrante[]=[];
 
