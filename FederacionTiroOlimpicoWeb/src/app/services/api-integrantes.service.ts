@@ -22,4 +22,8 @@ export class ApiIntegrantesService {
   public getAll() { 
     return this.httpClient.get<Integrante[]>(this.apiURL);
   }
+
+  public getOne(id: number) { 
+    return this.httpClient.get<Integrante>(this.apiURL);
+  }
 }

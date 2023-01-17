@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { ApiIntegrantesService } from '../services/api-integrantes.service';
-import { Integrante } from '../interface/integrante';
+import { ApiIntegrantesService } from '../../services/api-integrantes.service';
+import { Integrante } from '../../interface/integrante';
 
 @Component({
   selector: 'app-integrante',
-  templateUrl: './integrante.component.html',
-  styleUrls: ['./integrante.component.css']
+  templateUrl: './integrantes.component.html',
+  styleUrls: ['./integrantes.component.css']
 })
 
 export class IntegranteComponent implements OnInit {
