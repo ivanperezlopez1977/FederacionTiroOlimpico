@@ -1,5 +1,19 @@
-<p>Listado de integrantes de la federación</p>
-
-<div *ngFor="let inte of integrantes">
-    {{ inte.nombre }}
-</div>
+<table class="table table-dark table-hover table-bordered caption-top">
+    <caption>Lista de integrantes</caption>
+    <thead>
+      <tr>
+        <th scope="col">Nombre</th>
+        <th scope="col">Apellidos</th>
+        <th scope="col">Correo electrónico</th>
+        <th scope="col">Fecha alta</th>
+      </tr>
+    </thead>
+    <tbody class="table-group-divider">
+        <tr *ngFor="let row of integrantes">
+            <td>{{ row.nombre }}</td>
+            <td class="align-top">{{ row.apellidos }}</td>
+            <td>{{ row.email }}</td>
+            <td>{{ row.fecha_alta }}</td>
+        </tr>
+    </tbody>
+</table>

@@ -1,16 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiIntegrantesService } from '../../services/api-integrantes.service';
+
+//Interface
 import { Integrante } from '../../interface/integrante';
 
 @Component({
-  selector: 'app-integrante',
+  selector: 'app-integrantes',
   templateUrl: './integrantes.component.html',
   styleUrls: ['./integrantes.component.css']
 })
 
 export class IntegrantesComponent implements OnInit {
 
-  integrantes: Integrante[]=[];
+  public integrantes: Integrante[]=[];
 
   constructor(public apiIntegrantesService: ApiIntegrantesService) { }
 
