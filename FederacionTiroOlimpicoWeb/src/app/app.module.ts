@@ -11,7 +11,10 @@ import { IntegranteComponent } from './componentes/integrante/integrante.compone
 import  { ApiIntegrantesService } from './services/api-integrantes.service'
 
 //Módulos
-import { HttpClientModule } from '@angular/common/http'
+import { HttpClientModule } from '@angular/common/http';
+
+//Rutas
+import { APP_ROUTING } from './app-routing.module';
 
 @NgModule({
   declarations: [
@@ -21,7 +24,8 @@ import { HttpClientModule } from '@angular/common/http'
   ],
   imports: [
     BrowserModule,
-    HttpClientModule
+    HttpClientModule,
+    APP_ROUTING
   ],
   providers: [
     ApiIntegrantesService

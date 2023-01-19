@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Integrante } from '../interface/integrante';
 import { interval, take, lastValueFrom } from 'rxjs';
 
@@ -9,7 +9,7 @@ import { interval, take, lastValueFrom } from 'rxjs';
 
 export class ApiIntegrantesService {
 
-  private apiURL = "https://localhost:7037/api/Integrantes";
+  private apiURL = "https://localhost:7037/api/Integrantes/";
   
   private httpOptions = {
     headers: new HttpHeaders({
@@ -24,6 +24,8 @@ export class ApiIntegrantesService {
   }
 
   public getOne(id: number) { 
-    return this.httpClient.get<Integrante>(this.apiURL);
+    return this.httpClient.get<Integrante>(this.apiURL + id);
   }
+
+  
 }

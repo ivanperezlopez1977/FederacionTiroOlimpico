@@ -27,6 +27,7 @@ namespace FederacionTiroOlimpicoAPI.Controllers
         [HttpGet("{id}")]
         public Integrante Get(int id)
         {
+            HttpContext.Response.Headers.Add("Access-Control-Allow-Origin", "*");
             return new IntegrantesLectura().listaIntegrantes(id);
         }
 

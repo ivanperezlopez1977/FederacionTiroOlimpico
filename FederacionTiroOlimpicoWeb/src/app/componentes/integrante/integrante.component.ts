@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+
 import { ApiIntegrantesService } from '../../services/api-integrantes.service';
 import { Integrante } from '../../interface/integrante';
+import { Parser } from '@angular/compiler';
 
 @Component({
   selector: 'app-integrante',
@@ -9,16 +12,16 @@ import { Integrante } from '../../interface/integrante';
 })
 export class IntegranteComponent implements OnInit {
 
-  public id:number = 0;
-
   integrante: Integrante;
 
-  constructor(public apiIntegrantesService: ApiIntegrantesService) { 
+  constructor(public apiIntegrantesService: ApiIntegrantesService, private activatedRoute: ActivatedRoute) { 
     this.integrante={} as Integrante;
   }
 
   ngOnInit(): void {
-    this.apiIntegrantesService.getOne(this.id).subscribe(
+    let id = this.activatedRoute.snapshot.paramMap.get('id') || '0';
+
+    this.apiIntegrantesService.getOne(parseInt(id)).subscribe(
       (data: Integrante) => {
         this.integrante = data;
         console.log(data);
