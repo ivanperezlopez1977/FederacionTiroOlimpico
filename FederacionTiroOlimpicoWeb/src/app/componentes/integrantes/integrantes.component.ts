@@ -17,10 +17,13 @@ export class IntegrantesComponent implements OnInit {
   constructor(public apiIntegrantesService: ApiIntegrantesService) { }
 
   ngOnInit(): void {
-    this.apiIntegrantesService.getAll().subscribe(
-      (data: Integrante[]) => {
-        this.integrantes = data;
-        console.log(data);
-    });
+
+    this.apiIntegrantesService.getAll().then(
+      (datos) => {
+        this.integrantes=datos;
+
+        console.log(this.integrantes);
+        console.log('x '+JSON.stringify(new Date( this.integrantes[0].fecha_alta)));
+      });
   }
 }

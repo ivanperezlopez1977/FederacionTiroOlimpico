@@ -16,7 +16,7 @@
             <td>{{ row.nombre }}</td>
             <td class="align-top">{{ row.apellidos }}</td>
             <td>{{ row.email }}</td>
-            <td>{{ row.fecha_alta | date:'dd-mm-yyyy' }}</td>
+            <td>{{ row.fecha_alta | date:'d-M-yy' }}</td>
             <td><a class="btn btn-outline-primary" [routerLink]="['/integrante', row.id]">Detalles</a></td>
         </tr>
     </tbody>

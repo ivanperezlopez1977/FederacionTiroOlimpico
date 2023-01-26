@@ -3,5 +3,5 @@ export interface Integrante {
     nombre: string;
     apellidos: string;
     email: string;
-    fecha_alta: Date;
+    fecha_alta: string;
 }

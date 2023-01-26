@@ -15,12 +15,14 @@ import { HttpClientModule } from '@angular/common/http';
 
 //Rutas
 import { APP_ROUTING } from './app-routing.module';
+import { NavBarComponent } from './componentes/nav-bar/nav-bar.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     IntegrantesComponent,
     IntegranteComponent,
+    NavBarComponent,
   ],
   imports: [
     BrowserModule,
