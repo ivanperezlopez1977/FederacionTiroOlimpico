@@ -1,10 +1,13 @@
-﻿namespace FederacionTiroOlimpicoModelo
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Modalidad de la conpetición
     /// </summary>
     public class Modalidad
     {
+        [Key]
         public int Id { get; set; }
 
         /// <summary>

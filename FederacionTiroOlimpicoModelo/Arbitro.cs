@@ -1,10 +1,13 @@
-﻿namespace FederacionTiroOlimpicoModelo
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Árbitro de competiciones
     /// </summary>
     public class Arbitro
     {
+        [Key]
         public int Id { get; set; }
 
         /// <summary>

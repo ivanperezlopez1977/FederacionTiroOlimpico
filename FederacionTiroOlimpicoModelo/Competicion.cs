@@ -1,4 +1,6 @@
-﻿namespace FederacionTiroOlimpicoModelo
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Competición que se celebra en la federación
@@ -10,6 +12,7 @@
 
         public Competicion() => Tipo = TipoCompeticiones.Preparatoria;
 
+        [Key]
         public int Id { get; set; }
 
         /// <summary>

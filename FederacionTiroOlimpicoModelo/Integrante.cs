@@ -1,10 +1,13 @@
-﻿namespace FederacionTiroOlimpicoModelo
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Socio integrante de la Federación
     /// </summary>
     public class Integrante
     {
+        [Key]
         public int Id { get; set; }
 
         /// <summary>

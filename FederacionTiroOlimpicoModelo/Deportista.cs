@@ -1,10 +1,13 @@
-﻿namespace FederacionTiroOlimpicoModelo
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Deportista de la Federación
     /// </summary>
     public class Deportista
     {
+        [Key]
         public int Id { get; set; }
 
         public enum CategoriaDeportiva { Junior, Senior, Veterano }

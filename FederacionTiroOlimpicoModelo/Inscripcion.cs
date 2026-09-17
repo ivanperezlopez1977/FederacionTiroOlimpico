@@ -1,10 +1,13 @@
-﻿namespace FederacionTiroOlimpicoModelo
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Inscripción de un deportista para una tirada
     /// </summary>
     public class Inscripcion
     {
+        [Key]
         public int Id { get; set; }
 
         /// <summary>
