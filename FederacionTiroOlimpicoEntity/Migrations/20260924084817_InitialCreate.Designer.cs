@@ -12,17 +12,18 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FederacionTiroOlimpicoEntity.Migrations
 {
     [DbContext(typeof(FederacionTiroOlimpicoContexto))]
-    [Migration("20220224114402_Inicio")]
-    partial class Inicio
+    [Migration("20260924084817_InitialCreate")]
+    partial class InitialCreate
     {
+        /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.2")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
+                .HasAnnotation("ProductVersion", "8.0.10")
+                .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
+            MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Arbitraje", b =>
                 {
@@ -45,23 +46,23 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("AltaArbitro")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int>("IntegranteId")
                         .HasColumnType("int");
 
                     b.Property<bool>("Internacional")
-                        .HasColumnType("bit");
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("IntegranteId")
                         .IsUnique();
 
-                    b.ToTable("Arbitro", (string)null);
+                    b.ToTable("Arbitros", (string)null);
                 });
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Competicion", b =>
@@ -70,13 +71,13 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("Fecha")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime>("FechaLimite")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int>("ModalidadId")
                         .HasColumnType("int");
@@ -102,7 +103,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("Categoria")
                         .HasColumnType("int");
@@ -124,7 +125,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("CompeticionId")
                         .HasColumnType("int");
@@ -133,7 +134,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Fecha")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int>("Puesto")
                         .HasColumnType("int");
@@ -156,7 +157,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Apellidos")
                         .IsRequired()
@@ -164,14 +165,19 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(120)");
 
+                    b.Property<string>("Email")
+                        .HasMaxLength(200)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(200)");
+
                     b.Property<DateTime>("FechaAlta")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime?>("FechaBaja")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<byte[]>("Foto")
-                        .HasColumnType("varbinary(max)");
+                        .HasColumnType("longblob");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -190,7 +196,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int?>("DisparosSerie")
                         .HasColumnType("int");
@@ -207,7 +213,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasColumnType("varchar(1000)");
 
                     b.Property<bool?>("Olimpica")
-                        .HasColumnType("bit");
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<int?>("PuntuacionMaxima")
                         .HasColumnType("int");
@@ -243,9 +249,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 {
                     b.HasOne("FederacionTiroOlimpicoModelo.Integrante", "Integrante")
                         .WithOne("Arbitro")
-                        .HasForeignKey("FederacionTiroOlimpicoModelo.Arbitro", "IntegranteId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("FederacionTiroOlimpicoModelo.Arbitro", "IntegranteId");
 
                     b.Navigation("Integrante");
                 });
@@ -265,9 +269,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 {
                     b.HasOne("FederacionTiroOlimpicoModelo.Integrante", "Integrante")
                         .WithOne("Deportista")
-                        .HasForeignKey("FederacionTiroOlimpicoModelo.Deportista", "IntegranteId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("FederacionTiroOlimpicoModelo.Deportista", "IntegranteId");
 
                     b.Navigation("Integrante");
                 });
@@ -310,11 +312,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Integrante", b =>
                 {
-                    b.Navigation("Arbitro")
-                        .IsRequired();
+                    b.Navigation("Arbitro");
 
-                    b.Navigation("Deportista")
-                        .IsRequired();
+                    b.Navigation("Deportista");
                 });
 #pragma warning restore 612, 618
         }

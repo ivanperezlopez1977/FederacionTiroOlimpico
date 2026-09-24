@@ -1,0 +1,10 @@
+Docker:
+docker run --name MySql_FederacionTiroOlimpico -e MYSQL_ROOT_PASSWORD=1234 -p 3306:3306 -d mysql:latest
+
+docker ps -a
+
+Entity Core Migrations: 
+dotnet tool install --global dotnet-ef
+
+dotnet ef migrations add InitialCreate
+dotnet ef database update

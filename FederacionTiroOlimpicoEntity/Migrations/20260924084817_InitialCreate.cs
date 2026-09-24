@@ -1,76 +1,90 @@
 ﻿using System;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 namespace FederacionTiroOlimpicoEntity.Migrations
 {
-    public partial class Inicio : Migration
+    /// <inheritdoc />
+    public partial class InitialCreate : Migration
     {
+        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.AlterDatabase()
+                .Annotation("MySql:CharSet", "utf8mb4");
+
             migrationBuilder.CreateTable(
                 name: "Integrantes",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Nombre = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: false),
-                    Apellidos = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false),
-                    FechaAlta = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    FechaBaja = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    Foto = table.Column<byte[]>(type: "varbinary(max)", nullable: true)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Nombre = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Apellidos = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    FechaAlta = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    FechaBaja = table.Column<DateTime>(type: "datetime(6)", nullable: true),
+                    Foto = table.Column<byte[]>(type: "longblob", nullable: true),
+                    Email = table.Column<string>(type: "varchar(200)", unicode: false, maxLength: 200, nullable: true)
+                        .Annotation("MySql:CharSet", "utf8mb4")
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Integrantes", x => x.Id);
-                });
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Modalidades",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Nombre = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false),
-                    Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Nombre = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
                     Series = table.Column<int>(type: "int", nullable: true),
                     DisparosSerie = table.Column<int>(type: "int", nullable: true),
                     PuntuacionMaxima = table.Column<int>(type: "int", nullable: true),
-                    Olimpica = table.Column<bool>(type: "bit", nullable: true)
+                    Olimpica = table.Column<bool>(type: "tinyint(1)", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Modalidades", x => x.Id);
-                });
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Arbitro",
+                name: "Arbitros",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    AltaArbitro = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Internacional = table.Column<bool>(type: "bit", nullable: false),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    AltaArbitro = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    Internacional = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     IntegranteId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Arbitro", x => x.Id);
+                    table.PrimaryKey("PK_Arbitros", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Arbitro_Integrantes_IntegranteId",
+                        name: "FK_Arbitros_Integrantes_IntegranteId",
                         column: x => x.IntegranteId,
                         principalTable: "Integrantes",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        principalColumn: "Id");
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Deportistas",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     Categoria = table.Column<int>(type: "int", nullable: false),
                     IntegranteId = table.Column<int>(type: "int", nullable: false)
                 },
@@ -81,19 +95,20 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         name: "FK_Deportistas_Integrantes_IntegranteId",
                         column: x => x.IntegranteId,
                         principalTable: "Integrantes",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        principalColumn: "Id");
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Competiciones",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Fecha = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    FechaLimite = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Fecha = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    FechaLimite = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
                     Tipo = table.Column<int>(type: "int", nullable: false),
                     ModalidadId = table.Column<int>(type: "int", nullable: false)
                 },
@@ -106,7 +121,8 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         principalTable: "Modalidades",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                });
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Arbitrajes",
@@ -119,9 +135,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 {
                     table.PrimaryKey("PK_Arbitrajes", x => new { x.CompeticionId, x.ArbitroId });
                     table.ForeignKey(
-                        name: "FK_Arbitrajes_Arbitro_ArbitroId",
+                        name: "FK_Arbitrajes_Arbitros_ArbitroId",
                         column: x => x.ArbitroId,
-                        principalTable: "Arbitro",
+                        principalTable: "Arbitros",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -130,15 +146,16 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         principalTable: "Competiciones",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                });
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Inscripciones",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Fecha = table.Column<DateTime>(type: "datetime2", nullable: false),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Fecha = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Tanda = table.Column<int>(type: "int", nullable: false),
                     Puesto = table.Column<int>(type: "int", nullable: false),
                     DeportistaId = table.Column<int>(type: "int", nullable: false),
@@ -159,7 +176,8 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         principalTable: "Deportistas",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                });
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Arbitrajes_ArbitroId",
@@ -167,8 +185,8 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 column: "ArbitroId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Arbitro_IntegranteId",
-                table: "Arbitro",
+                name: "IX_Arbitros_IntegranteId",
+                table: "Arbitros",
                 column: "IntegranteId",
                 unique: true);
 
@@ -194,6 +212,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 column: "DeportistaId");
         }
 
+        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
@@ -203,7 +222,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 name: "Inscripciones");
 
             migrationBuilder.DropTable(
-                name: "Arbitro");
+                name: "Arbitros");
 
             migrationBuilder.DropTable(
                 name: "Competiciones");

@@ -17,10 +17,10 @@ namespace FederacionTiroOlimpicoEntity.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "7.0.2")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
+                .HasAnnotation("ProductVersion", "8.0.10")
+                .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+            MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Arbitraje", b =>
                 {
@@ -43,16 +43,16 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("AltaArbitro")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int>("IntegranteId")
                         .HasColumnType("int");
 
                     b.Property<bool>("Internacional")
-                        .HasColumnType("bit");
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("Id");
 
@@ -68,13 +68,13 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("Fecha")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime>("FechaLimite")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int>("ModalidadId")
                         .HasColumnType("int");
@@ -100,7 +100,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("Categoria")
                         .HasColumnType("int");
@@ -122,7 +122,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("CompeticionId")
                         .HasColumnType("int");
@@ -131,7 +131,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Fecha")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int>("Puesto")
                         .HasColumnType("int");
@@ -154,7 +154,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Apellidos")
                         .IsRequired()
@@ -168,13 +168,13 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasColumnType("varchar(200)");
 
                     b.Property<DateTime>("FechaAlta")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime?>("FechaBaja")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<byte[]>("Foto")
-                        .HasColumnType("varbinary(max)");
+                        .HasColumnType("longblob");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -193,7 +193,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int?>("DisparosSerie")
                         .HasColumnType("int");
@@ -210,7 +210,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasColumnType("varchar(1000)");
 
                     b.Property<bool?>("Olimpica")
-                        .HasColumnType("bit");
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<int?>("PuntuacionMaxima")
                         .HasColumnType("int");
@@ -309,11 +309,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Integrante", b =>
                 {
-                    b.Navigation("Arbitro")
-                        .IsRequired();
+                    b.Navigation("Arbitro");
 
-                    b.Navigation("Deportista")
-                        .IsRequired();
+                    b.Navigation("Deportista");
                 });
 #pragma warning restore 612, 618
         }

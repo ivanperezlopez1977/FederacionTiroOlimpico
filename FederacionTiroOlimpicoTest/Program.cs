@@ -43,127 +43,137 @@ while (key.Key != ConsoleKey.Escape);
 /// </summary>
 void InsertarValores()
 {
-    Random random = new Random();
-
-    JObject json = JObject.Parse(File.ReadAllText(".\\ValoresTablas\\DatosDePrueba.json"));
-
-    var integrantes = json["integrantes"].ToList();
-
-    foreach (var i in integrantes)
+    try
     {
-        Integrante integrante = i.ToObject<Integrante>();
-        integrante.FechaAlta = DateTime.Now;
+        Random random = new Random();
 
-        if (!contexto.IntegranteDB.Any(x => x.Nombre == integrante.Nombre && x.Apellidos == integrante.Apellidos))
+        JObject json = JObject.Parse(File.ReadAllText(".\\ValoresTablas\\DatosDePrueba.json"));
+
+        var integrantes = json["integrantes"].ToList();
+
+        Console.WriteLine("Añadiendo integrantes");
+
+        foreach (var i in integrantes)
         {
-            _ = contexto.IntegranteDB.Add(integrante);
-        }
-    }
-    _ = contexto.SaveChanges();
+            Integrante integrante = i.ToObject<Integrante>();
+            integrante.FechaAlta = DateTime.Now;
 
-    var modalidades = json["modalidades"].ToList();
-
-    foreach (var m in modalidades)
-    {
-        Modalidad modalidad = m.ToObject<Modalidad>();
-
-        if (!contexto.ModalidadDB.Any(x => x.Nombre == modalidad.Nombre))
-        {
-            contexto.ModalidadDB.Add(modalidad);
-        }
-    }
-    _ = contexto.SaveChanges();
-
-    List<int> idIntegrantes = contexto.IntegranteDB.Select(x => x.Id).ToList();
-
-    //Deportistas
-    foreach (var i in idIntegrantes)
-    {
-        Deportista deportista = new Deportista
-        {
-            IntegranteId = i,
-            Categoria = Deportista.CategoriaDeportiva.Senior
-        };
-
-        _ = contexto.Add(deportista);
-    }
-    _ = contexto.SaveChanges();
-
-    //Árbitros
-    if (!contexto.ArbitroDB.Any())
-    {
-        for (int i = 0; i < idIntegrantes.Count / 3; i++)
-        {
-            Arbitro arbitro = new Arbitro
+            if (!contexto.IntegranteDB.Any(x => x.Nombre == integrante.Nombre && x.Apellidos == integrante.Apellidos))
             {
-                IntegranteId = idIntegrantes[random.Next(0, idIntegrantes.Count - 1)],
-                AltaArbitro = DateTime.Now,
-                Internacional = Convert.ToBoolean(random.Next(0, 1))
-            };
-
-            _ = contexto.ArbitroDB.Add(arbitro);
-        }
-    }
-    _ = contexto.SaveChanges();
-
-    //Competiciones
-    if (!contexto.CompeticionDB.Any())
-    {
-        List<int> idModalidades = contexto.ModalidadDB.Select(x => x.Id).ToList();
-
-        int numeroCompeticiones = random.Next(20, 70);
-
-        for (int i = 0; i < numeroCompeticiones; i++)
-        {
-            Competicion competicion = new Competicion
-            {
-                Fecha = DateTime.Now.AddDays(random.Next(5, 30)),
-                Tipo = Competicion.TipoCompeticiones.Preparatoria,
-                ModalidadId = idModalidades[random.Next(0, idModalidades.Count - 1)]
-            };
-
-            _ = contexto.CompeticionDB.Add(competicion);
+                _ = contexto.IntegranteDB.Add(integrante);
+                Console.WriteLine("Nuevo integrante añadido");
+            }
         }
         _ = contexto.SaveChanges();
 
-        if (!contexto.InscripcionDB.Any())
-        {
-            List<int> idCompeticiones = contexto.CompeticionDB.Select(x => x.Id).ToList();
-            List<int> idDeportista = contexto.DeportistaDB.Select(x => x.Id).ToList();
+        var modalidades = json["modalidades"].ToList();
 
-            for (int i = 0; i < idIntegrantes.Count * 3; i++)
+        foreach (var m in modalidades)
+        {
+            Modalidad modalidad = m.ToObject<Modalidad>();
+
+            if (!contexto.ModalidadDB.Any(x => x.Nombre == modalidad.Nombre))
             {
-                Inscripcion inscripcion = new Inscripcion
+                contexto.ModalidadDB.Add(modalidad);
+            }
+        }
+        _ = contexto.SaveChanges();
+
+        List<int> idIntegrantes = contexto.IntegranteDB.Select(x => x.Id).ToList();
+
+        //Deportistas
+        foreach (var i in idIntegrantes)
+        {
+            Deportista deportista = new Deportista
+            {
+                IntegranteId = i,
+                Categoria = Deportista.CategoriaDeportiva.Senior
+            };
+
+            _ = contexto.Add(deportista);
+        }
+        _ = contexto.SaveChanges();
+
+        //Árbitros
+        if (!contexto.ArbitroDB.Any())
+        {
+            for (int i = 0; i < idIntegrantes.Count / 3; i++)
+            {
+                Arbitro arbitro = new Arbitro
                 {
-                    CompeticionId = Math.Abs(idCompeticiones[random.Next(idCompeticiones.Count - 1)]),
-                    DeportistaId = Math.Abs(idDeportista[random.Next(idDeportista.Count - 1)]),
-                    Fecha = DateTime.Now,
-                    Puesto = random.Next(20),
-                    Tanda = random.Next(3)
+                    IntegranteId = idIntegrantes[random.Next(0, idIntegrantes.Count - 1)],
+                    AltaArbitro = DateTime.Now,
+                    Internacional = Convert.ToBoolean(random.Next(0, 1))
                 };
 
-                _ = contexto.InscripcionDB.Add(inscripcion);
+                _ = contexto.ArbitroDB.Add(arbitro);
+            }
+        }
+        _ = contexto.SaveChanges();
+
+        //Competiciones
+        if (!contexto.CompeticionDB.Any())
+        {
+            List<int> idModalidades = contexto.ModalidadDB.Select(x => x.Id).ToList();
+
+            int numeroCompeticiones = random.Next(20, 70);
+
+            for (int i = 0; i < numeroCompeticiones; i++)
+            {
+                Competicion competicion = new Competicion
+                {
+                    Fecha = DateTime.Now.AddDays(random.Next(5, 30)),
+                    Tipo = Competicion.TipoCompeticiones.Preparatoria,
+                    ModalidadId = idModalidades[random.Next(0, idModalidades.Count - 1)]
+                };
+
+                _ = contexto.CompeticionDB.Add(competicion);
             }
             _ = contexto.SaveChanges();
 
-            //if(!contexto.Arbitraje.Any())
-            //{
-            //    List<int> idArbitro = contexto.Arbitro.Select(x => x.Id).ToList();
+            if (!contexto.InscripcionDB.Any())
+            {
+                List<int> idCompeticiones = contexto.CompeticionDB.Select(x => x.Id).ToList();
+                List<int> idDeportista = contexto.DeportistaDB.Select(x => x.Id).ToList();
 
-            //    for (int i = 0; i < idCompeticiones.Count; i++)
-            //    {
-            //        Arbitraje  arbitraje = new Arbitraje
-            //        {
-            //            CompeticionId=idCompeticiones[i],
+                for (int i = 0; i < idIntegrantes.Count * 3; i++)
+                {
+                    Inscripcion inscripcion = new Inscripcion
+                    {
+                        CompeticionId = Math.Abs(idCompeticiones[random.Next(idCompeticiones.Count - 1)]),
+                        DeportistaId = Math.Abs(idDeportista[random.Next(idDeportista.Count - 1)]),
+                        Fecha = DateTime.Now,
+                        Puesto = random.Next(20),
+                        Tanda = random.Next(3)
+                    };
 
-            //        }
-            //    }
-            //}
+                    _ = contexto.InscripcionDB.Add(inscripcion);
+                }
+                _ = contexto.SaveChanges();
+
+                //if(!contexto.Arbitraje.Any())
+                //{
+                //    List<int> idArbitro = contexto.Arbitro.Select(x => x.Id).ToList();
+
+                //    for (int i = 0; i < idCompeticiones.Count; i++)
+                //    {
+                //        Arbitraje  arbitraje = new Arbitraje
+                //        {
+                //            CompeticionId=idCompeticiones[i],
+
+                //        }
+                //    }
+                //}
+            }
         }
-    }
 
-    Console.WriteLine("Datos insertados. Presione cualquier tecla para continuar...");
-    Console.ReadKey();
+        Console.WriteLine("Datos insertados. Presione cualquier tecla para continuar...");
+        Console.ReadKey();
+    }
+    catch(Exception ex)
+    { 
+        Console.WriteLine(ex.Message); 
+    }
 }
 
 /// <summary>
