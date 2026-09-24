@@ -8,7 +8,7 @@ namespace FederacionTiroOlimpicoModelo
     public class Arbitro
     {
         [Key]
-        public int Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         /// <summary>
         /// Fecha de alta como árbitro
@@ -23,7 +23,7 @@ namespace FederacionTiroOlimpicoModelo
         /// <summary>
         /// Clave foránea de Integrante
         /// </summary>
-        public int IntegranteId { get; set; }
+        public Guid IntegranteId { get; set; }
 
         /// <summary>
         /// Integrante de la federacíón

@@ -35,14 +35,14 @@ namespace FederacionTiroOlimpicoConsultasEscritura
         /// <param name="arbitro">Árbitro de la federación</param>
         public void Elimina(Arbitro arbitro)
         {
-            Elimina(arbitro.Id);
+            Elimina(arbitro);
         }
 
         /// <summary>
         /// Elimina árbitro si no tiene arbitrajes
         /// </summary>
         /// <param name="Id"></param>
-        public void Elimina(int Id)
+        public void Elimina(Guid Id)
         {
             Arbitro arbitro = contexto.ArbitroDB.SingleOrDefault(x => x.Id == Id);
 

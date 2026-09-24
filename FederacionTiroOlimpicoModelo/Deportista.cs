@@ -8,7 +8,7 @@ namespace FederacionTiroOlimpicoModelo
     public class Deportista
     {
         [Key]
-        public int Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         public enum CategoriaDeportiva { Junior, Senior, Veterano }
         /// <summary>
@@ -21,7 +21,7 @@ namespace FederacionTiroOlimpicoModelo
         /// </summary>
         public ICollection<Inscripcion>? Inscripciones { get; set; }
 
-        public int IntegranteId { get; set; }
+        public Guid IntegranteId { get; set; }
 
         public Integrante? Integrante { get; set; }
     }

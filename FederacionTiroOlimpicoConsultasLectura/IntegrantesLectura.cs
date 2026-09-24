@@ -20,7 +20,7 @@ namespace FederacionTiroOlimpicoConsultasLectura
         /// Datos de un integrante
         /// </summary>
         /// <returns>Lista de integrantes de la federación</returns>
-        public Integrante? listaIntegrantes(int id)
+        public Integrante? listaIntegrantes(Guid id)
         {
             return contexto.IntegranteDB.FirstOrDefault(x => x.Id == id) ?? null;
         }

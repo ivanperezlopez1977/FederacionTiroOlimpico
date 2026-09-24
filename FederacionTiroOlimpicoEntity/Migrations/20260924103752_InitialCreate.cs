@@ -1,5 +1,4 @@
 ﻿using System;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -19,8 +18,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 name: "Integrantes",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Id = table.Column<Guid>(type: "char(36)", nullable: false, defaultValueSql: "(UUID())", collation: "ascii_general_ci"),
                     Nombre = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Apellidos = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false)
@@ -41,8 +39,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 name: "Modalidades",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     Nombre = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true)
@@ -62,11 +59,10 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 name: "Arbitros",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     AltaArbitro = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Internacional = table.Column<bool>(type: "tinyint(1)", nullable: false),
-                    IntegranteId = table.Column<int>(type: "int", nullable: false)
+                    IntegranteId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
                 },
                 constraints: table =>
                 {
@@ -83,10 +79,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 name: "Deportistas",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     Categoria = table.Column<int>(type: "int", nullable: false),
-                    IntegranteId = table.Column<int>(type: "int", nullable: false)
+                    IntegranteId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
                 },
                 constraints: table =>
                 {
@@ -103,14 +98,13 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 name: "Competiciones",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     Fecha = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     FechaLimite = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Tipo = table.Column<int>(type: "int", nullable: false),
-                    ModalidadId = table.Column<int>(type: "int", nullable: false)
+                    ModalidadId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
                 },
                 constraints: table =>
                 {
@@ -128,8 +122,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 name: "Arbitrajes",
                 columns: table => new
                 {
-                    ArbitroId = table.Column<int>(type: "int", nullable: false),
-                    CompeticionId = table.Column<int>(type: "int", nullable: false)
+                    ArbitroId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
+                    CompeticionId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
+                    Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
                 },
                 constraints: table =>
                 {
@@ -153,13 +148,12 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 name: "Inscripciones",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     Fecha = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Tanda = table.Column<int>(type: "int", nullable: false),
                     Puesto = table.Column<int>(type: "int", nullable: false),
-                    DeportistaId = table.Column<int>(type: "int", nullable: false),
-                    CompeticionId = table.Column<int>(type: "int", nullable: false)
+                    DeportistaId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
+                    CompeticionId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
                 },
                 constraints: table =>
                 {

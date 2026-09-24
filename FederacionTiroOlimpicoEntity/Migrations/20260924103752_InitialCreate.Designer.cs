@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FederacionTiroOlimpicoEntity.Migrations
 {
     [DbContext(typeof(FederacionTiroOlimpicoContexto))]
-    [Migration("20260924084817_InitialCreate")]
+    [Migration("20260924103752_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -27,11 +27,14 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Arbitraje", b =>
                 {
-                    b.Property<int>("CompeticionId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("CompeticionId")
+                        .HasColumnType("char(36)");
 
-                    b.Property<int>("ArbitroId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("ArbitroId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("char(36)");
 
                     b.HasKey("CompeticionId", "ArbitroId");
 
@@ -42,17 +45,14 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Arbitro", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("Id")
+                        .HasColumnType("char(36)");
 
                     b.Property<DateTime>("AltaArbitro")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("IntegranteId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("IntegranteId")
+                        .HasColumnType("char(36)");
 
                     b.Property<bool>("Internacional")
                         .HasColumnType("tinyint(1)");
@@ -67,11 +67,8 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Competicion", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("Id")
+                        .HasColumnType("char(36)");
 
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime(6)");
@@ -79,8 +76,8 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.Property<DateTime>("FechaLimite")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("ModalidadId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("ModalidadId")
+                        .HasColumnType("char(36)");
 
                     b.Property<string>("Observaciones")
                         .HasMaxLength(1000)
@@ -99,17 +96,14 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Deportista", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("Id")
+                        .HasColumnType("char(36)");
 
                     b.Property<int>("Categoria")
                         .HasColumnType("int");
 
-                    b.Property<int>("IntegranteId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("IntegranteId")
+                        .HasColumnType("char(36)");
 
                     b.HasKey("Id");
 
@@ -121,17 +115,14 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Inscripcion", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                    b.Property<Guid>("Id")
+                        .HasColumnType("char(36)");
 
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("CompeticionId")
+                        .HasColumnType("char(36)");
 
-                    b.Property<int>("CompeticionId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("DeportistaId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("DeportistaId")
+                        .HasColumnType("char(36)");
 
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime(6)");
@@ -153,11 +144,10 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Integrante", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("char(36)")
+                        .HasDefaultValueSql("(UUID())");
 
                     b.Property<string>("Apellidos")
                         .IsRequired()
@@ -192,11 +182,8 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Modalidad", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("Id")
+                        .HasColumnType("char(36)");
 
                     b.Property<int?>("DisparosSerie")
                         .HasColumnType("int");

@@ -8,7 +8,7 @@ namespace FederacionTiroOlimpicoModelo
     public class Inscripcion
     {
         [Key]
-        public int Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         /// <summary>
         /// Fecha de la inscripción
@@ -28,7 +28,7 @@ namespace FederacionTiroOlimpicoModelo
         /// <summary>
         /// Clave foranea de Deportista
         /// </summary>
-        public int DeportistaId { get; set; }
+        public Guid DeportistaId { get; set; }
 
         /// <summary>
         /// Desportista en la inscripción
@@ -38,7 +38,7 @@ namespace FederacionTiroOlimpicoModelo
         /// <summary>
         /// Clave foranea de la competición
         /// </summary>
-        public int CompeticionId { get; set; }
+        public Guid CompeticionId { get; set; }
 
         /// <summary>
         /// Competición en la que se inscribe un deportista

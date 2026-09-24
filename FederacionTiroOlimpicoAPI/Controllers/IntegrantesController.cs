@@ -24,7 +24,7 @@ namespace FederacionTiroOlimpicoAPI.Controllers
 
         // GET api/<IntegrantesController>/5
         [HttpGet("{id}")]
-        public Integrante Get(int id)
+        public Integrante Get(Guid id)
         {
             HttpContext.Response.Headers.Add("Access-Control-Allow-Origin", "*");
             return new IntegrantesLectura().listaIntegrantes(id);
@@ -46,7 +46,7 @@ namespace FederacionTiroOlimpicoAPI.Controllers
 
         // PUT api/<IntegrantesController>/5
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] Integrante value)
+        public void Put(Guid id, [FromBody] Integrante value)
         {
             if (value == null)
             {
@@ -60,7 +60,7 @@ namespace FederacionTiroOlimpicoAPI.Controllers
 
         // DELETE api/<IntegrantesController>/5
         [HttpDelete("{id}")]
-        public void Delete(int id)
+        public void Delete(Guid id)
         {
             new IntegranteEscritura().Elimina(Get(id));
 

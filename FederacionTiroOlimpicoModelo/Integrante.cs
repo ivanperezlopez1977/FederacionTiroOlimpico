@@ -8,7 +8,7 @@ namespace FederacionTiroOlimpicoModelo
     public class Integrante
     {
         [Key]
-        public int Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         /// <summary>
         /// Nombre del federado

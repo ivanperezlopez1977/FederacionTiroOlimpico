@@ -13,7 +13,7 @@ namespace FederacionTiroOlimpicoModelo
         public Competicion() => Tipo = TipoCompeticiones.Preparatoria;
 
         [Key]
-        public int Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         /// <summary>
         /// Fecha de la competición
@@ -47,7 +47,7 @@ namespace FederacionTiroOlimpicoModelo
         /// <summary>
         /// Clave foránea de la modalidad
         /// </summary>
-        public int ModalidadId { get; set; }
+        public Guid ModalidadId { get; set; }
 
         /// <summary>
         /// Modalidad de tiro

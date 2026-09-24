@@ -25,7 +25,7 @@ namespace FederacionTiroOlimpicoEntity
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
                 string connectionString = @"Server=127.0.0.1;Port=3306;Database=FederacionTiroOlimpicoDB;User=root;Password=1234;";
-                //optionsBuilder.UseSqlServer(@"Server=.\SQLExpress;Database=FederacionTiroOlimpicoDB;Trusted_Connection=True;TrustServerCertificate=True;");
+
                 optionsBuilder.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
             }
         }
@@ -38,6 +38,10 @@ namespace FederacionTiroOlimpicoEntity
                 x.ToTable("Integrantes");
 
                 x.HasKey(y => y.Id);
+
+                x.Property(t => t.Id)
+                    .HasDefaultValueSql("(UUID())")
+                    .ValueGeneratedOnAdd();
 
                 x.HasOne<Deportista>(y => y.Deportista).WithOne(y => y.Integrante).HasForeignKey<Deportista>(y => y.IntegranteId).IsRequired(false);
                 x.HasOne<Arbitro>(y => y.Arbitro).WithOne(y => y.Integrante).HasForeignKey<Arbitro>(y => y.IntegranteId).IsRequired(false);
@@ -56,6 +60,8 @@ namespace FederacionTiroOlimpicoEntity
 
                 x.HasKey(y => y.Id);
                 x.HasMany(y => y.Inscripciones);
+
+                x.Property(t => t.Id).ValueGeneratedNever();
             });
             #endregion
 
@@ -65,6 +71,8 @@ namespace FederacionTiroOlimpicoEntity
                 x.ToTable("Arbitros");
 
                 x.HasKey(y => y.Id);
+
+                x.Property(t => t.Id).ValueGeneratedNever();
             });
             #endregion
 
@@ -74,6 +82,8 @@ namespace FederacionTiroOlimpicoEntity
                 x.ToTable("Inscripciones");
 
                 x.HasKey(y => y.Id);
+
+                x.Property(t => t.Id).ValueGeneratedNever();
 
                 x.HasOne(y => y.Deportista).WithMany(y => y.Inscripciones).HasForeignKey(y => y.DeportistaId);
                 x.HasOne(y => y.Competicion).WithMany(y => y.Inscripciones).HasForeignKey(y => y.CompeticionId);
@@ -87,6 +97,8 @@ namespace FederacionTiroOlimpicoEntity
 
                 x.HasKey(y => y.Id);
 
+                x.Property(t => t.Id).ValueGeneratedNever();
+
                 x.Property(y => y.Observaciones).IsRequired(false).HasMaxLength(1000).IsUnicode(false);
             });
             #endregion
@@ -97,6 +109,8 @@ namespace FederacionTiroOlimpicoEntity
                 x.ToTable("Modalidades");
 
                 x.HasKey(y => y.Id);
+
+                x.Property(t => t.Id).ValueGeneratedNever();
 
                 x.Property(y => y.Nombre).IsRequired(true).HasMaxLength(120).IsUnicode(false);
                 x.Property(y => y.Observaciones).IsRequired(false).HasMaxLength(1000).IsUnicode(false);
@@ -109,6 +123,8 @@ namespace FederacionTiroOlimpicoEntity
                 x.ToTable("Arbitrajes");
 
                 x.HasKey(y => new { y.CompeticionId, y.ArbitroId });
+
+                x.Property(t => t.Id).ValueGeneratedNever();
 
                 x.HasOne(y => y.Arbitro)
                     .WithMany(y => y.Arbitrajes)

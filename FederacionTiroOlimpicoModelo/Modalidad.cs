@@ -8,7 +8,7 @@ namespace FederacionTiroOlimpicoModelo
     public class Modalidad
     {
         [Key]
-        public int Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         /// <summary>
         /// Nombre de la modalidad

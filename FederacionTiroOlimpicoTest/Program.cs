@@ -79,7 +79,7 @@ void InsertarValores()
         }
         _ = contexto.SaveChanges();
 
-        List<int> idIntegrantes = contexto.IntegranteDB.Select(x => x.Id).ToList();
+        List<Guid> idIntegrantes = contexto.IntegranteDB.Select(x => x.Id).ToList();
 
         //Deportistas
         foreach (var i in idIntegrantes)
@@ -114,7 +114,7 @@ void InsertarValores()
         //Competiciones
         if (!contexto.CompeticionDB.Any())
         {
-            List<int> idModalidades = contexto.ModalidadDB.Select(x => x.Id).ToList();
+            List<Guid> idModalidades = contexto.ModalidadDB.Select(x => x.Id).ToList();
 
             int numeroCompeticiones = random.Next(20, 70);
 
@@ -133,15 +133,15 @@ void InsertarValores()
 
             if (!contexto.InscripcionDB.Any())
             {
-                List<int> idCompeticiones = contexto.CompeticionDB.Select(x => x.Id).ToList();
-                List<int> idDeportista = contexto.DeportistaDB.Select(x => x.Id).ToList();
+                List<Guid> idCompeticiones = contexto.CompeticionDB.Select(x => x.Id).ToList();
+                List<Guid> idDeportista = contexto.DeportistaDB.Select(x => x.Id).ToList();
 
                 for (int i = 0; i < idIntegrantes.Count * 3; i++)
                 {
                     Inscripcion inscripcion = new Inscripcion
                     {
-                        CompeticionId = Math.Abs(idCompeticiones[random.Next(idCompeticiones.Count - 1)]),
-                        DeportistaId = Math.Abs(idDeportista[random.Next(idDeportista.Count - 1)]),
+                        CompeticionId = idCompeticiones[random.Next(idCompeticiones.Count - 1)],
+                        DeportistaId = idDeportista[random.Next(idDeportista.Count - 1)],
                         Fecha = DateTime.Now,
                         Puesto = random.Next(20),
                         Tanda = random.Next(3)
