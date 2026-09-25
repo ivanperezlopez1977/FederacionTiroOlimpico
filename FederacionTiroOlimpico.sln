@@ -22,6 +22,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementos de la solución",
 		Notas.txt = Notas.txt
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoFake", "FederacionTiroOlimpicoFake\FederacionTiroOlimpicoFake.csproj", "{237D4FCF-E639-4B56-AD92-D77B0E58C104}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -56,6 +58,10 @@ Global
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{237D4FCF-E639-4B56-AD92-D77B0E58C104}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{237D4FCF-E639-4B56-AD92-D77B0E58C104}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{237D4FCF-E639-4B56-AD92-D77B0E58C104}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{237D4FCF-E639-4B56-AD92-D77B0E58C104}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,0 +1,251 @@
+﻿[
+  {
+    "Nombre": "Carabina Aire",
+    "Descripcion": "Carabina de aire comprimido a 10 metros",
+    "TipoArma": "Carabina",
+    "Olimpica": true
+  },
+  {
+    "Nombre": "Carabina Tendido",
+    "Descripcion": "Carabina 50 metros, posición tendido",
+    "TipoArma": "Carabina",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Carabina 3x40",
+    "Descripcion": "Carabina 50 metros, tres posiciones (tendido, de pie, rodilla), 40 disparos cada una",
+    "TipoArma": "Carabina",
+    "Olimpica": true
+  },
+  {
+    "Nombre": "Carabina 3x20",
+    "Descripcion": "Carabina 50 metros, tres posiciones, 20 disparos cada una",
+    "TipoArma": "Carabina",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Carabina Blanco Móvil Olímpico",
+    "Descripcion": "Carabina a blanco móvil, modalidad olímpica",
+    "TipoArma": "Carabina",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Carabina Blanco Móvil 10m Mixtas",
+    "Descripcion": "Carabina a blanco móvil a 10 metros, pruebas mixtas",
+    "TipoArma": "Carabina",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Carabina Blanco Móvil 50m (30+30)",
+    "Descripcion": "Carabina a blanco móvil a 50 metros, series de 30+30",
+    "TipoArma": "Carabina",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Carabina Blanco Móvil 50m Mixtas",
+    "Descripcion": "Carabina a blanco móvil a 50 metros, pruebas mixtas",
+    "TipoArma": "Carabina",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Libre Tendido",
+    "Descripcion": "Fusil libre, posición tendido",
+    "TipoArma": "Carabina",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Libre 3x40",
+    "Descripcion": "Fusil libre, tres posiciones, 40 disparos cada una",
+    "TipoArma": "Carabina",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Standard 3x20",
+    "Descripcion": "Fusil standard, tres posiciones, 20 disparos cada una",
+    "TipoArma": "Carabina",
+    "Olimpica": false
+  },
+
+  {
+    "Nombre": "Pistola Aire",
+    "Descripcion": "Pistola de aire comprimido a 10 metros",
+    "TipoArma": "Pistola",
+    "Olimpica": true
+  },
+  {
+    "Nombre": "Pistola Aire Standard",
+    "Descripcion": "Pistola de aire, modalidad standard",
+    "TipoArma": "Pistola",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Pistola Aire Velocidad",
+    "Descripcion": "Pistola de aire, modalidad velocidad",
+    "TipoArma": "Pistola",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Pistola Deportiva",
+    "Descripcion": "Pistola deportiva, modalidad femenina",
+    "TipoArma": "Pistola",
+    "Olimpica": true
+  },
+  {
+    "Nombre": "Pistola Fuego Central",
+    "Descripcion": "Pistola de fuego central a 25 metros",
+    "TipoArma": "Pistola",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Pistola Libre",
+    "Descripcion": "Pistola libre a 50 metros",
+    "TipoArma": "Pistola",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Pistola Standard",
+    "Descripcion": "Pistola standard a 25 metros",
+    "TipoArma": "Pistola",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Pistola Velocidad",
+    "Descripcion": "Pistola de velocidad (silueta olímpica)",
+    "TipoArma": "Pistola",
+    "Olimpica": true
+  },
+  {
+    "Nombre": "Pistola (30+30)",
+    "Descripcion": "Pistola, series de 30+30 disparos",
+    "TipoArma": "Pistola",
+    "Olimpica": false
+  },
+
+  {
+    "Nombre": "Foso Olímpico",
+    "Descripcion": "Tiro al plato en foso olímpico (Trap)",
+    "TipoArma": "Plato",
+    "Olimpica": true
+  },
+  {
+    "Nombre": "Doble Trap",
+    "Descripcion": "Tiro al plato, modalidad doble trap",
+    "TipoArma": "Plato",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Skeet",
+    "Descripcion": "Tiro al plato, modalidad skeet",
+    "TipoArma": "Plato",
+    "Olimpica": true
+  },
+
+  {
+    "Nombre": "Pistola Kuchenreuter",
+    "Descripcion": "Pistola de percusión, un tiro, cañón rayado, 25 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Pistola Cominazzo",
+    "Descripcion": "Pistola de chispa, un tiro, cañón liso, 25 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Revólver Colt",
+    "Descripcion": "Revólver de percusión libre, original, 25 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Revólver Mariette",
+    "Descripcion": "Revólver de percusión libre, réplicas, 25 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Pistola Tanzutsu",
+    "Descripcion": "Pistola japonesa de mecha, un tiro, calibre libre, 25 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Donald Malson",
+    "Descripcion": "Revólver de percusión libre, original o réplica, 50 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Miguelete",
+    "Descripcion": "Mosquete militar de chispa, cañón liso, 50 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Tanegashima",
+    "Descripcion": "Mosquete de mecha, cañón liso, estilo japonés, 50 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Hizadai",
+    "Descripcion": "Como Tanegashima, en posición de rodilla, 50 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Vetterli",
+    "Descripcion": "Mosquete de mecha, chispa o percusión, 50 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Pennsylvania",
+    "Descripcion": "Rifle de chispa de cualquier calibre, 50 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Lamarmora",
+    "Descripcion": "Rifle militar de percusión, calibre superior a 13,5 mm, 50 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Maximilian",
+    "Descripcion": "Rifle de chispa de cualquier calibre, 100 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Minie",
+    "Descripcion": "Rifle militar de percusión, calibre superior a 13,5 mm, 100 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Whitworth",
+    "Descripcion": "Rifle de percusión no apto para Minié, 100 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Fusil Walkyria",
+    "Descripcion": "Rifle libre o militar de percusión, exclusivo femenino, 100 metros",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Escopeta Lorenzoni",
+    "Descripcion": "Escopeta libre de percusión, cañón liso, tiro al plato",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  },
+  {
+    "Nombre": "Escopeta Manton",
+    "Descripcion": "Escopeta libre de chispa, cañón liso, tiro al plato",
+    "TipoArma": "Historica",
+    "Olimpica": false
+  }
+]

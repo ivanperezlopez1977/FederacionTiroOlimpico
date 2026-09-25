@@ -8,3 +8,10 @@ dotnet tool install --global dotnet-ef
 
 dotnet ef migrations add InitialCreate
 dotnet ef database update
+
+Consultas SQL:
+select * from FederacionTiroOlimpicoDB.Integrantes;
+select * from FederacionTiroOlimpicoDB.Competiciones;
+select * from FederacionTiroOlimpicoDB.Inscripciones;
+select * from FederacionTiroOlimpicoDB.Deportistas;
+select * from FederacionTiroOlimpicoDB.Modalidades;

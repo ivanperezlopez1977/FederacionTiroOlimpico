@@ -31,6 +31,11 @@ namespace FederacionTiroOlimpicoModelo
         public int? Series { get; set; }
 
         /// <summary>
+        /// Tipo de arma usada
+        /// </summary>
+        public string TipoArma { get; set; }
+
+        /// <summary>
         /// Número de disparos por serie
         /// </summary>
         public int? DisparosSerie { get; set; }
