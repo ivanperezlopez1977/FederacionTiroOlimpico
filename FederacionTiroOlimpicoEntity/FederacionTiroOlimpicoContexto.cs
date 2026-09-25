@@ -36,16 +36,10 @@ namespace FederacionTiroOlimpicoEntity
             modelBuilder.Entity<Integrante>(x =>
             {
                 x.ToTable("Integrantes");
-
                 x.HasKey(y => y.Id);
-
-                x.Property(t => t.Id)
-                    .HasDefaultValueSql("(UUID())")
-                    .ValueGeneratedOnAdd();
-
+                x.Property(t => t.Id).ValueGeneratedNever();
                 x.HasOne<Deportista>(y => y.Deportista).WithOne(y => y.Integrante).HasForeignKey<Deportista>(y => y.IntegranteId).IsRequired(false);
                 x.HasOne<Arbitro>(y => y.Arbitro).WithOne(y => y.Integrante).HasForeignKey<Arbitro>(y => y.IntegranteId).IsRequired(false);
-
                 x.Property(y => y.Nombre).IsRequired(true).HasMaxLength(50).IsUnicode(false);
                 x.Property(y => y.Apellidos).IsRequired(true).HasMaxLength(120).IsUnicode(false);
                 x.Property(y => y.Email).IsRequired(false).HasMaxLength(200).IsUnicode(false);
@@ -57,10 +51,8 @@ namespace FederacionTiroOlimpicoEntity
             modelBuilder.Entity<Deportista>(x =>
             {
                 x.ToTable("Deportistas");
-
                 x.HasKey(y => y.Id);
                 x.HasMany(y => y.Inscripciones);
-
                 x.Property(t => t.Id).ValueGeneratedNever();
             });
             #endregion
@@ -69,9 +61,7 @@ namespace FederacionTiroOlimpicoEntity
             modelBuilder.Entity<Arbitro>(x =>
             {
                 x.ToTable("Arbitros");
-
                 x.HasKey(y => y.Id);
-
                 x.Property(t => t.Id).ValueGeneratedNever();
             });
             #endregion
@@ -80,11 +70,8 @@ namespace FederacionTiroOlimpicoEntity
             modelBuilder.Entity<Inscripcion>(x =>
             {
                 x.ToTable("Inscripciones");
-
                 x.HasKey(y => y.Id);
-
                 x.Property(t => t.Id).ValueGeneratedNever();
-
                 x.HasOne(y => y.Deportista).WithMany(y => y.Inscripciones).HasForeignKey(y => y.DeportistaId);
                 x.HasOne(y => y.Competicion).WithMany(y => y.Inscripciones).HasForeignKey(y => y.CompeticionId);
             });
@@ -94,11 +81,8 @@ namespace FederacionTiroOlimpicoEntity
             modelBuilder.Entity<Competicion>(x =>
             {
                 x.ToTable("Competiciones");
-
                 x.HasKey(y => y.Id);
-
                 x.Property(t => t.Id).ValueGeneratedNever();
-
                 x.Property(y => y.Observaciones).IsRequired(false).HasMaxLength(1000).IsUnicode(false);
             });
             #endregion
@@ -107,11 +91,8 @@ namespace FederacionTiroOlimpicoEntity
             modelBuilder.Entity<Modalidad>(x =>
             {
                 x.ToTable("Modalidades");
-
                 x.HasKey(y => y.Id);
-
                 x.Property(t => t.Id).ValueGeneratedNever();
-
                 x.Property(y => y.Nombre).IsRequired(true).HasMaxLength(120).IsUnicode(false);
                 x.Property(y => y.Observaciones).IsRequired(false).HasMaxLength(1000).IsUnicode(false);
             });
@@ -121,11 +102,8 @@ namespace FederacionTiroOlimpicoEntity
             modelBuilder.Entity<Arbitraje>(x =>
             {
                 x.ToTable("Arbitrajes");
-
                 x.HasKey(y => new { y.CompeticionId, y.ArbitroId });
-
                 x.Property(t => t.Id).ValueGeneratedNever();
-
                 x.HasOne(y => y.Arbitro)
                     .WithMany(y => y.Arbitrajes)
                     .HasForeignKey(y => y.ArbitroId);

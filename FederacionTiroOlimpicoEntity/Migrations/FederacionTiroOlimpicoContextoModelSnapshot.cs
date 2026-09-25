@@ -142,9 +142,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Integrante", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("char(36)")
-                        .HasDefaultValueSql("(UUID())");
+                        .HasColumnType("char(36)");
 
                     b.Property<string>("Apellidos")
                         .IsRequired()
