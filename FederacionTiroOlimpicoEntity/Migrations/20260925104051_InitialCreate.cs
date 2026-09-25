@@ -23,6 +23,11 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Apellidos = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
+                    FechaNacimiento = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    Direccion = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Telefono = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
                     FechaAlta = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     FechaBaja = table.Column<DateTime>(type: "datetime(6)", nullable: true),
                     Foto = table.Column<byte[]>(type: "longblob", nullable: true),
@@ -41,6 +46,8 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 {
                     Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     Nombre = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Descripcion = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),

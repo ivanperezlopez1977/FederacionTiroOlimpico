@@ -9,6 +9,8 @@ using Newtonsoft.Json.Linq;
 ConsoleKeyInfo key;
 
 FederacionTiroOlimpicoContexto contexto = new FederacionTiroOlimpicoContexto();
+contexto.Database.Migrate(); // aplica migraciones pendientes, crea la BD si no existe
+DbSeeder.Seed(contexto);
 
 do
 {

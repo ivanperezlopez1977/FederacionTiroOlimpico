@@ -21,6 +21,21 @@ namespace FederacionTiroOlimpicoModelo
         public string Apellidos { get; set; }
 
         /// <summary>
+        /// Fecha de nacimiento del federado
+        /// </summary>
+        public DateTime FechaNacimiento { get; set; }
+
+        /// <summary>
+        /// Dirección del federado
+        /// </summary>
+        public string Direccion { get; set; }
+
+        /// <summary>
+        /// Teléfono del federado
+        /// </summary>
+        public string Telefono { get; set; }
+
+        /// <summary>
         /// Fecha de alta en la federación
         /// </summary>
         public DateTime FechaAlta { get; set; }

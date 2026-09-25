@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FederacionTiroOlimpicoEntity.Migrations
 {
     [DbContext(typeof(FederacionTiroOlimpicoContexto))]
-    [Migration("20260925093328_InitialCreate")]
+    [Migration("20260925104051_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -153,6 +153,10 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(120)");
 
+                    b.Property<string>("Direccion")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Email")
                         .HasMaxLength(200)
                         .IsUnicode(false)
@@ -164,6 +168,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.Property<DateTime?>("FechaBaja")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<DateTime>("FechaNacimiento")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<byte[]>("Foto")
                         .HasColumnType("longblob");
 
@@ -172,6 +179,10 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasMaxLength(50)
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Telefono")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
@@ -182,6 +193,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("char(36)");
+
+                    b.Property<string>("Descripcion")
+                        .HasColumnType("longtext");
 
                     b.Property<int?>("DisparosSerie")
                         .HasColumnType("int");

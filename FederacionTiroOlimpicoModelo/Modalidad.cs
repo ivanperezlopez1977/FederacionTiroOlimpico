@@ -16,6 +16,11 @@ namespace FederacionTiroOlimpicoModelo
         public string Nombre { get; set; }
 
         /// <summary>
+        /// Descripción de la modalidad
+        /// </summary>
+        public string? Descripcion { get; set; }
+
+        /// <summary>
         /// Observaciones
         /// </summary>
         public string? Observaciones { get; set; }
