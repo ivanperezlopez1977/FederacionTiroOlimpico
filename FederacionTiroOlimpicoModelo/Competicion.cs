@@ -6,27 +6,27 @@
     public class Competicion : ClaseBase
     {
         private DateTime fechaLimite;
-        private DateTime fecha;
+        private DateTime fechaCompeticion;
 
         public Competicion() => Tipo = TipoCompeticiones.Preparatoria;
 
         /// <summary>
         /// Fecha de la competición
         /// </summary>
-        public DateTime Fecha
+        public DateTime FechaCompeticion
         {
-            get => fecha;
+            get => fechaCompeticion;
             set
             {
-                fecha = fechaLimite = value;
-                fechaLimite = fechaLimite.AddDays(-2);
+                fechaCompeticion = fechaLimite = value;
+                fechaLimite = fechaLimite.AddDays(7);
             }
         }
 
         /// <summary>
         /// Fecha límite de la inscripción
         /// </summary>
-        public DateTime FechaLimite { get => fechaLimite; set => fechaLimite = value; }
+        public DateTime FechaLimite { get => fechaLimite; }
 
         /// <summary>
         /// Observaciones de la competición
@@ -57,6 +57,6 @@
         /// <summary>
         /// Inscripciones en la competición
         /// </summary>
-        public ICollection<Inscripcion>? Inscripciones { get; set; }
+        public ICollection<Tirada>? Inscripciones { get; set; }
     }
 }

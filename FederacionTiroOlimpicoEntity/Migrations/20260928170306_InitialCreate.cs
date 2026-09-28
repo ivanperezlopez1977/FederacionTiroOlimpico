@@ -52,6 +52,8 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Series = table.Column<int>(type: "int", nullable: true),
+                    TipoArma = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
                     DisparosSerie = table.Column<int>(type: "int", nullable: true),
                     PuntuacionMaxima = table.Column<int>(type: "int", nullable: true),
                     Olimpica = table.Column<bool>(type: "tinyint(1)", nullable: true)
@@ -106,8 +108,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
-                    Fecha = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    FechaLimite = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    FechaCompeticion = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Tipo = table.Column<int>(type: "int", nullable: false),
@@ -152,27 +153,28 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Inscripciones",
+                name: "Tiradas",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     Fecha = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Tanda = table.Column<int>(type: "int", nullable: false),
                     Puesto = table.Column<int>(type: "int", nullable: false),
+                    Puntuacion = table.Column<int>(type: "int", nullable: false),
                     DeportistaId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     CompeticionId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Inscripciones", x => x.Id);
+                    table.PrimaryKey("PK_Tiradas", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Inscripciones_Competiciones_CompeticionId",
+                        name: "FK_Tiradas_Competiciones_CompeticionId",
                         column: x => x.CompeticionId,
                         principalTable: "Competiciones",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Inscripciones_Deportistas_DeportistaId",
+                        name: "FK_Tiradas_Deportistas_DeportistaId",
                         column: x => x.DeportistaId,
                         principalTable: "Deportistas",
                         principalColumn: "Id",
@@ -203,13 +205,13 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Inscripciones_CompeticionId",
-                table: "Inscripciones",
+                name: "IX_Tiradas_CompeticionId",
+                table: "Tiradas",
                 column: "CompeticionId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Inscripciones_DeportistaId",
-                table: "Inscripciones",
+                name: "IX_Tiradas_DeportistaId",
+                table: "Tiradas",
                 column: "DeportistaId");
         }
 
@@ -220,7 +222,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 name: "Arbitrajes");
 
             migrationBuilder.DropTable(
-                name: "Inscripciones");
+                name: "Tiradas");
 
             migrationBuilder.DropTable(
                 name: "Arbitros");

@@ -67,10 +67,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("char(36)");
 
-                    b.Property<DateTime>("Fecha")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<DateTime>("FechaLimite")
+                    b.Property<DateTime>("FechaCompeticion")
                         .HasColumnType("datetime(6)");
 
                     b.Property<Guid>("ModalidadId")
@@ -108,35 +105,6 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .IsUnique();
 
                     b.ToTable("Deportistas", (string)null);
-                });
-
-            modelBuilder.Entity("FederacionTiroOlimpicoModelo.Inscripcion", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("char(36)");
-
-                    b.Property<Guid>("CompeticionId")
-                        .HasColumnType("char(36)");
-
-                    b.Property<Guid>("DeportistaId")
-                        .HasColumnType("char(36)");
-
-                    b.Property<DateTime>("Fecha")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<int>("Puesto")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Tanda")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CompeticionId");
-
-                    b.HasIndex("DeportistaId");
-
-                    b.ToTable("Inscripciones", (string)null);
                 });
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Integrante", b =>
@@ -217,9 +185,45 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.Property<int?>("Series")
                         .HasColumnType("int");
 
+                    b.Property<string>("TipoArma")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.HasKey("Id");
 
                     b.ToTable("Modalidades", (string)null);
+                });
+
+            modelBuilder.Entity("FederacionTiroOlimpicoModelo.Tirada", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("CompeticionId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("DeportistaId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Puesto")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Puntuacion")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Tanda")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompeticionId");
+
+                    b.HasIndex("DeportistaId");
+
+                    b.ToTable("Tiradas", (string)null);
                 });
 
             modelBuilder.Entity("FederacionTiroOlimpicoModelo.Arbitraje", b =>
@@ -270,7 +274,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.Navigation("Integrante");
                 });
 
-            modelBuilder.Entity("FederacionTiroOlimpicoModelo.Inscripcion", b =>
+            modelBuilder.Entity("FederacionTiroOlimpicoModelo.Tirada", b =>
                 {
                     b.HasOne("FederacionTiroOlimpicoModelo.Competicion", "Competicion")
                         .WithMany("Inscripciones")

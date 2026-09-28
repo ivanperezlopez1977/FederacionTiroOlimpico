@@ -1,15 +1,10 @@
 ﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
-    /// Inscripción de un deportista para una tirada
+    /// Tirada de un deportista en una competición
     /// </summary>
-    public class Inscripcion : ClaseBase
+    public class Tirada : ClaseBase
     {
-        /// <summary>
-        /// Fecha de la inscripción
-        /// </summary>
-        public DateTime Fecha { get; set; }
-
         /// <summary>
         /// Tanda en la que tira el federado
         /// </summary>
@@ -21,12 +16,17 @@
         public int Puesto { get; set; }
 
         /// <summary>
+        /// Puntuación obtenida por el deportista en la tirada
+        /// </summary>
+        public int Puntuacion { get; set; }
+
+        /// <summary>
         /// Clave foranea de Deportista
         /// </summary>
         public Guid DeportistaId { get; set; }
 
         /// <summary>
-        /// Desportista en la inscripción
+        /// Desportista en la tirada
         /// </summary>
         public Deportista? Deportista { get; set; }
 

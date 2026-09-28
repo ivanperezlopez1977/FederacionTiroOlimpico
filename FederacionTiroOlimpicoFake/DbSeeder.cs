@@ -58,6 +58,7 @@ namespace FederacionTiroOlimpicoEntity
             context.DeportistaDB?.AddRange(deportistas);
             context.SaveChanges();
 
+            // Crear instancias de Arbitro a partir de los Integrantes
             var arbitros = integrantesArbitros.Select(integrante => new Arbitro
             {
                 Id = Guid.NewGuid(),
@@ -69,20 +70,24 @@ namespace FederacionTiroOlimpicoEntity
 
             var competicionFaker = new Faker<Competicion>()
                 .RuleFor(c => c.Id, f => Guid.NewGuid())
-                .RuleFor(c => c.Fecha, f => f.Date.Future())
+                .RuleFor(c => c.FechaCompeticion, f => f.Date.Future())
+                .RuleFor(c => c.Tipo, f => f.PickRandom<Competicion.TipoCompeticiones>())
                 .RuleFor(c => c.ModalidadId, f => f.PickRandom(modalidades).Id);
 
             var competiciones = competicionFaker.Generate(10);
             context.CompeticionDB?.AddRange(competiciones);
             context.SaveChanges();
 
-            var inscripcionFaker = new Faker<Inscripcion>()
+            var tiradaFaker = new Faker<Tirada>()
                 .RuleFor(i => i.Id, f => Guid.NewGuid())
+                .RuleFor(i => i.Tanda, f => f.Random.Int(1, 5))
+                .RuleFor(i => i.Puesto, f => f.Random.Int(1, 20))
+                .RuleFor(i => i.Puntuacion, f => f.Random.Int(0, 600))
                 .RuleFor(i => i.CompeticionId, f => f.PickRandom(competiciones).Id)
                 .RuleFor(i => i.DeportistaId, f => f.PickRandom(deportistas).Id);
 
-            var inscripciones = inscripcionFaker.Generate(20);
-            context.InscripcionDB?.AddRange(inscripciones);
+            var inscripciones = tiradaFaker.Generate(20);
+            context.TiradaDB?.AddRange(inscripciones);
             context.SaveChanges();
 
             var competicionesParaArbitraje = competiciones.OrderBy(_ => Guid.NewGuid()).Take(10).ToList();

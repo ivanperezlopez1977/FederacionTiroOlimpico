@@ -13,7 +13,7 @@ namespace FederacionTiroOlimpicoEntity
 
         public virtual DbSet<Deportista> DeportistaDB { get; set; }
         public virtual DbSet<Arbitro> ArbitroDB { get; set; }
-        public virtual DbSet<Inscripcion> InscripcionDB { get; set; }
+        public virtual DbSet<Tirada> TiradaDB { get; set; }
         public virtual DbSet<Competicion> CompeticionDB { get; set; }
         public virtual DbSet<Modalidad> ModalidadDB { get; set; }
         public virtual DbSet<Arbitraje> ArbitrajeDB { get; set; }
@@ -66,10 +66,10 @@ namespace FederacionTiroOlimpicoEntity
             });
             #endregion
 
-            #region Inscripción
-            modelBuilder.Entity<Inscripcion>(x =>
+            #region Tirada
+            modelBuilder.Entity<Tirada>(x =>
             {
-                x.ToTable("Inscripciones");
+                x.ToTable("Tiradas");
                 x.HasKey(y => y.Id);
                 x.Property(t => t.Id).ValueGeneratedNever();
                 x.HasOne(y => y.Deportista).WithMany(y => y.Inscripciones).HasForeignKey(y => y.DeportistaId);

@@ -124,7 +124,7 @@ void InsertarValores()
             {
                 Competicion competicion = new Competicion
                 {
-                    Fecha = DateTime.Now.AddDays(random.Next(5, 30)),
+                    FechaCompeticion = DateTime.Now.AddDays(random.Next(5, 30)),
                     Tipo = Competicion.TipoCompeticiones.Preparatoria,
                     ModalidadId = idModalidades[random.Next(0, idModalidades.Count - 1)]
                 };
@@ -133,14 +133,14 @@ void InsertarValores()
             }
             _ = contexto.SaveChanges();
 
-            if (!contexto.InscripcionDB.Any())
+            if (!contexto.TiradaDB.Any())
             {
                 List<Guid> idCompeticiones = contexto.CompeticionDB.Select(x => x.Id).ToList();
                 List<Guid> idDeportista = contexto.DeportistaDB.Select(x => x.Id).ToList();
 
                 for (int i = 0; i < idIntegrantes.Count * 3; i++)
                 {
-                    Inscripcion inscripcion = new Inscripcion
+                    Tirada inscripcion = new Tirada
                     {
                         CompeticionId = idCompeticiones[random.Next(idCompeticiones.Count - 1)],
                         DeportistaId = idDeportista[random.Next(idDeportista.Count - 1)],
@@ -149,7 +149,7 @@ void InsertarValores()
                         Tanda = random.Next(3)
                     };
 
-                    _ = contexto.InscripcionDB.Add(inscripcion);
+                    _ = contexto.TiradaDB.Add(inscripcion);
                 }
                 _ = contexto.SaveChanges();
 
