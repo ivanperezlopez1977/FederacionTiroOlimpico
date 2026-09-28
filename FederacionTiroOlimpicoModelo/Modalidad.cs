@@ -1,15 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace FederacionTiroOlimpicoModelo
+﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Modalidad de la conpetición
     /// </summary>
-    public class Modalidad
+    public class Modalidad : ClaseBase
     {
-        [Key]
-        public Guid Id { get; set; } = Guid.NewGuid();
-
         /// <summary>
         /// Nombre de la modalidad
         /// </summary>

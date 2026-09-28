@@ -1,15 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace FederacionTiroOlimpicoModelo
+﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Deportista de la Federación
     /// </summary>
-    public class Deportista
+    public class Deportista : ClaseBase
     {
-        [Key]
-        public Guid Id { get; set; } = Guid.NewGuid();
-
         public enum CategoriaDeportiva { Junior, Senior, Veterano }
         /// <summary>
         /// Categría deportiva del Federado

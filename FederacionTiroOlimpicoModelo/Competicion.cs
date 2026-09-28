@@ -1,19 +1,14 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace FederacionTiroOlimpicoModelo
+﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Competición que se celebra en la federación
     /// </summary>
-    public class Competicion
+    public class Competicion : ClaseBase
     {
         private DateTime fechaLimite;
         private DateTime fecha;
 
         public Competicion() => Tipo = TipoCompeticiones.Preparatoria;
-
-        [Key]
-        public Guid Id { get; set; } = Guid.NewGuid();
 
         /// <summary>
         /// Fecha de la competición

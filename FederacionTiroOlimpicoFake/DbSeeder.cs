@@ -8,8 +8,10 @@ namespace FederacionTiroOlimpicoEntity
     {
         public static void Seed(FederacionTiroOlimpicoContexto context)
         {
-            if (context.IntegranteDB.Any()) return;
+            if (context.IntegranteDB.Any()) 
+                return;
 
+            // Generar datos de prueba para Integrantes
             var integranteFaker = new Faker<Integrante>()
                 .RuleFor(i => i.Id, f => Guid.NewGuid())
                 .RuleFor(i => i.Nombre, f => f.Name.FirstName())
@@ -27,10 +29,12 @@ namespace FederacionTiroOlimpicoEntity
             var integrantesDeportistas = integrantesBarajados.Take(20).ToList();
             var integrantesArbitros = integrantesBarajados.Skip(20).Take(10).ToList();
 
+            // Cargar modalidades desde un archivo JSON
             var rutaJson = Path.Combine(AppContext.BaseDirectory, "", ".\\modalidades.json");
             var json = File.ReadAllText(rutaJson);
             var modalidadesJson = JsonSerializer.Deserialize<List<ModalidadSeedDto>>(json);
 
+            // Crear instancias de Modalidad a partir de los datos del JSON
             var modalidades = modalidadesJson?.Select(m => new Modalidad
             {
                 Id = Guid.NewGuid(),
@@ -39,10 +43,10 @@ namespace FederacionTiroOlimpicoEntity
                 TipoArma = m.TipoArma,
                 Olimpica = m.Olimpica
             }).ToList();
-
             context.ModalidadDB?.AddRange(modalidades);
             context.SaveChanges();
 
+            // Crear instancias de Deportista y Arbitro a partir de los Integrantes
             var faker = new Faker();
             var deportistas = integrantesDeportistas.Select(integrante => new Deportista
             {
@@ -95,6 +99,9 @@ namespace FederacionTiroOlimpicoEntity
         }
     }
 
+    /// <summary>
+    /// Clase auxiliar para cargar las modalidades desde un archivo JSON
+    /// </summary>
     public class ModalidadSeedDto
     {
         public string Nombre { get; set; }

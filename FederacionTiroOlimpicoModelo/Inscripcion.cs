@@ -1,15 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace FederacionTiroOlimpicoModelo
+﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Inscripción de un deportista para una tirada
     /// </summary>
-    public class Inscripcion
+    public class Inscripcion : ClaseBase
     {
-        [Key]
-        public Guid Id { get; set; } = Guid.NewGuid();
-
         /// <summary>
         /// Fecha de la inscripción
         /// </summary>

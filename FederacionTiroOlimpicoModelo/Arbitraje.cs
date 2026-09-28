@@ -1,15 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace FederacionTiroOlimpicoModelo
+﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Relación de árbitros por competición
     /// </summary>
-    public class Arbitraje
+    public class Arbitraje : ClaseBase
     {
-        [Key]
-        public Guid Id { get; set; } = Guid.NewGuid();
-
         /// <summary>
         /// Clave foranea de árbitro
         /// </summary>

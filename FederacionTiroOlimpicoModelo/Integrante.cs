@@ -1,15 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace FederacionTiroOlimpicoModelo
+﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Socio integrante de la Federación
     /// </summary>
-    public class Integrante
+    public class Integrante : ClaseBase
     {
-        [Key]
-        public Guid Id { get; set; } = Guid.NewGuid();
-
         /// <summary>
         /// Nombre del federado
         /// </summary>
