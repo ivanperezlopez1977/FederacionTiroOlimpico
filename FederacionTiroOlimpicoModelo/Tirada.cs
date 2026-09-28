@@ -1,7 +1,8 @@
 ﻿namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
-    /// Tirada de un deportista en una competición
+    /// Tirada de un deportista en una competición.
+    /// Es la inscripción de un deportista en una competición, con su puntuación obtenida y su posición en la tanda.
     /// </summary>
     public class Tirada : ClaseBase
     {

@@ -16,7 +16,6 @@ namespace FederacionTiroOlimpicoEntity
         public virtual DbSet<Tirada> TiradaDB { get; set; }
         public virtual DbSet<Competicion> CompeticionDB { get; set; }
         public virtual DbSet<Modalidad> ModalidadDB { get; set; }
-        public virtual DbSet<Arbitraje> ArbitrajeDB { get; set; }
         public virtual DbSet<Integrante> IntegranteDB { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -52,7 +51,7 @@ namespace FederacionTiroOlimpicoEntity
             {
                 x.ToTable("Deportistas");
                 x.HasKey(y => y.Id);
-                x.HasMany(y => y.Inscripciones);
+                x.HasMany(y => y.Tiradas);
                 x.Property(t => t.Id).ValueGeneratedNever();
             });
             #endregion
@@ -72,8 +71,8 @@ namespace FederacionTiroOlimpicoEntity
                 x.ToTable("Tiradas");
                 x.HasKey(y => y.Id);
                 x.Property(t => t.Id).ValueGeneratedNever();
-                x.HasOne(y => y.Deportista).WithMany(y => y.Inscripciones).HasForeignKey(y => y.DeportistaId);
-                x.HasOne(y => y.Competicion).WithMany(y => y.Inscripciones).HasForeignKey(y => y.CompeticionId);
+                x.HasOne(y => y.Deportista).WithMany(y => y.Tiradas).HasForeignKey(y => y.DeportistaId);
+                x.HasOne(y => y.Competicion).WithMany(y => y.Tiradas).HasForeignKey(y => y.CompeticionId);
             });
             #endregion
 
@@ -95,21 +94,6 @@ namespace FederacionTiroOlimpicoEntity
                 x.Property(t => t.Id).ValueGeneratedNever();
                 x.Property(y => y.Nombre).IsRequired(true).HasMaxLength(120).IsUnicode(false);
                 x.Property(y => y.Observaciones).IsRequired(false).HasMaxLength(1000).IsUnicode(false);
-            });
-            #endregion
-
-            #region Arbitraje
-            modelBuilder.Entity<Arbitraje>(x =>
-            {
-                x.ToTable("Arbitrajes");
-                x.HasKey(y => new { y.CompeticionId, y.ArbitroId });
-                x.Property(t => t.Id).ValueGeneratedNever();
-                x.HasOne(y => y.Arbitro)
-                    .WithMany(y => y.Arbitrajes)
-                    .HasForeignKey(y => y.ArbitroId);
-                x.HasOne(y => y.Competicion)
-                    .WithMany(y => y.Arbitrajes)
-                    .HasForeignKey(y => y.CompeticionId);
             });
             #endregion
         }

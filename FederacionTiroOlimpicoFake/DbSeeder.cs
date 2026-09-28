@@ -89,18 +89,6 @@ namespace FederacionTiroOlimpicoEntity
             var inscripciones = tiradaFaker.Generate(20);
             context.TiradaDB?.AddRange(inscripciones);
             context.SaveChanges();
-
-            var competicionesParaArbitraje = competiciones.OrderBy(_ => Guid.NewGuid()).Take(10).ToList();
-
-            var arbitrajes = competicionesParaArbitraje.Select(competicion => new Arbitraje
-            {
-                Id = Guid.NewGuid(),
-                CompeticionId = competicion.Id,
-                ArbitroId = faker.PickRandom(arbitros).Id // un árbitro puede arbitrar varias competiciones
-            }).ToList();
-
-            context.ArbitrajeDB?.AddRange(arbitrajes);
-            context.SaveChanges();
         }
     }
 

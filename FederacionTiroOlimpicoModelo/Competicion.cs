@@ -49,14 +49,20 @@
         /// </summary>
         public Modalidad? Modalidad { get; set; }
 
+        public enum EstadoCompeticiones { Abierta, Cerrada, Finalizada }
         /// <summary>
-        /// Lista con arbitrajes
+        /// Estado de la competición
         /// </summary>
-        public ICollection<Arbitraje>? Arbitrajes { get; set; }
+        public EstadoCompeticiones Estado { get; set; }
 
         /// <summary>
-        /// Inscripciones en la competición
+        /// Arbitro responsable de la competición
         /// </summary>
-        public ICollection<Tirada>? Inscripciones { get; set; }
+        public Arbitro? Arbitro { get; set; }
+
+        /// <summary>
+        /// Tiradas en la competición
+        /// </summary>
+        public ICollection<Tirada>? Tiradas { get; set; }
     }
 }

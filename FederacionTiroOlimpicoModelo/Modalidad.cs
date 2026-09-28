@@ -23,12 +23,12 @@
         /// <summary>
         /// Número de series
         /// </summary>
-        public int? Series { get; set; }
+        public int? NumeroSeries { get; set; }
 
         /// <summary>
         /// Tipo de arma usada
         /// </summary>
-        public string TipoArma { get; set; }
+        public string? TipoArma { get; set; }
 
         /// <summary>
         /// Número de disparos por serie

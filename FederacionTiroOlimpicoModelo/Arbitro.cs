@@ -24,10 +24,5 @@
         /// Integrante de la federacíón
         /// </summary>
         public Integrante? Integrante { get; set; }
-
-        /// <summary>
-        /// Lista con arbitrajes
-        /// </summary>
-        public ICollection<Arbitraje>? Arbitrajes { get; set; }
     }
 }

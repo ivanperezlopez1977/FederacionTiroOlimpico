@@ -14,7 +14,7 @@
         /// <summary>
         /// Inscripciones del deportista en competiciones
         /// </summary>
-        public ICollection<Tirada>? Inscripciones { get; set; }
+        public ICollection<Tirada>? Tiradas { get; set; }
 
         public Guid IntegranteId { get; set; }
 

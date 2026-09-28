@@ -144,7 +144,6 @@ void InsertarValores()
                     {
                         CompeticionId = idCompeticiones[random.Next(idCompeticiones.Count - 1)],
                         DeportistaId = idDeportista[random.Next(idDeportista.Count - 1)],
-                        Fecha = DateTime.Now,
                         Puesto = random.Next(20),
                         Tanda = random.Next(3)
                     };
@@ -152,20 +151,6 @@ void InsertarValores()
                     _ = contexto.TiradaDB.Add(inscripcion);
                 }
                 _ = contexto.SaveChanges();
-
-                //if(!contexto.Arbitraje.Any())
-                //{
-                //    List<int> idArbitro = contexto.Arbitro.Select(x => x.Id).ToList();
-
-                //    for (int i = 0; i < idCompeticiones.Count; i++)
-                //    {
-                //        Arbitraje  arbitraje = new Arbitraje
-                //        {
-                //            CompeticionId=idCompeticiones[i],
-
-                //        }
-                //    }
-                //}
             }
         }
 

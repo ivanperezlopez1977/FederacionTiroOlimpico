@@ -51,7 +51,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Series = table.Column<int>(type: "int", nullable: true),
+                    NumeroSeries = table.Column<int>(type: "int", nullable: true),
                     TipoArma = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     DisparosSerie = table.Column<int>(type: "int", nullable: true),
@@ -112,11 +112,18 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Tipo = table.Column<int>(type: "int", nullable: false),
-                    ModalidadId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
+                    ModalidadId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
+                    Estado = table.Column<int>(type: "int", nullable: false),
+                    ArbitroId = table.Column<Guid>(type: "char(36)", nullable: true, collation: "ascii_general_ci")
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Competiciones", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Competiciones_Arbitros_ArbitroId",
+                        column: x => x.ArbitroId,
+                        principalTable: "Arbitros",
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Competiciones_Modalidades_ModalidadId",
                         column: x => x.ModalidadId,
@@ -127,37 +134,10 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Arbitrajes",
-                columns: table => new
-                {
-                    ArbitroId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
-                    CompeticionId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
-                    Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Arbitrajes", x => new { x.CompeticionId, x.ArbitroId });
-                    table.ForeignKey(
-                        name: "FK_Arbitrajes_Arbitros_ArbitroId",
-                        column: x => x.ArbitroId,
-                        principalTable: "Arbitros",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Arbitrajes_Competiciones_CompeticionId",
-                        column: x => x.CompeticionId,
-                        principalTable: "Competiciones",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                })
-                .Annotation("MySql:CharSet", "utf8mb4");
-
-            migrationBuilder.CreateTable(
                 name: "Tiradas",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
-                    Fecha = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Tanda = table.Column<int>(type: "int", nullable: false),
                     Puesto = table.Column<int>(type: "int", nullable: false),
                     Puntuacion = table.Column<int>(type: "int", nullable: false),
@@ -183,15 +163,15 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Arbitrajes_ArbitroId",
-                table: "Arbitrajes",
-                column: "ArbitroId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Arbitros_IntegranteId",
                 table: "Arbitros",
                 column: "IntegranteId",
                 unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Competiciones_ArbitroId",
+                table: "Competiciones",
+                column: "ArbitroId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Competiciones_ModalidadId",
@@ -219,19 +199,16 @@ namespace FederacionTiroOlimpicoEntity.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Arbitrajes");
-
-            migrationBuilder.DropTable(
                 name: "Tiradas");
-
-            migrationBuilder.DropTable(
-                name: "Arbitros");
 
             migrationBuilder.DropTable(
                 name: "Competiciones");
 
             migrationBuilder.DropTable(
                 name: "Deportistas");
+
+            migrationBuilder.DropTable(
+                name: "Arbitros");
 
             migrationBuilder.DropTable(
                 name: "Modalidades");

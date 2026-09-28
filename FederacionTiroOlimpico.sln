@@ -19,6 +19,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoMaui"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementos de la solución", "Elementos de la solución", "{4E4F1CFF-2B6E-4E0F-9F93-DB16F27CC097}"
 	ProjectSection(SolutionItems) = preProject
+		Diagrama E-R.png = Diagrama E-R.png
 		Notas.txt = Notas.txt
 	EndProjectSection
 EndProject

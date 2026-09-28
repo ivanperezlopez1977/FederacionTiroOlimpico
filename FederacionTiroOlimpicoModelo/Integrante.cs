@@ -23,12 +23,12 @@
         /// <summary>
         /// Dirección del federado
         /// </summary>
-        public string Direccion { get; set; }
+        public string? Direccion { get; set; }
 
         /// <summary>
         /// Teléfono del federado
         /// </summary>
-        public string Telefono { get; set; }
+        public string? Telefono { get; set; }
 
         /// <summary>
         /// Fecha de alta en la federación
