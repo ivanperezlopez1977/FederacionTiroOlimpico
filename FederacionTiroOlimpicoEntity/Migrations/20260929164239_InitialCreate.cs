@@ -23,10 +23,13 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Apellidos = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    FechaNacimiento = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Direccion = table.Column<string>(type: "longtext", nullable: false)
+                    PerfilUsuario = table.Column<int>(type: "int", nullable: false),
+                    Password = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Telefono = table.Column<string>(type: "longtext", nullable: false)
+                    FechaNacimiento = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    Direccion = table.Column<string>(type: "longtext", nullable: true)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Telefono = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     FechaAlta = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     FechaBaja = table.Column<DateTime>(type: "datetime(6)", nullable: true),
@@ -52,7 +55,7 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     Observaciones = table.Column<string>(type: "varchar(1000)", unicode: false, maxLength: 1000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     NumeroSeries = table.Column<int>(type: "int", nullable: true),
-                    TipoArma = table.Column<string>(type: "longtext", nullable: false)
+                    TipoArma = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     DisparosSerie = table.Column<int>(type: "int", nullable: true),
                     PuntuacionMaxima = table.Column<int>(type: "int", nullable: true),

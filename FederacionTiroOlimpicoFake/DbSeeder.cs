@@ -15,13 +15,18 @@ namespace FederacionTiroOlimpicoEntity
             var integranteFaker = new Faker<Integrante>()
                 .RuleFor(i => i.Id, f => Guid.NewGuid())
                 .RuleFor(i => i.Nombre, f => f.Name.FirstName())
+                .RuleFor(i => i.FechaAlta, f => f.Date.Past(5))
                 .RuleFor(i => i.Apellidos, f => f.Name.LastName())
+                .RuleFor(i => i.PerfilUsuario, f => f.PickRandom<Integrante.Perfil>())
                 .RuleFor(i => i.FechaNacimiento, f => f.Date.Past(30, DateTime.Now.AddYears(-18)))
                 .RuleFor(i => i.Direccion, f => f.Address.FullAddress())
                 .RuleFor(i => i.Telefono, f => f.Phone.PhoneNumber())
                 .RuleFor(i => i.Email, f => f.Internet.Email());
-
             var integrantes = integranteFaker.Generate(30);
+            integrantes.ForEach(x => 
+            {
+                x.EstablecerPassword("1234");
+            });
             context.IntegranteDB?.AddRange(integrantes);
             context.SaveChanges();
 

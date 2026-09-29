@@ -15,6 +15,17 @@
         /// </summary>
         public string Apellidos { get; set; }
 
+        public enum Perfil { Consulta, Administrador, Coordinador }
+        /// <summary>
+        /// Perfil del usuario en la aplicación
+        /// </summary>
+        public Perfil PerfilUsuario { get; set; }
+
+        /// <summary>
+        /// Contraseña del federado (almacenada como hash)
+        /// </summary>
+        public string? Password { get; set; }
+
         /// <summary>
         /// Fecha de nacimiento del federado
         /// </summary>
@@ -53,5 +64,21 @@
         public Deportista? Deportista { get; set; }
 
         public Arbitro? Arbitro { get; set; }
+
+        /// <summary>
+        /// Establece la contraseña generando su hash
+        /// </summary>
+        public void EstablecerPassword(string password)
+        {
+            Password = BCrypt.Net.BCrypt.HashPassword(password);
+        }
+
+        /// <summary>
+        /// Verifica si la contraseña introducida es correcta
+        /// </summary>
+        public bool VerificarPassword(string password)
+        {
+            return BCrypt.Net.BCrypt.Verify(password, Password);
+        }
     }
 }

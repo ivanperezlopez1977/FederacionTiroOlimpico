@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FederacionTiroOlimpicoEntity.Migrations
 {
     [DbContext(typeof(FederacionTiroOlimpicoContexto))]
-    [Migration("20260928173437_InitialCreate")]
+    [Migration("20260929164239_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -112,7 +112,6 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasColumnType("varchar(120)");
 
                     b.Property<string>("Direccion")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("Email")
@@ -138,8 +137,13 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<string>("Password")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("PerfilUsuario")
+                        .HasColumnType("int");
+
                     b.Property<string>("Telefono")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
@@ -179,7 +183,6 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("TipoArma")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
