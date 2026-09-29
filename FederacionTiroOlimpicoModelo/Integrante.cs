@@ -22,6 +22,11 @@
         public Perfil PerfilUsuario { get; set; }
 
         /// <summary>
+        /// Usuario para el acceso a la aplicación
+        /// </summary>
+        public string Usuario { get; set; }
+
+        /// <summary>
         /// Contraseña del federado (almacenada como hash)
         /// </summary>
         public string? Password { get; set; }
@@ -47,7 +52,7 @@
         public DateTime FechaAlta { get; set; }
 
         /// <summary>
-        /// Fecha de baja de la federación
+        /// Fecha de baja de la federación. Necesaria para la baja física o lógica del federado
         /// </summary>
         public DateTime? FechaBaja { get; set; }
 
@@ -57,7 +62,7 @@
         public byte[]? Foto { get; set; }
 
         /// <summary>
-        /// Correo electrónico del socio federado
+        /// Correo electrónico del federado
         /// </summary>
         public string? Email { get; set; }
 

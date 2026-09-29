@@ -25,6 +25,7 @@ namespace FederacionTiroOlimpicoEntity
             var integrantes = integranteFaker.Generate(30);
             integrantes.ForEach(x => 
             {
+                x.Usuario = $"{x.Nombre.ToLower()}.{x.Apellidos.ToLower()}";
                 x.EstablecerPassword("1234");
             });
             context.IntegranteDB?.AddRange(integrantes);

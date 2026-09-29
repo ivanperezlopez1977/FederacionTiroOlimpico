@@ -16,6 +16,16 @@
         public bool Internacional { get; set; }
 
         /// <summary>
+        /// Licencia del federado como árbitro nacional
+        /// </summary>
+        public string? LicenciaFederativaNacional { get; set; }
+
+        /// <summary>
+        /// Licencia del federado como árbitro internacional
+        /// </summary>
+        public string? LicenciaFederativaInternacional { get; set; }
+
+        /// <summary>
         /// Clave foránea de Integrante
         /// </summary>
         public Guid IntegranteId { get; set; }
