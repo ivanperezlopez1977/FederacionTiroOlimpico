@@ -11,17 +11,12 @@
         public DateTime AltaArbitro { get; set; }
 
         /// <summary>
-        /// True si es árbitro internacional
-        /// </summary>
-        public bool Internacional { get; set; }
-
-        /// <summary>
-        /// Licencia del federado como árbitro nacional
+        /// Licencia del federado como árbitro nacional (licencia expedida por la RFETO)
         /// </summary>
         public string? LicenciaFederativaNacional { get; set; }
 
         /// <summary>
-        /// Licencia del federado como árbitro internacional
+        /// Licencia del federado como árbitro internacional (licencia expedida por la ISSF)
         /// </summary>
         public string? LicenciaFederativaInternacional { get; set; }
 

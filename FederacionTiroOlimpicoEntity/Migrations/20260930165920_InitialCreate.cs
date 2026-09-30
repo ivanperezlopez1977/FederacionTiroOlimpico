@@ -24,6 +24,8 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     Apellidos = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     PerfilUsuario = table.Column<int>(type: "int", nullable: false),
+                    Usuario = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
                     Password = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     FechaNacimiento = table.Column<DateTime>(type: "datetime(6)", nullable: false),
@@ -73,7 +75,10 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 {
                     Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     AltaArbitro = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Internacional = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    LicenciaFederativaNacional = table.Column<string>(type: "longtext", nullable: true)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    LicenciaFederativaInternacional = table.Column<string>(type: "longtext", nullable: true)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
                     IntegranteId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
                 },
                 constraints: table =>

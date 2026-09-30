@@ -105,7 +105,8 @@ void InsertarValores()
                 {
                     IntegranteId = idIntegrantes[random.Next(0, idIntegrantes.Count - 1)],
                     AltaArbitro = DateTime.Now,
-                    Internacional = Convert.ToBoolean(random.Next(0, 1))
+                    LicenciaFederativaNacional = "N_Licencia" + random.Next(1000, 9999).ToString(),
+                    LicenciaFederativaInternacional = "I_Licencia" + random.Next(1000, 9999).ToString()
                 };
 
                 _ = contexto.ArbitroDB.Add(arbitro);
@@ -157,9 +158,9 @@ void InsertarValores()
         Console.WriteLine("Datos insertados. Presione cualquier tecla para continuar...");
         Console.ReadKey();
     }
-    catch(Exception ex)
-    { 
-        Console.WriteLine(ex.Message); 
+    catch (Exception ex)
+    {
+        Console.WriteLine(ex.Message);
     }
 }
 

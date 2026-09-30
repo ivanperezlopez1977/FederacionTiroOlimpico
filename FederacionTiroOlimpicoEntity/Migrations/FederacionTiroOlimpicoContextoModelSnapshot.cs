@@ -33,8 +33,11 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.Property<Guid>("IntegranteId")
                         .HasColumnType("char(36)");
 
-                    b.Property<bool>("Internacional")
-                        .HasColumnType("tinyint(1)");
+                    b.Property<string>("LicenciaFederativaInternacional")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("LicenciaFederativaNacional")
+                        .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
@@ -141,6 +144,10 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Telefono")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Usuario")
+                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
