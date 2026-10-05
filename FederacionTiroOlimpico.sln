@@ -20,10 +20,16 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementos de la solución", "Elementos de la solución", "{4E4F1CFF-2B6E-4E0F-9F93-DB16F27CC097}"
 	ProjectSection(SolutionItems) = preProject
 		Diagrama E-R.png = Diagrama E-R.png
+		logo-federacion-tiro-olimpico.svg = logo-federacion-tiro-olimpico.svg
 		Notas.txt = Notas.txt
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoFake", "FederacionTiroOlimpicoFake\FederacionTiroOlimpicoFake.csproj", "{237D4FCF-E639-4B56-AD92-D77B0E58C104}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MemoriaProyecto", "MemoriaProyecto", "{26B3D9D6-2519-4708-8279-F0D353896CED}"
+	ProjectSection(SolutionItems) = preProject
+		Memoria_Proyecto.doc = Memoria_Proyecto.doc
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
