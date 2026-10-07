@@ -1,3 +1,6 @@
+Enlaces de interés:
+https://www.entityframeworktutorial.net/
+
 Docker:
 docker run --name MySql_FederacionTiroOlimpico -e MYSQL_ROOT_PASSWORD=1234 -p 3306:3306 -d mysql:latest
 
