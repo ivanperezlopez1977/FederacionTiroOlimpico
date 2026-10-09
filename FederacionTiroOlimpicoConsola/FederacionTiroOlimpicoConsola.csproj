@@ -19,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\FederacionTiroOlimpicoEntity\FederacionTiroOlimpicoEntity.csproj" />
     <ProjectReference Include="..\FederacionTiroOlimpicoFake\FederacionTiroOlimpicoFake.csproj" />
+    <ProjectReference Include="..\FederacionTiroOlimpicoModelo\FederacionTiroOlimpicoModelo.csproj" />
   </ItemGroup>
 
   <ItemGroup>

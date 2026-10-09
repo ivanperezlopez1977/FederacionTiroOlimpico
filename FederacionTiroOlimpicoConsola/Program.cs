@@ -1,6 +1,5 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
-using FederacionTiroOlimpicoConsultasLectura;
 using FederacionTiroOlimpicoEntity;
 using FederacionTiroOlimpicoModelo;
 using Microsoft.EntityFrameworkCore;
@@ -187,13 +186,11 @@ void TruncarValores()
 /// </summary>
 void SeleccionarIntegrantes()
 {
-    IntegrantesLectura lista = new IntegrantesLectura();
-
-    List<Integrante> integrantes = lista.listaIntegrantes().ToList();
+    List<Integrante> integrantes = contexto.IntegranteDB.ToList();
 
     foreach (Integrante integrante in integrantes)
     {
-        Console.WriteLine(integrante.Nombre);
+        Console.WriteLine("{0}, {1} - {2}", integrante.Apellidos, integrante.Nombre, integrante.PerfilUsuario);
     }
 
     Console.ReadKey();
