@@ -16,9 +16,4 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\FederacionTiroOlimpicoConsultasEscritura\FederacionTiroOlimpicoConsultasEscritura.csproj" />
-    <ProjectReference Include="..\FederacionTiroOlimpicoConsultasLectura\FederacionTiroOlimpicoConsultasLectura.csproj" />
-  </ItemGroup>
-
 </Project>

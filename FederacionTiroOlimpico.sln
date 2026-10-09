@@ -7,10 +7,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FederacionTiroOlimpicoEntit
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FederacionTiroOlimpicoConsola", "FederacionTiroOlimpicoTest\FederacionTiroOlimpicoConsola.csproj", "{7B21F565-DD1D-4C62-AF56-33113F0907C5}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FederacionTiroOlimpicoConsultasLectura", "FederacionTiroOlimpicoConsultasLectura\FederacionTiroOlimpicoConsultasLectura.csproj", "{89F6DD64-9DEB-4132-B8FA-D9BC3DA36F13}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FederacionTiroOlimpicoConsultasEscritura", "FederacionTiroOlimpicoConsultasEscritura\FederacionTiroOlimpicoConsultasEscritura.csproj", "{1667CCD2-F071-459E-9A05-151001E9D8BE}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FederacionTiroOlimpicoAPI", "FederacionTiroOlimpicoAPI\FederacionTiroOlimpicoAPI.csproj", "{E97ACD08-8D87-45CA-A312-B71CEF8F1130}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FederacionTiroOlimpicoModelo", "FederacionTiroOlimpicoModelo\FederacionTiroOlimpicoModelo.csproj", "{96E8FDD1-9924-437C-8F06-9CED54F99203}"
@@ -20,7 +16,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementos de la solución", "Elementos de la solución", "{4E4F1CFF-2B6E-4E0F-9F93-DB16F27CC097}"
 	ProjectSection(SolutionItems) = preProject
 		casos-de-uso-federacion-tiro.svg = casos-de-uso-federacion-tiro.svg
-		icono-federacion-tiro-olimpico-512.png = icono-federacion-tiro-olimpico-512.png
 		icono-federacion-tiro-olimpico.ico = icono-federacion-tiro-olimpico.ico
 		icono-federacion-tiro-olimpico.svg = icono-federacion-tiro-olimpico.svg
 		logo-federacion-tiro-olimpico.svg = logo-federacion-tiro-olimpico.svg
@@ -49,14 +44,6 @@ Global
 		{7B21F565-DD1D-4C62-AF56-33113F0907C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7B21F565-DD1D-4C62-AF56-33113F0907C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7B21F565-DD1D-4C62-AF56-33113F0907C5}.Release|Any CPU.Build.0 = Release|Any CPU
-		{89F6DD64-9DEB-4132-B8FA-D9BC3DA36F13}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{89F6DD64-9DEB-4132-B8FA-D9BC3DA36F13}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{89F6DD64-9DEB-4132-B8FA-D9BC3DA36F13}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{89F6DD64-9DEB-4132-B8FA-D9BC3DA36F13}.Release|Any CPU.Build.0 = Release|Any CPU
-		{1667CCD2-F071-459E-9A05-151001E9D8BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{1667CCD2-F071-459E-9A05-151001E9D8BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{1667CCD2-F071-459E-9A05-151001E9D8BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{1667CCD2-F071-459E-9A05-151001E9D8BE}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E97ACD08-8D87-45CA-A312-B71CEF8F1130}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E97ACD08-8D87-45CA-A312-B71CEF8F1130}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E97ACD08-8D87-45CA-A312-B71CEF8F1130}.Release|Any CPU.ActiveCfg = Release|Any CPU
