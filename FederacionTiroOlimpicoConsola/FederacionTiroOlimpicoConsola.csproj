@@ -22,10 +22,4 @@
     <ProjectReference Include="..\FederacionTiroOlimpicoModelo\FederacionTiroOlimpicoModelo.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Update="ValoresTablas\DatosDePrueba.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-
 </Project>
