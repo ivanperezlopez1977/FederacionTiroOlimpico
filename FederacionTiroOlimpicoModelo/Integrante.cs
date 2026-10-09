@@ -29,7 +29,7 @@
         /// <summary>
         /// Contraseña del federado (almacenada como hash)
         /// </summary>
-        public string? Password { get; set; }
+        public string Password { get; set; }
 
         /// <summary>
         /// Fecha de nacimiento del federado
