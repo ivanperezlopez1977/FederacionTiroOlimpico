@@ -1,7 +1,7 @@
 Enlaces de interés:
 https://www.entityframeworktutorial.net/
 
-Docker:
+Docker - Opcional para ser usado como base de datos:
 docker run --name MySql_FederacionTiroOlimpico -e MYSQL_ROOT_PASSWORD=1234 -p 3306:3306 -d mysql:latest
 
 docker ps -a

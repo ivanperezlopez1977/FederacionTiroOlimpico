@@ -23,9 +23,10 @@ namespace FederacionTiroOlimpicoEntity
                 .RuleFor(i => i.Telefono, f => f.Phone.PhoneNumber())
                 .RuleFor(i => i.Email, f => f.Internet.Email());
             var integrantes = integranteFaker.Generate(30);
+            int conta = 0;
             integrantes.ForEach(x => 
             {
-                x.Usuario = $"{x.Nombre.ToLower()}.{x.Apellidos.ToLower()}";
+                x.Usuario = $"usuario-{conta++}";
                 x.EstablecerPassword("1234");
             });
             context.IntegranteDB?.AddRange(integrantes);
