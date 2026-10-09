@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Icono Federación de Tiro Olímpico">
+  <title>Icono Federación de Tiro Olímpico</title>
+  <!-- Fondo -->
+  <rect width="256" height="256" rx="56" fill="#12284c"/>
+  <!-- Aro dorado -->
+  <circle cx="128" cy="128" r="100" fill="none" stroke="#c9a227" stroke-width="7"/>
+  <!-- Diana simplificada -->
+  <circle cx="128" cy="128" r="90" fill="#f4f1ea"/>
+  <circle cx="128" cy="128" r="68" fill="#12284c"/>
+  <circle cx="128" cy="128" r="46" fill="#f4f1ea"/>
+  <circle cx="128" cy="128" r="26" fill="#c8102e"/>
+  <!-- Retícula -->
+  <g stroke="#c9a227" stroke-width="9" stroke-linecap="round">
+    <line x1="128" y1="14" x2="128" y2="66"/>
+    <line x1="128" y1="190" x2="128" y2="242"/>
+    <line x1="14" y1="128" x2="66" y2="128"/>
+    <line x1="190" y1="128" x2="242" y2="128"/>
+  </g>
+  <!-- Impacto central -->
+  <circle cx="128" cy="128" r="7" fill="#f4f1ea"/>
+</svg>

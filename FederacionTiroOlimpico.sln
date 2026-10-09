@@ -20,6 +20,9 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementos de la solución", "Elementos de la solución", "{4E4F1CFF-2B6E-4E0F-9F93-DB16F27CC097}"
 	ProjectSection(SolutionItems) = preProject
 		casos-de-uso-federacion-tiro.svg = casos-de-uso-federacion-tiro.svg
+		icono-federacion-tiro-olimpico-512.png = icono-federacion-tiro-olimpico-512.png
+		icono-federacion-tiro-olimpico.ico = icono-federacion-tiro-olimpico.ico
+		icono-federacion-tiro-olimpico.svg = icono-federacion-tiro-olimpico.svg
 		logo-federacion-tiro-olimpico.svg = logo-federacion-tiro-olimpico.svg
 		modelo-er-federacion-tiro.svg = modelo-er-federacion-tiro.svg
 		Notas.txt = Notas.txt
