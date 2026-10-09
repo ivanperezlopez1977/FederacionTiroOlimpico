@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="1060" viewBox="0 0 1270 1060">
+<title>Modelo entidad-relación (patas de gallo) - Federación de Tiro Olímpico</title>
+<rect width="1270" height="1060" fill="#FFFFFF"/>
+<polyline points="490,200 195,200 195,450" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<polyline points="780,200 1075,200 1075,450" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<polyline points="195,548 195,700" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<polyline points="490,780 340,780" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<polyline points="930,780 780,780" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<polyline points="1075,592 1075,650 635,650 635,700" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="479.0" y1="207.0" x2="479.0" y2="193.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="473.0" y1="207.0" x2="473.0" y2="193.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="188.0" y1="439.0" x2="202.0" y2="439.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<circle cx="195.0" cy="428.0" r="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.3"/>
+<text x="342" y="204" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-style="italic" fill="#444441" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">puede ser</text>
+<line x1="791.0" y1="193.0" x2="791.0" y2="207.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="797.0" y1="193.0" x2="797.0" y2="207.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="1068.0" y1="439.0" x2="1082.0" y2="439.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<circle cx="1075.0" cy="428.0" r="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.3"/>
+<text x="927" y="204" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-style="italic" fill="#444441" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">puede ser</text>
+<line x1="202.0" y1="559.0" x2="188.0" y2="559.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="202.0" y1="565.0" x2="188.0" y2="565.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="195.0" y1="685.0" x2="187.0" y2="700.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="195.0" y1="685.0" x2="195.0" y2="700.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="195.0" y1="685.0" x2="203.0" y2="700.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<circle cx="195.0" cy="676.0" r="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.3"/>
+<text x="195" y="628" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-style="italic" fill="#444441" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">realiza</text>
+<line x1="479.0" y1="787.0" x2="479.0" y2="773.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="473.0" y1="787.0" x2="473.0" y2="773.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="355.0" y1="780.0" x2="340.0" y2="772.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="355.0" y1="780.0" x2="340.0" y2="780.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="355.0" y1="780.0" x2="340.0" y2="788.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<circle cx="364.0" cy="780.0" r="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.3"/>
+<text x="415" y="784" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-style="italic" fill="#444441" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">incluye</text>
+<line x1="919.0" y1="787.0" x2="919.0" y2="773.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="913.0" y1="787.0" x2="913.0" y2="773.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="795.0" y1="780.0" x2="780.0" y2="772.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="795.0" y1="780.0" x2="780.0" y2="780.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="795.0" y1="780.0" x2="780.0" y2="788.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<circle cx="804.0" cy="780.0" r="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.3"/>
+<text x="855" y="784" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-style="italic" fill="#444441" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">se disputa en</text>
+<line x1="1082.0" y1="603.0" x2="1068.0" y2="603.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<circle cx="1075.0" cy="614.0" r="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.3"/>
+<line x1="635.0" y1="685.0" x2="627.0" y2="700.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="635.0" y1="685.0" x2="635.0" y2="700.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<line x1="635.0" y1="685.0" x2="643.0" y2="700.0" stroke="#5F5E5A" stroke-width="1.3" fill="none"/>
+<circle cx="635.0" cy="676.0" r="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.3"/>
+<text x="855" y="654" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-style="italic" fill="#444441" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">dirige</text>
+<rect x="490" y="30" width="290" height="318" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="1.4"/>
+<path d="M490,62 V36 a6,6 0 0 1 6,-6 H774 a6,6 0 0 1 6,6 V62 Z" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.4"/>
+<text x="635.0" y="51" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#3C3489">Integrante</text>
+<text x="499" y="77" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#534AB7">PK</text>
+<text x="526" y="77" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A" text-decoration="underline">Id</text>
+<text x="771" y="77" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<rect x="491" y="84" width="288" height="22" fill="#F7F6F2"/>
+<text x="526" y="99" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Nombre</text>
+<text x="771" y="99" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string</text>
+<text x="526" y="121" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Apellidos</text>
+<text x="771" y="121" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string</text>
+<rect x="491" y="128" width="288" height="22" fill="#F7F6F2"/>
+<text x="526" y="143" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">PerfilUsuario</text>
+<text x="771" y="143" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">enum Perfil</text>
+<text x="526" y="165" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Usuario</text>
+<text x="771" y="165" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string</text>
+<rect x="491" y="172" width="288" height="22" fill="#F7F6F2"/>
+<text x="526" y="187" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Password</text>
+<text x="771" y="187" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string?</text>
+<text x="526" y="209" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">FechaNacimiento</text>
+<text x="771" y="209" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">DateTime</text>
+<rect x="491" y="216" width="288" height="22" fill="#F7F6F2"/>
+<text x="526" y="231" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Direccion</text>
+<text x="771" y="231" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string?</text>
+<text x="526" y="253" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Telefono</text>
+<text x="771" y="253" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string?</text>
+<rect x="491" y="260" width="288" height="22" fill="#F7F6F2"/>
+<text x="526" y="275" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">FechaAlta</text>
+<text x="771" y="275" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">DateTime</text>
+<text x="526" y="297" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">FechaBaja</text>
+<text x="771" y="297" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">DateTime?</text>
+<rect x="491" y="304" width="288" height="22" fill="#F7F6F2"/>
+<text x="526" y="319" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Foto</text>
+<text x="771" y="319" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">byte[]?</text>
+<text x="526" y="341" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Email</text>
+<text x="771" y="341" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string?</text>
+<rect x="50" y="450" width="290" height="98" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="1.4"/>
+<path d="M50,482 V456 a6,6 0 0 1 6,-6 H334 a6,6 0 0 1 6,6 V482 Z" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.4"/>
+<text x="195.0" y="471" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#3C3489">Deportista</text>
+<text x="59" y="497" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#534AB7">PK</text>
+<text x="86" y="497" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A" text-decoration="underline">Id</text>
+<text x="331" y="497" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<rect x="51" y="504" width="288" height="22" fill="#F7F6F2"/>
+<text x="86" y="519" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Categoria</text>
+<text x="331" y="519" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">enum</text>
+<text x="59" y="541" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#BA7517">FK</text>
+<text x="86" y="541" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">IntegranteId</text>
+<text x="331" y="541" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<rect x="930" y="450" width="290" height="142" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="1.4"/>
+<path d="M930,482 V456 a6,6 0 0 1 6,-6 H1214 a6,6 0 0 1 6,6 V482 Z" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.4"/>
+<text x="1075.0" y="471" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#3C3489">Arbitro</text>
+<text x="939" y="497" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#534AB7">PK</text>
+<text x="966" y="497" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A" text-decoration="underline">Id</text>
+<text x="1211" y="497" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<rect x="931" y="504" width="288" height="22" fill="#F7F6F2"/>
+<text x="966" y="519" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">AltaArbitro</text>
+<text x="1211" y="519" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">DateTime</text>
+<text x="966" y="541" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">LicenciaFederativaNacional</text>
+<text x="1211" y="541" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string?</text>
+<rect x="931" y="548" width="288" height="22" fill="#F7F6F2"/>
+<text x="966" y="563" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">LicenciaFederativaInternacional</text>
+<text x="1211" y="563" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string?</text>
+<text x="939" y="585" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#BA7517">FK</text>
+<text x="966" y="585" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">IntegranteId</text>
+<text x="1211" y="585" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<rect x="50" y="700" width="290" height="164" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="1.4"/>
+<path d="M50,732 V706 a6,6 0 0 1 6,-6 H334 a6,6 0 0 1 6,6 V732 Z" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.4"/>
+<text x="195.0" y="721" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#3C3489">Tirada</text>
+<text x="59" y="747" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#534AB7">PK</text>
+<text x="86" y="747" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A" text-decoration="underline">Id</text>
+<text x="331" y="747" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<rect x="51" y="754" width="288" height="22" fill="#F7F6F2"/>
+<text x="86" y="769" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Tanda</text>
+<text x="331" y="769" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">int</text>
+<text x="86" y="791" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Puesto</text>
+<text x="331" y="791" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">int</text>
+<rect x="51" y="798" width="288" height="22" fill="#F7F6F2"/>
+<text x="86" y="813" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Puntuacion</text>
+<text x="331" y="813" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">int</text>
+<text x="59" y="835" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#BA7517">FK</text>
+<text x="86" y="835" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">DeportistaId</text>
+<text x="331" y="835" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<rect x="51" y="842" width="288" height="22" fill="#F7F6F2"/>
+<text x="59" y="857" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#BA7517">FK</text>
+<text x="86" y="857" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">CompeticionId</text>
+<text x="331" y="857" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<rect x="490" y="700" width="290" height="186" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="1.4"/>
+<path d="M490,732 V706 a6,6 0 0 1 6,-6 H774 a6,6 0 0 1 6,6 V732 Z" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.4"/>
+<text x="635.0" y="721" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#3C3489">Competicion</text>
+<text x="499" y="747" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#534AB7">PK</text>
+<text x="526" y="747" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A" text-decoration="underline">Id</text>
+<text x="771" y="747" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<rect x="491" y="754" width="288" height="22" fill="#F7F6F2"/>
+<text x="526" y="769" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">FechaCompeticion</text>
+<text x="771" y="769" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">DateTime</text>
+<text x="526" y="791" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Observaciones</text>
+<text x="771" y="791" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string?</text>
+<rect x="491" y="798" width="288" height="22" fill="#F7F6F2"/>
+<text x="526" y="813" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Tipo</text>
+<text x="771" y="813" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">enum</text>
+<text x="526" y="835" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Estado</text>
+<text x="771" y="835" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">enum</text>
+<rect x="491" y="842" width="288" height="22" fill="#F7F6F2"/>
+<text x="499" y="857" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#BA7517">FK</text>
+<text x="526" y="857" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">ModalidadId</text>
+<text x="771" y="857" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<text x="499" y="879" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#BA7517">FK</text>
+<text x="526" y="879" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">ArbitroId</text>
+<text x="771" y="879" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid?</text>
+<rect x="930" y="700" width="290" height="230" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="1.4"/>
+<path d="M930,732 V706 a6,6 0 0 1 6,-6 H1214 a6,6 0 0 1 6,6 V732 Z" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.4"/>
+<text x="1075.0" y="721" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#3C3489">Modalidad</text>
+<text x="939" y="747" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#534AB7">PK</text>
+<text x="966" y="747" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A" text-decoration="underline">Id</text>
+<text x="1211" y="747" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">Guid</text>
+<rect x="931" y="754" width="288" height="22" fill="#F7F6F2"/>
+<text x="966" y="769" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Nombre</text>
+<text x="1211" y="769" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string</text>
+<text x="966" y="791" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Descripcion</text>
+<text x="1211" y="791" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string?</text>
+<rect x="931" y="798" width="288" height="22" fill="#F7F6F2"/>
+<text x="966" y="813" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Observaciones</text>
+<text x="1211" y="813" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string?</text>
+<text x="966" y="835" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">NumeroSeries</text>
+<text x="1211" y="835" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">int?</text>
+<rect x="931" y="842" width="288" height="22" fill="#F7F6F2"/>
+<text x="966" y="857" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">TipoArma</text>
+<text x="1211" y="857" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">string?</text>
+<text x="966" y="879" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">DisparosSerie</text>
+<text x="1211" y="879" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">int?</text>
+<rect x="931" y="886" width="288" height="22" fill="#F7F6F2"/>
+<text x="966" y="901" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">PuntuacionMaxima</text>
+<text x="1211" y="901" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">int?</text>
+<text x="966" y="923" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#2C2C2A">Olimpica</text>
+<text x="1211" y="923" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#73726C">bool?</text>
+<text x="50" y="985" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5F5E5A">PK = clave primaria · FK = clave foránea · ? = admite nulos</text>
+<text x="50" y="1002" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5F5E5A">Notación de patas de gallo: || uno exacto · |o cero o uno · o{ cero o muchos.</text>
+<text x="50" y="1019" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5F5E5A">FechaLimite (Competicion) es una propiedad calculada de solo lectura (FechaCompeticion + 7 días) y no se mapea a columna.</text>
+<text x="50" y="1036" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5F5E5A">Competicion.ArbitroId es una FK de sombra: EF Core la crea aunque la clase solo declara la propiedad de navegación Arbitro.</text>
+</svg>

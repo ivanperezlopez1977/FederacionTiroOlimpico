@@ -11,7 +11,7 @@
         public string Nombre { get; set; }
 
         /// <summary>
-        /// Apellidos
+        /// Apellidos del federado
         /// </summary>
         public string Apellidos { get; set; }
 

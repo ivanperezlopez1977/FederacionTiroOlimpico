@@ -7,12 +7,12 @@
     public class Tirada : ClaseBase
     {
         /// <summary>
-        /// Tanda en la que tira el federado
+        /// Tanda en la que tira el federado (1º, 2º, 3º, ...)
         /// </summary>
         public int Tanda { get; set; }
 
         /// <summary>
-        /// Puesto dentro de la tanda
+        /// Puesto dentro de la tanda (1 al 40 según galería)
         /// </summary>
         public int Puesto { get; set; }
 

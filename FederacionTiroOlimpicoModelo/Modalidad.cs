@@ -1,4 +1,6 @@
-﻿namespace FederacionTiroOlimpicoModelo
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace FederacionTiroOlimpicoModelo
 {
     /// <summary>
     /// Modalidad de la conpetición
@@ -8,6 +10,7 @@
         /// <summary>
         /// Nombre de la modalidad
         /// </summary>
+        [Required(ErrorMessage = "El nombre de la modalidad es obligatorio")]
         public string Nombre { get; set; }
 
         /// <summary>
