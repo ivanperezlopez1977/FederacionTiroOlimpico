@@ -4,7 +4,15 @@ using Microsoft.EntityFrameworkCore;
 namespace FederacionTiroOlimpicoEntity
 {
     public class FederacionTiroOlimpicoContexto : DbContext
-    {
+    {   
+        private readonly string _connectionString;
+
+        public FederacionTiroOlimpicoContexto(DbContextOptions<FederacionTiroOlimpicoContexto> options)
+            : base(options)
+        {
+            
+        }
+
         /*
          * add-migration CreateFederacionDB
          * To undo this action, use Remove-Migration.
@@ -18,15 +26,13 @@ namespace FederacionTiroOlimpicoEntity
         public virtual DbSet<Modalidad> ModalidadDB { get; set; }
         public virtual DbSet<Integrante> IntegranteDB { get; set; }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                string connectionString = @"Server=127.0.0.1;Port=3306;Database=FederacionTiroOlimpicoDB;User=root;Password=1234;";
-
-                optionsBuilder.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
-            }
-        }
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    if (!optionsBuilder.IsConfigured)
+        //    {
+        //        optionsBuilder.UseMySql(_connectionString, ServerVersion.AutoDetect(_connectionString));
+        //    }
+        //}
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

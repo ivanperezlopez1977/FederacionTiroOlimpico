@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
-namespace FederacionTiroOlimpicoMaui
+﻿namespace FederacionTiroOlimpicoMaui
 {
     public partial class App : Application
     {

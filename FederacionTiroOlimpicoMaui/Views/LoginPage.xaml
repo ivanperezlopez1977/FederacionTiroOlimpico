@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FederacionTiroOlimpicoMaui.ViewModels"
+             x:Class="FederacionTiroOlimpicoMaui.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <VerticalStackLayout VerticalOptions="Center"
+                              HorizontalOptions="Center"
+                              WidthRequest="320"
+                              Spacing="16"
+                              Padding="24">
+
+            <Label Text="Federación de Tiro Olímpico"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,24" />
+
+            <Entry Placeholder="Usuario"
+                   Text="{Binding Usuario}"
+                   ReturnType="Next" />
+
+            <Entry Placeholder="Contraseña"
+                   Text="{Binding Password}"
+                   IsPassword="True"
+                   ReturnType="Go"
+                   ReturnCommand="{Binding IniciarSesionCommand}" />
+
+            <Label Text="{Binding MensajeError}"
+                   TextColor="Red"
+                   IsVisible="{Binding MensajeError, Converter={StaticResource StringToBoolConverter}}"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Entrar"
+                    Command="{Binding IniciarSesionCommand}"
+                    IsEnabled="{Binding IniciandoSesion, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <ActivityIndicator IsRunning="{Binding IniciandoSesion}"
+                                IsVisible="{Binding IniciandoSesion}"
+                                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
