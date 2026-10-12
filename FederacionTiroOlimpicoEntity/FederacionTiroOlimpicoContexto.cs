@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 namespace FederacionTiroOlimpicoEntity
 {
     public class FederacionTiroOlimpicoContexto : DbContext
-    {   
-        private readonly string _connectionString;
+    {
+        public FederacionTiroOlimpicoContexto() { }
 
         public FederacionTiroOlimpicoContexto(DbContextOptions<FederacionTiroOlimpicoContexto> options)
             : base(options)
         {
-            
+
         }
 
         /*

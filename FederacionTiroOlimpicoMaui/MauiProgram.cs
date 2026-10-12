@@ -3,7 +3,9 @@ using FederacionTiroOlimpicoMaui.Services;
 using FederacionTiroOlimpicoMaui.ViewModels;
 using FederacionTiroOlimpicoMaui.Views;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using System.Reflection;
 
 namespace FederacionTiroOlimpicoMaui;
 
@@ -12,6 +14,16 @@ public static class MauiProgram
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
+
+        var assembly = Assembly.GetExecutingAssembly();
+        using var stream = assembly.GetManifestResourceStream(
+            "FederacionTiroOlimpicoMaui.appsettings.json");
+        if (stream == null)
+            throw new InvalidOperationException(
+                "No se encuentra appsettings.json como recurso.");
+        
+        builder.Configuration.AddJsonStream(stream);
+
         builder
             .UseMauiApp<App>()
             .ConfigureFonts(fonts =>
@@ -32,8 +44,8 @@ public static class MauiProgram
         //   - Dispositivo físico (móvil real) o fuera de tu red local: ninguna de las
         //     dos funciona — necesitas la IP de tu PC en la red, o pasar a una API intermedia.
         
-        var host = DeviceInfo.Platform == DevicePlatform.Android ? "10.0.2.2" : "localhost";
-        var connectionString = $"Server={host};Port=3306;Database=FederacionTiroOlimpicoDB;User=root;Password=1234;";
+        var host = DeviceInfo.Platform == DevicePlatform.Android ? builder.Configuration["ConnectionStrings:HostAndroid"] : builder.Configuration["Host"];
+        var connectionString = $"Server={host};Port={builder.Configuration["ConnectionStrings:Port"]};Database={builder.Configuration["ConnectionStrings:Database"]};User={builder.Configuration["ConnectionStrings:User"]};Password={builder.Configuration["ConnectionStrings:Password"]};";
         // Transient: evita el problema de un servicio de larga vida (Singleton)
         // dependiendo de un DbContext de corta vida (Scoped por defecto). En MAUI,
         // sin scope por request como en una API, Transient es lo más seguro.
