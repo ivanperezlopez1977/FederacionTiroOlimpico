@@ -2,8 +2,6 @@ using System.Globalization;
 
 namespace FederacionTiroOlimpicoMaui.Converters;
 
-// true cuando el string no está vacío — usado para mostrar el Label de error
-// solo cuando hay un mensaje que mostrar
 public class StringToBoolConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)

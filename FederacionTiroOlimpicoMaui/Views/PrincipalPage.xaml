@@ -6,7 +6,5 @@
 
     <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
         <Label Text="¡Login correcto!" FontSize="20" FontAttributes="Bold" />
-        <Label Text="Aquí irá la pantalla principal (Competiciones, Deportistas, Árbitros...)."
-               HorizontalTextAlignment="Center" />
     </VerticalStackLayout>
 </ContentPage>

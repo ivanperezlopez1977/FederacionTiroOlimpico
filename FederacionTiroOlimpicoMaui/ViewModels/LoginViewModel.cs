@@ -50,15 +50,13 @@ public partial class LoginViewModel : ObservableObject
             }
 
             _authState.IntegranteActual = integrante;
-            Password = string.Empty; // no dejar la contraseña en memoria más de lo necesario
+            Password = string.Empty; // Limpiar la contraseña una vez usada, no dejar en memoria
 
-            // AppShell define esta ruta como la pantalla principal tras el login
+            // Navegar a la página principal de la aplicación si el usuario es válido.
             await Shell.Current.GoToAsync("//principal");
         }
         catch (Exception ex)
         {
-            // En desarrollo, útil ver el motivo real (ej. no llega al MySQL de Docker).
-            // Antes de producción, cambia esto por un mensaje genérico.
             MensajeError = $"No se pudo conectar: {ex.Message}";
         }
         finally

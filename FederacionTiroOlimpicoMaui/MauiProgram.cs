@@ -21,7 +21,7 @@ public static class MauiProgram
         if (stream == null)
             throw new InvalidOperationException(
                 "No se encuentra appsettings.json como recurso.");
-        
+
         builder.Configuration.AddJsonStream(stream);
 
         builder
@@ -31,24 +31,16 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
             });
 
-        // --- Conexión a MySQL en Docker (contenedor MySql_Federacion, puerto 3306) ---
-        // Reutiliza tu FederacionTiroOlimpicoContexto real (del proyecto
-        // FederacionTiroOlimpicoEntity) en vez de duplicar el mapeo EF Core aquí.
-        // Al registrar las opciones vía DI, tu comprobación "if (!optionsBuilder.IsConfigured)"
-        // hace que el bloque con la cadena hardcodeada (127.0.0.1/1234) se ignore solo.
-        //
-        // IMPORTANTE: el host cambia según desde dónde corra la app.
+        // El host cambia según desde dónde corra la app.
         //   - Windows / macOS / iOS (simulador): localhost (o 127.0.0.1) funciona tal cual.
         //   - Emulador Android: "localhost" apunta al propio emulador, no a tu PC.
         //     Android reserva 10.0.2.2 como alias de la máquina anfitriona.
         //   - Dispositivo físico (móvil real) o fuera de tu red local: ninguna de las
         //     dos funciona — necesitas la IP de tu PC en la red, o pasar a una API intermedia.
-        
+
         var host = DeviceInfo.Platform == DevicePlatform.Android ? builder.Configuration["ConnectionStrings:HostAndroid"] : builder.Configuration["Host"];
         var connectionString = $"Server={host};Port={builder.Configuration["ConnectionStrings:Port"]};Database={builder.Configuration["ConnectionStrings:Database"]};User={builder.Configuration["ConnectionStrings:User"]};Password={builder.Configuration["ConnectionStrings:Password"]};";
-        // Transient: evita el problema de un servicio de larga vida (Singleton)
-        // dependiendo de un DbContext de corta vida (Scoped por defecto). En MAUI,
-        // sin scope por request como en una API, Transient es lo más seguro.
+
         builder.Services.AddDbContext<FederacionTiroOlimpicoContexto>(options =>
             options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)),
             contextLifetime: ServiceLifetime.Transient,
@@ -56,9 +48,9 @@ public static class MauiProgram
 
         // --- Servicios ---
         builder.Services.AddTransient<IAuthService, AuthService>();
-        builder.Services.AddSingleton<AuthState>(); // AuthState sí es Singleton: guarda la sesión activa
+        builder.Services.AddSingleton<AuthState>();
 
-        // --- ViewModels: Transient para que cada navegación tenga estado limpio ---
+        // --- ViewModels ---
         builder.Services.AddTransient<LoginViewModel>();
 
         // --- Views ---
