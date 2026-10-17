@@ -9,9 +9,37 @@
     
     <Grid RowDefinitions="Auto,*,Auto" RowSpacing="16" Padding="24" MaximumWidthRequest="760">
         <VerticalStackLayout Grid.Row="0" Spacing="2">
-            <Label Text="{Binding Saludo}" FontSize="22" FontAttributes="Bold" />
             <Label Text="{Binding PerfilTexto}" TextColor="Gray" />
         </VerticalStackLayout>
+    </Grid>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <Label Text="Nombre:" Grid.Row="0" Grid.Column="0" />
+        <Label Text="{Binding Nombre}" Grid.Row="0" Grid.Column="1" />
+        
+        <Label Text="Apellido:" Grid.Row="1" Grid.Column="0" />
+        <Label Text="{Binding Apellido}" Grid.Row="1" Grid.Column="1" />
+        
+        <Label Text="Email:" Grid.Row="2" Grid.Column="0" />
+        <Label Text="{Binding Email}" Grid.Row="2" Grid.Column="1" />
+        
+        <Label Text="Teléfono:" Grid.Row="3" Grid.Column="0" />
+        <Label Text="{Binding Telefono}" Grid.Row="3" Grid.Column="1" />
+        
+        <Label Text="Dirección:" Grid.Row="4" Grid.Column="0" />
+        <Label Text="{Binding Direccion}" Grid.Row="4" Grid.Column="1" />
     </Grid>
     
 </ContentPage>

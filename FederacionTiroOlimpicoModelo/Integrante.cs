@@ -15,7 +15,7 @@
         /// </summary>
         public string Apellidos { get; set; }
 
-        public enum Perfil { Deportista, Director, Coordinador, Administrador }
+        public enum Perfil { Deportista, Director, Coordinador }
         /// <summary>
         /// Perfil del usuario en la aplicación
         /// </summary>

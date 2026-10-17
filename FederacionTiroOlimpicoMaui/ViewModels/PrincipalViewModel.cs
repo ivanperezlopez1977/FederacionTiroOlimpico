@@ -25,30 +25,30 @@ public partial class PrincipalViewModel : ObservableObject
 
     // El director puede acceder a todo y hacer modificaciones sobre todos los campos
     private static readonly Integrante.Perfil[] Director =
-        [Integrante.Perfil.Director, Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista, Integrante.Perfil.Administrador];
+        [Integrante.Perfil.Director, Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
 
     // El coordinador puede acceder a las competiciones y tiradas para dar altas y modificar, y a los datos de los deportistas, pero no puede modificarlos
     private static readonly Integrante.Perfil[] Coordinador=
-        [Integrante.Perfil.Coordinador];
+        [Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
 
     // El depoportista solo puede acceder a sus datos y consultar los de las competiciones, modalidades y tiradas.
     private static readonly Integrante.Perfil[] Deportista =
         [Integrante.Perfil.Deportista];
 
-    // El administrador puede dar de alta a otros usuarios y cambiar sus perfiles, pero no puede modificar los datos de competiciones, tiradas ni deportistas aunque si inscribirlos dandolos de alta en tiradas.
-    private static readonly Integrante.Perfil[] Administrador =
-        [Integrante.Perfil.Administrador];
-
     private static readonly OpcionMenu[] Catalogo =
     [
-        new() { Titulo = "Información personal",
+        new() { Titulo = "Mi información personal",
             Descripcion = "Datos personales y de contacto",
             Ruta = "//informacion-personal",
             PerfilesPermitidos = Deportista },
         new() { Titulo = "Coordinador", 
             Descripcion = "Alta de competiciones y puntuación de tiradas para desportistas", 
             Ruta = "//competiciones", 
-            PerfilesPermitidos = Coordinador }
+            PerfilesPermitidos = Coordinador },
+        new() { Titulo = "Director",
+            Descripcion = "Gestión de competiciones, modalidades y tiradas. Alta de nuevos deportistas",
+            Ruta = "//gestion",
+            PerfilesPermitidos = Director }
     ];
 
     [ObservableProperty]

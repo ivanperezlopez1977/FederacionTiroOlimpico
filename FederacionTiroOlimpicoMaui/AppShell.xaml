@@ -14,4 +14,7 @@
     <ShellContent Route="informacion-personal"
               ContentTemplate="{DataTemplate views:InformacionPersonalPage}" />
 
+    <ShellContent Route="gestion"
+              ContentTemplate="{DataTemplate views:GestionPage}" />
+
 </Shell>

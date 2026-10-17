@@ -19,8 +19,5 @@ public partial class AuthState : ObservableObject
     public bool EsCoordinador =>
         IntegranteActual?.PerfilUsuario == Integrante.Perfil.Coordinador;
 
-    public bool EsAdmin =>
-        IntegranteActual?.PerfilUsuario == Integrante.Perfil.Administrador;
-
     public void CerrarSesion() => IntegranteActual = null;
 }
