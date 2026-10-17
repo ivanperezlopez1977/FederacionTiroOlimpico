@@ -1,45 +1,44 @@
 <?xml version="1.0" encoding="utf-8" ?>
-
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:FederacionTiroOlimpicoMaui.ViewModels"
+             xmlns:controls="clr-namespace:FederacionTiroOlimpicoMaui.Controls"
              x:Class="FederacionTiroOlimpicoMaui.Views.InformacionPersonalPage"
              x:DataType="vm:InformacionPersonalViewModel"
-             Title="Federación de Tiro Olímpico - Información Personal">
-    
-    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="16" Padding="24" MaximumWidthRequest="760">
-        <VerticalStackLayout Grid.Row="0" Spacing="2">
-            <Label Text="{Binding PerfilTexto}" TextColor="Gray" />
-        </VerticalStackLayout>
-    </Grid>
+             Title="Información personal"
+             Style="{StaticResource PaginaFederacion}">
 
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        
-        <Label Text="Nombre:" Grid.Row="0" Grid.Column="0" />
-        <Label Text="{Binding Nombre}" Grid.Row="0" Grid.Column="1" />
-        
-        <Label Text="Apellido:" Grid.Row="1" Grid.Column="0" />
-        <Label Text="{Binding Apellido}" Grid.Row="1" Grid.Column="1" />
-        
-        <Label Text="Email:" Grid.Row="2" Grid.Column="0" />
-        <Label Text="{Binding Email}" Grid.Row="2" Grid.Column="1" />
-        
-        <Label Text="Teléfono:" Grid.Row="3" Grid.Column="0" />
-        <Label Text="{Binding Telefono}" Grid.Row="3" Grid.Column="1" />
-        
-        <Label Text="Dirección:" Grid.Row="4" Grid.Column="0" />
-        <Label Text="{Binding Direccion}" Grid.Row="4" Grid.Column="1" />
-    </Grid>
-    
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20" MaximumWidthRequest="640">
+
+            <controls:CabeceraPagina Etiqueta="{Binding PerfilTexto}">
+                <controls:CabeceraPagina.Titulo>
+                    <MultiBinding StringFormat="{}{0} {1}">
+                        <Binding Path="Nombre" />
+                        <Binding Path="Apellido" />
+                    </MultiBinding>
+                </controls:CabeceraPagina.Titulo>
+            </controls:CabeceraPagina>
+
+            <Border Style="{StaticResource FichaFederacion}">
+                <VerticalStackLayout>
+                    <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
+                        <Label Text="Email" Style="{StaticResource EtiquetaCampo}" />
+                        <Label Grid.Column="1" Text="{Binding Email, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Separador}" />
+                    <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
+                        <Label Text="Teléfono" Style="{StaticResource EtiquetaCampo}" />
+                        <Label Grid.Column="1" Text="{Binding Telefono, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Separador}" />
+                    <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
+                        <Label Text="Dirección" Style="{StaticResource EtiquetaCampo}" />
+                        <Label Grid.Column="1" Text="{Binding Direccion, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ============ Paleta: es el único sitio donde se cambian los colores ============ -->
+    <Color x:Key="FedFondoClaro">#F1F3EF</Color>
+    <Color x:Key="FedFondoOscuro">#14181C</Color>
+    <Color x:Key="FedFichaClaro">#FFFFFF</Color>
+    <Color x:Key="FedFichaOscuro">#1C2228</Color>
+    <Color x:Key="FedTintaClaro">#17202A</Color>
+    <Color x:Key="FedTintaOscuro">#E8ECEF</Color>
+    <Color x:Key="FedEtiquetaClaro">#5B6670</Color>
+    <Color x:Key="FedEtiquetaOscuro">#98A3AD</Color>
+    <Color x:Key="FedLineaClaro">#D9DDD6</Color>
+    <Color x:Key="FedLineaOscuro">#2C353D</Color>
+    <Color x:Key="FedPanel">#17202A</Color>
+    <Color x:Key="FedPanelLinea">#31414D</Color>
+    <Color x:Key="FedDiana">#F2C230</Color>
+
+    <!-- ============ Estilos (se aplican por clave: Style="{StaticResource ...}") ============ -->
+    <Style x:Key="PaginaFederacion" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource FedFondoClaro}, Dark={StaticResource FedFondoOscuro}}" />
+    </Style>
+
+    <!-- Tarjeta blanca (u oscura) con borde fino: contenedor de listados y fichas -->
+    <Style x:Key="FichaFederacion" TargetType="Border">
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource FedLineaClaro}, Dark={StaticResource FedLineaOscuro}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource FedFichaClaro}, Dark={StaticResource FedFichaOscuro}}" />
+        <Setter Property="Padding" Value="20,6" />
+    </Style>
+
+    <Style x:Key="EtiquetaCampo" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="VerticalOptions" Value="Start" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedEtiquetaClaro}, Dark={StaticResource FedEtiquetaOscuro}}" />
+    </Style>
+
+    <Style x:Key="ValorCampo" TargetType="Label">
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+    </Style>
+
+    <Style x:Key="Separador" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource FedLineaClaro}, Dark={StaticResource FedLineaOscuro}}" />
+    </Style>
+
+    <!-- Botón principal (acción de la pantalla) y secundario -->
+    <Style x:Key="BotonPrincipal" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource FedDiana}" />
+        <Setter Property="TextColor" Value="{StaticResource FedTintaClaro}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="HeightRequest" Value="48" />
+    </Style>
+
+    <Style x:Key="BotonSecundario" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource FedLineaClaro}, Dark={StaticResource FedLineaOscuro}}" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="HeightRequest" Value="48" />
+    </Style>
+</ResourceDictionary>

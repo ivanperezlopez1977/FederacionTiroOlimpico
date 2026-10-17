@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FederacionTiroOlimpicoMaui.Controls.CabeceraPagina"
+             x:Name="Raiz">
+
+    <!-- Panel oscuro con diana recortada. Se usa igual en todas las pantallas:
+         <controls:CabeceraPagina Titulo="..." Etiqueta="..." /> -->
+    <Border BackgroundColor="{StaticResource FedPanel}"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 20"
+            Padding="0">
+        <Grid IsClippedToBounds="True" MinimumHeightRequest="170">
+
+            <Grid WidthRequest="190" HeightRequest="190"
+                  HorizontalOptions="End" VerticalOptions="Center"
+                  TranslationX="70" InputTransparent="True"
+                  AutomationProperties.IsInAccessibleTree="False">
+                <Ellipse WidthRequest="190" HeightRequest="190" Stroke="{StaticResource FedPanelLinea}" StrokeThickness="1.5" />
+                <Ellipse WidthRequest="146" HeightRequest="146" Stroke="{StaticResource FedPanelLinea}" StrokeThickness="1.5" />
+                <Ellipse WidthRequest="102" HeightRequest="102" Stroke="{StaticResource FedPanelLinea}" StrokeThickness="1.5" />
+                <Ellipse WidthRequest="58" HeightRequest="58" Fill="#22303C" Stroke="{StaticResource FedPanelLinea}" StrokeThickness="1.5" />
+                <Ellipse WidthRequest="14" HeightRequest="14" Fill="{StaticResource FedDiana}" />
+            </Grid>
+
+            <VerticalStackLayout Padding="24" Spacing="14" VerticalOptions="Center" Margin="0,0,56,0">
+                <Label Text="{Binding Titulo, Source={x:Reference Raiz}}"
+                       FontSize="30" FontAttributes="Bold" TextColor="White"
+                       LineBreakMode="WordWrap"
+                       SemanticProperties.HeadingLevel="Level1" />
+
+                <Border BackgroundColor="{StaticResource FedDiana}"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                        Padding="12,5" HorizontalOptions="Start"
+                        IsVisible="{Binding Etiqueta, Source={x:Reference Raiz}, Converter={StaticResource StringToBoolConverter}}">
+                    <Label Text="{Binding Etiqueta, Source={x:Reference Raiz}}"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{StaticResource FedTintaClaro}" />
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>
