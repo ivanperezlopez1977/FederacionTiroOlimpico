@@ -50,14 +50,16 @@ public partial class LoginViewModel : ObservableObject
             }
 
             _authState.IntegranteActual = integrante;
-            Password = string.Empty; // Limpiar la contraseña una vez usada, no dejar en memoria
+            Password = string.Empty; // no dejar la contraseña en memoria más de lo necesario
 
-            // Navegar a la página principal de la aplicación si el usuario es válido.
+            // AppShell define esta ruta como la pantalla principal tras el login
             await Shell.Current.GoToAsync("//principal");
+            System.Diagnostics.Debug.WriteLine($"[Login] Ruta actual: {Shell.Current.CurrentState.Location}");
         }
         catch (Exception ex)
         {
-            MensajeError = $"No se pudo conectar: {ex.Message}";
+            System.Diagnostics.Debug.WriteLine($"[Login] {ex}");
+            MensajeError = $"Error ({ex.GetType().Name}): {ex.Message}";
         }
         finally
         {

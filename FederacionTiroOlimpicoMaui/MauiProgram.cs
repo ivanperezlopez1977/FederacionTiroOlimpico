@@ -52,6 +52,7 @@ public static class MauiProgram
 
         // --- ViewModels ---
         builder.Services.AddTransient<LoginViewModel>();
+        builder.Services.AddTransient<PrincipalViewModel>();
 
         // --- Views ---
         builder.Services.AddTransient<LoginPage>();
