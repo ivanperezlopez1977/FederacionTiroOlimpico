@@ -56,8 +56,6 @@ public partial class PrincipalViewModel : ObservableObject
     {
         _authState = authState;
 
-        // Shell crea la página al navegar a ella, es decir, después del login, así que
-        // el usuario ya está en AuthState. Cargar aquí evita depender de OnAppearing.
         CargarMenu();
     }
 
