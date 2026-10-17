@@ -11,4 +11,7 @@
     <ShellContent Route="principal"
                   ContentTemplate="{DataTemplate views:PrincipalPage}" />
 
+    <ShellContent Route="informacion-personal"
+              ContentTemplate="{DataTemplate views:InformacionPersonalPage}" />
+
 </Shell>

@@ -23,25 +23,32 @@ public partial class PrincipalViewModel : ObservableObject
 {
     private readonly AuthState _authState;
 
-    // ---- Quién ve qué: este es el único sitio que hay que tocar para cambiarlo ----
-    // (el orden de declaración importa: los arrays van antes que el catálogo)
-    private static readonly Integrante.Perfil[] Todos =
-        [Integrante.Perfil.Consulta, Integrante.Perfil.Coordinador, Integrante.Perfil.Administrador];
+    // El director puede acceder a todo y hacer modificaciones sobre todos los campos
+    private static readonly Integrante.Perfil[] Director =
+        [Integrante.Perfil.Director, Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista, Integrante.Perfil.Administrador];
 
-    private static readonly Integrante.Perfil[] CoordinadorYAdmin =
-        [Integrante.Perfil.Coordinador, Integrante.Perfil.Administrador];
+    // El coordinador puede acceder a las competiciones y tiradas para dar altas y modificar, y a los datos de los deportistas, pero no puede modificarlos
+    private static readonly Integrante.Perfil[] Coordinador=
+        [Integrante.Perfil.Coordinador];
 
-    private static readonly Integrante.Perfil[] SoloAdmin =
+    // El depoportista solo puede acceder a sus datos y consultar los de las competiciones, modalidades y tiradas.
+    private static readonly Integrante.Perfil[] Deportista =
+        [Integrante.Perfil.Deportista];
+
+    // El administrador puede dar de alta a otros usuarios y cambiar sus perfiles, pero no puede modificar los datos de competiciones, tiradas ni deportistas aunque si inscribirlos dandolos de alta en tiradas.
+    private static readonly Integrante.Perfil[] Administrador =
         [Integrante.Perfil.Administrador];
 
     private static readonly OpcionMenu[] Catalogo =
     [
-        new() { Titulo = "Competiciones", Descripcion = "Calendario, estado y árbitro responsable", Ruta = "competiciones", PerfilesPermitidos = Todos },
-        new() { Titulo = "Deportistas", Descripcion = "Federados con licencia de deportista", Ruta = "deportistas", PerfilesPermitidos = Todos },
-        new() { Titulo = "Modalidades", Descripcion = "Modalidades de tiro y sus características", Ruta = "modalidades", PerfilesPermitidos = Todos },
-        new() { Titulo = "Tiradas", Descripcion = "Tandas, puestos y puntuaciones", Ruta = "tiradas", PerfilesPermitidos = CoordinadorYAdmin },
-        new() { Titulo = "Árbitros", Descripcion = "Árbitros y sus licencias", Ruta = "arbitros", PerfilesPermitidos = CoordinadorYAdmin },
-        new() { Titulo = "Integrantes", Descripcion = "Altas, bajas y usuarios de la aplicación", Ruta = "integrantes", PerfilesPermitidos = SoloAdmin },
+        new() { Titulo = "Información personal",
+            Descripcion = "Datos personales y de contacto",
+            Ruta = "//informacion-personal",
+            PerfilesPermitidos = Deportista },
+        new() { Titulo = "Coordinador", 
+            Descripcion = "Alta de competiciones y puntuación de tiradas para desportistas", 
+            Ruta = "//competiciones", 
+            PerfilesPermitidos = Coordinador }
     ];
 
     [ObservableProperty]

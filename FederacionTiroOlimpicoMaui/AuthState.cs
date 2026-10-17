@@ -10,12 +10,17 @@ public partial class AuthState : ObservableObject
 
     public bool HaIniciadoSesion => IntegranteActual is not null;
 
-    public bool EsAdministrador =>
-        IntegranteActual?.PerfilUsuario == Integrante.Perfil.Administrador;
+    public bool EsDeportista =>
+        IntegranteActual?.PerfilUsuario == Integrante.Perfil.Deportista;
+
+    public bool EsDirector =>
+        IntegranteActual?.PerfilUsuario == Integrante.Perfil.Director;
 
     public bool EsCoordinador =>
-        IntegranteActual?.PerfilUsuario is Integrante.Perfil.Administrador
-                                          or Integrante.Perfil.Coordinador;
+        IntegranteActual?.PerfilUsuario == Integrante.Perfil.Coordinador;
+
+    public bool EsAdmin =>
+        IntegranteActual?.PerfilUsuario == Integrante.Perfil.Administrador;
 
     public void CerrarSesion() => IntegranteActual = null;
 }
