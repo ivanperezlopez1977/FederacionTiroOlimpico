@@ -2,16 +2,18 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:FederacionTiroOlimpicoMaui.ViewModels"
+             xmlns:controls="clr-namespace:FederacionTiroOlimpicoMaui.Controls"
              x:Class="FederacionTiroOlimpicoMaui.Views.PrincipalPage"
              x:DataType="vm:PrincipalViewModel"
-             Title="Federación de Tiro Olímpico">
+             Title="Federación de Tiro Olímpico"
+             Style="{StaticResource PaginaFederacion}">
 
     <Grid RowDefinitions="Auto,*,Auto" RowSpacing="16" Padding="24" MaximumWidthRequest="760">
 
-        <VerticalStackLayout Grid.Row="0" Spacing="2">
-            <Label Text="{Binding Saludo}" FontSize="22" FontAttributes="Bold" />
-            <Label Text="{Binding PerfilTexto}" TextColor="Gray" />
-        </VerticalStackLayout>
+        <controls:CabeceraPagina Etiqueta="{Binding PerfilTexto}">
+
+        </controls:CabeceraPagina>
+
 
         <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Opciones}"
@@ -31,7 +33,7 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:OpcionMenu">
                     <Button Text="{Binding Titulo}"
-                            HeightRequest="90"
+                            HeightRequest="50"
                             ToolTipProperties.Text="{Binding Descripcion}"
                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PrincipalViewModel}}, Path=AbrirOpcionCommand}"
                             CommandParameter="{Binding .}" />
