@@ -25,11 +25,11 @@ public partial class PrincipalViewModel : ObservableObject
 
     // El director puede acceder a todo y hacer modificaciones sobre todos los campos
     private static readonly Integrante.Perfil[] Director =
-        [Integrante.Perfil.Director, Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
+        [Integrante.Perfil.Director];
 
     // El coordinador puede acceder a las competiciones y tiradas para dar altas y modificar, y a los datos de los deportistas, pero no puede modificarlos
     private static readonly Integrante.Perfil[] Coordinador=
-        [Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
+        [Integrante.Perfil.Coordinador];
 
     // El depoportista solo puede acceder a sus datos y consultar los de las competiciones, modalidades y tiradas.
     private static readonly Integrante.Perfil[] Deportista =
@@ -37,14 +37,27 @@ public partial class PrincipalViewModel : ObservableObject
 
     private static readonly OpcionMenu[] Catalogo =
     [
+        //Deportista
         new() { Titulo = "Mi información personal",
             Descripcion = "Datos personales y de contacto",
             Ruta = "//informacion-personal",
             PerfilesPermitidos = Deportista },
+        new () { Titulo = "Competiciones",
+            Descripcion = "Consulta de competiciones, modalidades y tiradas",
+            Ruta = "//competiciones",
+            PerfilesPermitidos = Deportista },
+        new() { Titulo = "Contraseña",
+            Descripcion = "Cambiar mi contraseña",
+            Ruta = "//contrasenna",
+            PerfilesPermitidos = Deportista },
+
+        //Coordinador
         new() { Titulo = "Coordinador", 
             Descripcion = "Alta de competiciones y puntuación de tiradas para desportistas", 
             Ruta = "//competiciones", 
             PerfilesPermitidos = Coordinador },
+
+        //Director
         new() { Titulo = "Director",
             Descripcion = "Gestión de competiciones, modalidades y tiradas. Alta de nuevos deportistas",
             Ruta = "//gestion",
@@ -66,8 +79,6 @@ public partial class PrincipalViewModel : ObservableObject
         CargarMenu();
     }
 
-    // Se llama desde OnAppearing: la página puede reutilizarse tras un cierre de
-    // sesión + nuevo login con otro usuario, así que el menú se reconstruye cada vez.
     public void CargarMenu()
     {
         Opciones.Clear();
@@ -88,15 +99,13 @@ public partial class PrincipalViewModel : ObservableObject
         {
             Opciones.Add(opcion);
         }
-
-        // Traza temporal (ventana Salida de Visual Studio); quítala cuando el menú funcione.
-        System.Diagnostics.Debug.WriteLine($"[Menú] Usuario '{integrante.Usuario}', perfil {integrante.PerfilUsuario}: {Opciones.Count} opciones.");
     }
 
     [RelayCommand]
     private async Task AbrirOpcionAsync(OpcionMenu? opcion)
     {
-        if (opcion is null) return;
+        if (opcion is null) 
+            return;
 
         try
         {
