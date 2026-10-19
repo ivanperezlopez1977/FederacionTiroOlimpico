@@ -19,7 +19,13 @@
                     </MultiBinding>
                 </controls:CabeceraPagina.Titulo>
             </controls:CabeceraPagina>
-
+                    
+            <Button Text="Volver"
+                            HeightRequest="30"
+                            ToolTipProperties.Text="Volver a pantalla principal"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:InformacionPersonalViewModel}}, Path=MenuPrincipalCommand}"
+                            CommandParameter="{Binding .}" />
+            
             <Border Style="{StaticResource FichaFederacion}">
                 <VerticalStackLayout>
                     <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
@@ -35,6 +41,16 @@
                     <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
                         <Label Text="Dirección" Style="{StaticResource EtiquetaCampo}" />
                         <Label Grid.Column="1" Text="{Binding Direccion, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Separador}" />
+                    <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
+                        <Label Text="Fecha de nacimiento" Style="{StaticResource EtiquetaCampo}" />
+                        <Label Grid.Column="1" Text="{Binding FechaNacimiento, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Separador}" />
+                    <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
+                        <Label Text="Fecha de alta" Style="{StaticResource EtiquetaCampo}" />
+                        <Label Grid.Column="1" Text="{Binding FechaAlta, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
