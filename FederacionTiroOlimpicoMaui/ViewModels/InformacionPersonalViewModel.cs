@@ -41,11 +41,5 @@ namespace FederacionTiroOlimpicoMaui.ViewModels
             fechaNacimiento = authState.IntegranteActual?.FechaNacimiento.ToString("dd-MM-yyyy") ?? string.Empty;
             fechaAlta = authState.IntegranteActual?.FechaAlta.ToString("dd-MM-yyyy") ?? string.Empty;
         }
-
-        [RelayCommand]
-        private async Task MenuPrincipalAsync()
-        {
-            await Shell.Current.GoToAsync("//principal");
-        }
     }
 }

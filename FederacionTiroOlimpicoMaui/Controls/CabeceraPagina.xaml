@@ -24,6 +24,20 @@
             </Grid>
 
             <VerticalStackLayout Padding="24" Spacing="14" VerticalOptions="Center" Margin="0,0,56,0">
+                <!-- Solo visible si la página pone MostrarVolver="True" -->
+                <Button Text="‹ Volver"
+                        Clicked="OnVolverClicked"
+                        IsVisible="{Binding MostrarVolver, Source={x:Reference Raiz}}"
+                        HorizontalOptions="Start"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource FedDiana}"
+                        FontAttributes="Bold"
+                        Padding="0"
+                        MinimumHeightRequest="0"
+                        MinimumWidthRequest="0"
+                        HeightRequest="28"
+                        SemanticProperties.Description="Volver a la pantalla anterior" />
+
                 <Label Text="{Binding Titulo, Source={x:Reference Raiz}}"
                        FontSize="30" FontAttributes="Bold" TextColor="White"
                        LineBreakMode="WordWrap"

@@ -10,13 +10,16 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="24" Spacing="20" MaximumWidthRequest="640">
-
-            <Button Text="Volver"
-                            HeightRequest="30"
-                            ToolTipProperties.Text="Volver a pantalla principal"
-                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:InformacionPersonalViewModel}}, Path=MenuPrincipalCommand}"
-                            CommandParameter="{Binding .}" />
+            <controls:CabeceraPagina Etiqueta="{Binding PerfilTexto}" MostrarVolver="True">
+                <controls:CabeceraPagina.Titulo>
+                    <MultiBinding StringFormat="{}{0} {1}">
+                        <Binding Path="Nombre" />
+                        <Binding Path="Apellidos" />
+                    </MultiBinding>
+                </controls:CabeceraPagina.Titulo>
+            </controls:CabeceraPagina>
             
+
             <Border Style="{StaticResource FichaFederacion}">
                 <VerticalStackLayout>
                     <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">

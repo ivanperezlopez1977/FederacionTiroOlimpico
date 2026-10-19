@@ -44,7 +44,7 @@ public partial class PrincipalViewModel : ObservableObject
             PerfilesPermitidos = Deportista },
         new () { Titulo = "Competiciones",
             Descripcion = "Consulta de competiciones, modalidades y tiradas",
-            Ruta = "//competiciones",
+            Ruta = "//competiciones-tiradas",
             PerfilesPermitidos = Deportista },
         new() { Titulo = "Contraseña",
             Descripcion = "Cambiar mi contraseña",

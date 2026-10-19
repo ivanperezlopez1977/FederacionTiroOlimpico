@@ -8,6 +8,16 @@ public partial class CabeceraPagina : ContentView
     public static readonly BindableProperty EtiquetaProperty =
         BindableProperty.Create(nameof(Etiqueta), typeof(string), typeof(CabeceraPagina), string.Empty);
 
+    public static readonly BindableProperty MostrarVolverProperty =
+        BindableProperty.Create(nameof(MostrarVolver), typeof(bool), typeof(CabeceraPagina), false);
+
+    // true = muestra el botón "Volver" en la cabecera
+    public bool MostrarVolver
+    {
+        get => (bool)GetValue(MostrarVolverProperty);
+        set => SetValue(MostrarVolverProperty, value);
+    }
+
     public string Titulo
     {
         get => (string)GetValue(TituloProperty);
@@ -21,4 +31,23 @@ public partial class CabeceraPagina : ContentView
     }
 
     public CabeceraPagina() => InitializeComponent();
+
+    private async void OnVolverClicked(object? sender, EventArgs e)
+    {
+        try
+        {
+            var pila = Shell.Current.Navigation.NavigationStack.Count;
+            System.Diagnostics.Debug.WriteLine($"[Volver] Páginas en la pila: {pila}");
+
+            if (pila > 1)
+                await Shell.Current.Navigation.PopAsync();   // vuelve a la pantalla anterior
+            else
+                await Shell.Current.GoToAsync("//principal"); // sin historial: al menú principal
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Volver] {ex}");
+            await Shell.Current.DisplayAlert("Volver", $"{ex.GetType().Name}: {ex.Message}", "Aceptar");
+        }
+    }
 }

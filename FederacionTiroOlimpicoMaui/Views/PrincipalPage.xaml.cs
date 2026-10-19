@@ -9,7 +9,6 @@ public partial class PrincipalPage : ContentPage
     public PrincipalPage(PrincipalViewModel viewModel)
     {
         InitializeComponent();
-        System.Diagnostics.Debug.WriteLine("[Principal] Página creada");
 
         BindingContext = _viewModel = viewModel;
     }

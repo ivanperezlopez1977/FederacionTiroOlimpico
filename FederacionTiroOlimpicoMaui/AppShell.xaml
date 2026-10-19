@@ -16,5 +16,8 @@
 
     <ShellContent Route="gestion"
               ContentTemplate="{DataTemplate views:GestionPage}" />
+    
+    <ShellContent Route="competiciones-tiradas"
+              ContentTemplate="{DataTemplate views:MisCompeticionesPage}" />
 
 </Shell>

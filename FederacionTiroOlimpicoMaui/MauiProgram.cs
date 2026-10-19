@@ -49,16 +49,19 @@ public static class MauiProgram
         // --- Servicios ---
         builder.Services.AddTransient<IAuthService, AuthService>();
         builder.Services.AddSingleton<AuthState>();
+        builder.Services.AddTransient<ICompeticionesDeportistaService, CompeticionesDeportistaService>();
 
         // --- ViewModels ---
         builder.Services.AddTransient<LoginViewModel>();
         builder.Services.AddTransient<PrincipalViewModel>();
         builder.Services.AddTransient<InformacionPersonalViewModel>();
+        builder.Services.AddTransient<MisCompeticionesViewModel>();
 
         // --- Views ---
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<PrincipalPage>();
         builder.Services.AddTransient<InformacionPersonalPage>();
+        builder.Services.AddTransient<MisCompeticionesPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();
