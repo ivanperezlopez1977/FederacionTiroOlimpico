@@ -13,7 +13,7 @@ namespace FederacionTiroOlimpicoMaui.ViewModels
         private string nombre = string.Empty;
 
         [ObservableProperty]
-        private string apellido = string.Empty;
+        private string apellidos = string.Empty;
 
         [ObservableProperty]
         private string email = string.Empty;
@@ -34,7 +34,7 @@ namespace FederacionTiroOlimpicoMaui.ViewModels
         {
             perfilTexto = $"Perfil: {authState.IntegranteActual?.PerfilUsuario}";
             nombre = authState.IntegranteActual?.Nombre ?? string.Empty;
-            apellido = authState.IntegranteActual?.Apellidos ?? string.Empty;
+            apellidos = authState.IntegranteActual?.Apellidos ?? string.Empty;
             email = authState.IntegranteActual?.Email ?? string.Empty;
             telefono = authState.IntegranteActual?.Telefono ?? string.Empty;
             direccion = authState.IntegranteActual?.Direccion ?? string.Empty;

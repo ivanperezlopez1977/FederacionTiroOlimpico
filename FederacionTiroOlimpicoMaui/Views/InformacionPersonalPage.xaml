@@ -11,15 +11,6 @@
     <ScrollView>
         <VerticalStackLayout Padding="24" Spacing="20" MaximumWidthRequest="640">
 
-            <controls:CabeceraPagina Etiqueta="{Binding PerfilTexto}">
-                <controls:CabeceraPagina.Titulo>
-                    <MultiBinding StringFormat="{}{0} {1}">
-                        <Binding Path="Nombre" />
-                        <Binding Path="Apellido" />
-                    </MultiBinding>
-                </controls:CabeceraPagina.Titulo>
-            </controls:CabeceraPagina>
-                    
             <Button Text="Volver"
                             HeightRequest="30"
                             ToolTipProperties.Text="Volver a pantalla principal"
@@ -28,6 +19,14 @@
             
             <Border Style="{StaticResource FichaFederacion}">
                 <VerticalStackLayout>
+                    <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
+                        <Label Text="Nombre" Style="{StaticResource EtiquetaCampo}" />
+                        <Label Grid.Column="1" Text="{Binding Nombre, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
+                        <Label Text="Apellidos" Style="{StaticResource EtiquetaCampo}" />
+                        <Label Grid.Column="1" Text="{Binding Apellidos, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
+                    </Grid>
                     <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
                         <Label Text="Email" Style="{StaticResource EtiquetaCampo}" />
                         <Label Grid.Column="1" Text="{Binding Email, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
