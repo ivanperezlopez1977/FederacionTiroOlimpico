@@ -1,5 +1,4 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using FederacionTiroOlimpicoMaui.Services;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels
@@ -30,6 +29,10 @@ namespace FederacionTiroOlimpicoMaui.ViewModels
         [ObservableProperty]
         private string fechaAlta = string.Empty;
 
+        [ObservableProperty]
+        private string categoria = string.Empty;
+
+
         public InformacionPersonalViewModel(AuthState authState)
         {
             perfilTexto = $"Perfil: {authState.IntegranteActual?.PerfilUsuario}";
@@ -40,6 +43,9 @@ namespace FederacionTiroOlimpicoMaui.ViewModels
             direccion = authState.IntegranteActual?.Direccion ?? string.Empty;
             fechaNacimiento = authState.IntegranteActual?.FechaNacimiento.ToString("dd-MM-yyyy") ?? string.Empty;
             fechaAlta = authState.IntegranteActual?.FechaAlta.ToString("dd-MM-yyyy") ?? string.Empty;
+            categoria = authState.IntegranteActual is not null && authState.IntegranteActual.Deportista is not null
+                ? $"{authState.IntegranteActual.Deportista.Categoria}"
+                : "N/A";
         }
     }
 }

@@ -31,6 +31,10 @@
                         <Label Grid.Column="1" Text="{Binding Apellidos, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
                     </Grid>
                     <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
+                        <Label Text="Categoria" Style="{StaticResource EtiquetaCampo}" />
+                        <Label Grid.Column="1" Text="{Binding Categoria, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="96,*" ColumnSpacing="16" Padding="0,14">
                         <Label Text="Email" Style="{StaticResource EtiquetaCampo}" />
                         <Label Grid.Column="1" Text="{Binding Email, TargetNullValue='No indicado'}" Style="{StaticResource ValorCampo}" />
                     </Grid>

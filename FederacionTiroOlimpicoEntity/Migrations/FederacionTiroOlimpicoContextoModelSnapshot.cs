@@ -138,7 +138,10 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<string>("Password")
-                        .HasColumnType("longtext");
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(120)");
 
                     b.Property<int>("PerfilUsuario")
                         .HasColumnType("int");
@@ -148,7 +151,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
                     b.Property<string>("Usuario")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
 
                     b.HasKey("Id");
 

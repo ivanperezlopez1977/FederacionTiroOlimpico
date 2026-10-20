@@ -13,6 +13,11 @@ dotnet ef migrations add InitialCreate
 dotnet ef database update
 
 Consultas SQL:
+use FederacionTiroOlimpicoDB;
+select i.Nombre, i.Apellidos, d.Categoria, t.Puntuacion
+from Integrantes i join Deportistas d on(d.IntegranteId=i.Id) 
+    left join Tiradas t on(d.Id=t.DeportistaId);
+
 select * from FederacionTiroOlimpicoDB.Integrantes;
 select * from FederacionTiroOlimpicoDB.Competiciones;
 select * from FederacionTiroOlimpicoDB.Tiradas;

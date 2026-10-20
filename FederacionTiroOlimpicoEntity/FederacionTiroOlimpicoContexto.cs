@@ -5,12 +5,13 @@ namespace FederacionTiroOlimpicoEntity
 {
     public class FederacionTiroOlimpicoContexto : DbContext
     {
+        private readonly string _connectionString = string.Empty;
         public FederacionTiroOlimpicoContexto() { }
 
         public FederacionTiroOlimpicoContexto(DbContextOptions<FederacionTiroOlimpicoContexto> options)
             : base(options)
         {
-
+            _connectionString = options?.FindExtension<Pomelo.EntityFrameworkCore.MySql.Infrastructure.Internal.MySqlOptionsExtension>()?.ConnectionString ?? string.Empty;
         }
 
         /*
@@ -33,6 +34,17 @@ namespace FederacionTiroOlimpicoEntity
         //        optionsBuilder.UseMySql(_connectionString, ServerVersion.AutoDetect(_connectionString));
         //    }
         //}
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
+                //string connectionString = @"Server=127.0.0.1;Port=3306;Database=FederacionTiroOlimpicoDB;User=root;Password=1234;";
+
+                optionsBuilder.UseMySql(_connectionString, ServerVersion.AutoDetect(_connectionString));
+            }
+        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

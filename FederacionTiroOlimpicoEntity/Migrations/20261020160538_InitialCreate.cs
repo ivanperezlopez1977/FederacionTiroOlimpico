@@ -24,9 +24,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     Apellidos = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     PerfilUsuario = table.Column<int>(type: "int", nullable: false),
-                    Usuario = table.Column<string>(type: "longtext", nullable: false)
+                    Usuario = table.Column<string>(type: "varchar(100)", unicode: false, maxLength: 100, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Password = table.Column<string>(type: "longtext", nullable: true)
+                    Password = table.Column<string>(type: "varchar(120)", unicode: false, maxLength: 120, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     FechaNacimiento = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Direccion = table.Column<string>(type: "longtext", nullable: true)

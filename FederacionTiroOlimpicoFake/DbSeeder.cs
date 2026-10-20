@@ -36,7 +36,6 @@ namespace FederacionTiroOlimpicoEntity
             var integrantesDeportistas = integrantesBarajados.Take(20).ToList();
             var integrantesArbitros = integrantesBarajados.Skip(20).Take(10).ToList();
 
-            // Cargar modalidades desde un archivo JSON
             var rutaJson = Path.Combine(AppContext.BaseDirectory, "", ".\\modalidades.json");
             var json = File.ReadAllText(rutaJson);
             var modalidadesJson = JsonSerializer.Deserialize<List<ModalidadSeedDto>>(json);

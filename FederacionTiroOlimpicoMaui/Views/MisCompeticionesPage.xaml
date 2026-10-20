@@ -52,7 +52,7 @@
                                         <DataTemplate x:DataType="vm:TiradaFila">
                                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                                 <Label Text="{Binding Descripcion}" Style="{StaticResource ValorCampo}" FontSize="16" />
-                                                <Label Grid.Column="1" Text="{Binding Puntuacion}" FontAttributes="Bold"
+                                                <Label Grid.Column="1" Text="{Binding Puntuacion}" FontAttributes="Bold" BackgroundColor="Green"
                                                        Style="{StaticResource ValorCampo}" />
                                             </Grid>
                                         </DataTemplate>

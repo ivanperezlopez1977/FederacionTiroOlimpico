@@ -38,6 +38,8 @@ public static class MauiProgram
         //   - Dispositivo físico (móvil real) o fuera de tu red local: ninguna de las
         //     dos funciona — necesitas la IP de tu PC en la red, o pasar a una API intermedia.
 
+
+
         var host = DeviceInfo.Platform == DevicePlatform.Android ? builder.Configuration["ConnectionStrings:HostAndroid"] : builder.Configuration["Host"];
         var connectionString = $"Server={host};Port={builder.Configuration["ConnectionStrings:Port"]};Database={builder.Configuration["ConnectionStrings:Database"]};User={builder.Configuration["ConnectionStrings:User"]};Password={builder.Configuration["ConnectionStrings:Password"]};";
 
