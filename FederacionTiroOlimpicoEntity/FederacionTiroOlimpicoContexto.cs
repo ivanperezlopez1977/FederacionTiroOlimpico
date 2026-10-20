@@ -6,7 +6,13 @@ namespace FederacionTiroOlimpicoEntity
     public class FederacionTiroOlimpicoContexto : DbContext
     {
         private readonly string _connectionString = string.Empty;
+
         public FederacionTiroOlimpicoContexto() { }
+
+        public FederacionTiroOlimpicoContexto(string connectionString)
+        {
+            _connectionString = connectionString;
+        }
 
         public FederacionTiroOlimpicoContexto(DbContextOptions<FederacionTiroOlimpicoContexto> options)
             : base(options)
@@ -27,19 +33,10 @@ namespace FederacionTiroOlimpicoEntity
         public virtual DbSet<Modalidad> ModalidadDB { get; set; }
         public virtual DbSet<Integrante> IntegranteDB { get; set; }
 
-        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
-        //    if (!optionsBuilder.IsConfigured)
-        //    {
-        //        optionsBuilder.UseMySql(_connectionString, ServerVersion.AutoDetect(_connectionString));
-        //    }
-        //}
-
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
             {
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
                 //string connectionString = @"Server=127.0.0.1;Port=3306;Database=FederacionTiroOlimpicoDB;User=root;Password=1234;";
 
                 optionsBuilder.UseMySql(_connectionString, ServerVersion.AutoDetect(_connectionString));

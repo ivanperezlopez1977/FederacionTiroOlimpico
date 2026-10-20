@@ -75,6 +75,7 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.0" />
 		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.10" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -85,6 +86,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\FederacionTiroOlimpicoEntity\FederacionTiroOlimpicoEntity.csproj" />
+    <ProjectReference Include="..\FederacionTiroOlimpicoFake\FederacionTiroOlimpicoFake.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

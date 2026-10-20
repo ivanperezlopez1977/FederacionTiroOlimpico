@@ -38,8 +38,6 @@ public static class MauiProgram
         //   - Dispositivo físico (móvil real) o fuera de tu red local: ninguna de las
         //     dos funciona — necesitas la IP de tu PC en la red, o pasar a una API intermedia.
 
-
-
         var host = DeviceInfo.Platform == DevicePlatform.Android ? builder.Configuration["ConnectionStrings:HostAndroid"] : builder.Configuration["Host"];
         var connectionString = $"Server={host};Port={builder.Configuration["ConnectionStrings:Port"]};Database={builder.Configuration["ConnectionStrings:Database"]};User={builder.Configuration["ConnectionStrings:User"]};Password={builder.Configuration["ConnectionStrings:Password"]};";
 
@@ -71,6 +69,16 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
+
+        bool isNuevaMigracion = bool.Parse(builder.Configuration["Inicio:NuevaMigracion"] ?? "false");
+
+        if (isNuevaMigracion)
+        {
+            builder.Configuration["Inicio:NuevaMigracion"] = "false";
+            FederacionTiroOlimpicoContexto contexto = new FederacionTiroOlimpicoContexto(connectionString);
+            contexto.Database.Migrate(); // aplica migraciones pendientes, crea la BD si no existe
+            DbSeeder.Seed(contexto);
+        }
 
         return builder.Build();
     }
