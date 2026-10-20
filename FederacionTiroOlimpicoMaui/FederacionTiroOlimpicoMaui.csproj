@@ -100,7 +100,7 @@
 	  <MauiXaml Update="Resources\Styles\Federacion.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\GestionPage.xaml">
+	  <MauiXaml Update="Views\CambiarPasswordPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\InformacionPersonalPage.xaml">

@@ -50,18 +50,21 @@ public static class MauiProgram
         builder.Services.AddTransient<IAuthService, AuthService>();
         builder.Services.AddSingleton<AuthState>();
         builder.Services.AddTransient<ICompeticionesDeportistaService, CompeticionesDeportistaService>();
+        builder.Services.AddTransient<ICambioPasswordService, CambioPasswordService>();
 
         // --- ViewModels ---
         builder.Services.AddTransient<LoginViewModel>();
         builder.Services.AddTransient<PrincipalViewModel>();
         builder.Services.AddTransient<InformacionPersonalViewModel>();
         builder.Services.AddTransient<MisCompeticionesViewModel>();
+        builder.Services.AddTransient<CambiarPasswordViewModel>();
 
         // --- Views ---
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<PrincipalPage>();
         builder.Services.AddTransient<InformacionPersonalPage>();
         builder.Services.AddTransient<MisCompeticionesPage>();
+        builder.Services.AddTransient<CambiarPasswordPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

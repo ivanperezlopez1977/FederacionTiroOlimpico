@@ -14,10 +14,10 @@
     <ShellContent Route="informacion-personal"
               ContentTemplate="{DataTemplate views:InformacionPersonalPage}" />
 
-    <ShellContent Route="gestion"
-              ContentTemplate="{DataTemplate views:GestionPage}" />
-    
     <ShellContent Route="competiciones-tiradas"
               ContentTemplate="{DataTemplate views:MisCompeticionesPage}" />
+    
+    <ShellContent Route="cambiar-password"
+              ContentTemplate="{DataTemplate views:CambiarPasswordPage}" />
 
 </Shell>
