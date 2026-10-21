@@ -75,6 +75,7 @@ public static class MauiProgram
         if (isNuevaMigracion)
         {
             builder.Configuration["Inicio:NuevaMigracion"] = "false";
+            
             FederacionTiroOlimpicoContexto contexto = new FederacionTiroOlimpicoContexto(connectionString);
             contexto.Database.Migrate(); // aplica migraciones pendientes, crea la BD si no existe
             DbSeeder.Seed(contexto);

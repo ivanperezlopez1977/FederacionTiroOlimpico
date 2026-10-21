@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FederacionTiroOlimpicoEntity.Migrations
 {
     [DbContext(typeof(FederacionTiroOlimpicoContexto))]
-    [Migration("20261020174631_Inicial")]
+    [Migration("20261021162631_Inicial")]
     partial class Inicial
     {
         /// <inheritdoc />

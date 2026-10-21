@@ -17,9 +17,11 @@ dotnet ef database update
 
 Consultas SQL:
 use FederacionTiroOlimpicoDB;
-select i.Nombre, i.Apellidos, d.Categoria, t.Puntuacion
+select i.Nombre, i.Apellidos, i.PerfilUsuario, i.Usuario, d.Categoria, t.Puntuacion
 from Integrantes i join Deportistas d on(d.IntegranteId=i.Id) 
-    left join Tiradas t on(d.Id=t.DeportistaId);
+    left join Tiradas t on(d.Id=t.DeportistaId)
+   where i.PerfilUsuario=0
+ORDER BY i.Usuario;
 
 select * from FederacionTiroOlimpicoDB.Integrantes;
 select * from FederacionTiroOlimpicoDB.Competiciones;
