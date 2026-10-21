@@ -44,7 +44,6 @@ public partial class MisCompeticionesViewModel : ObservableObject
         _authState = authState;
     }
 
-    // Se llama desde OnAppearing: si se registra una tirada nueva, al volver a la pantalla se ve.
     public async Task CargarAsync()
     {
         var integrante = _authState.IntegranteActual;
@@ -99,14 +98,11 @@ public partial class MisCompeticionesViewModel : ObservableObject
                 });
             }
 
-            var nTiradas = tiradas.Count;
             Resumen = Competiciones.Count == 0
                 ? string.Empty
-                : $"{Competiciones.Count} {(Competiciones.Count == 1 ? "competición" : "competiciones")}, " +
-                  $"{nTiradas} {(nTiradas == 1 ? "tirada" : "tiradas")}";
+                : $"{Competiciones.Count} {(Competiciones.Count == 1 ? "competición" : "competiciones")} " ;
             Mensaje = "Todavía no has participado en ninguna competición.";
             MostrarMensaje = Competiciones.Count == 0;
-            System.Diagnostics.Debug.WriteLine($"[MisCompeticiones] {Competiciones.Count} competiciones, {nTiradas} tiradas.");
         }
         catch (Exception ex)
         {
