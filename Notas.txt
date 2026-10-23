@@ -23,9 +23,6 @@ from Integrantes i join Deportistas d on(d.IntegranteId=i.Id)
    where i.PerfilUsuario=0
 ORDER BY i.Usuario;
 
-select * from FederacionTiroOlimpicoDB.Integrantes;
-select * from FederacionTiroOlimpicoDB.Competiciones;
-select * from FederacionTiroOlimpicoDB.Tiradas;
-select * from FederacionTiroOlimpicoDB.Deportistas;
-select * from FederacionTiroOlimpicoDB.Modalidades;
-select i.Nombre, i.Usuario, i.Password from FederacionTiroOlimpicoDB.Integrantes i where i.fechabaja is NULL;
+
+select i.Nombre, i.Usuario, i.Password 
+from FederacionTiroOlimpicoDB.Integrantes i where i.fechabaja is NULL;

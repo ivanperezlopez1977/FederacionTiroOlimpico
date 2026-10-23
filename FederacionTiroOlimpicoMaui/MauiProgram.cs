@@ -16,11 +16,9 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
 
         var assembly = Assembly.GetExecutingAssembly();
-        using var stream = assembly.GetManifestResourceStream(
-            "FederacionTiroOlimpicoMaui.appsettings.json");
+        using var stream = assembly.GetManifestResourceStream("FederacionTiroOlimpicoMaui.appsettings.json");
         if (stream == null)
-            throw new InvalidOperationException(
-                "No se encuentra appsettings.json como recurso.");
+            throw new InvalidOperationException("No se encuentra appsettings.json como recurso.");
 
         builder.Configuration.AddJsonStream(stream);
 

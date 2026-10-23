@@ -78,5 +78,5 @@
 <line x1="74" y1="936" x2="106" y2="936" stroke="#444441" stroke-width="1.5"/>
 <line x1="90" y1="958" x2="77" y2="980" stroke="#444441" stroke-width="1.5"/>
 <line x1="90" y1="958" x2="103" y2="980" stroke="#444441" stroke-width="1.5"/>
-<text x="90" y="1000" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#2C2C2A">Administrador</text>
+<text x="90" y="1000" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#2C2C2A">Director</text>
 </svg>

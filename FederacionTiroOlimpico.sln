@@ -14,11 +14,14 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementos de la solución", "Elementos de la solución", "{4E4F1CFF-2B6E-4E0F-9F93-DB16F27CC097}"
 	ProjectSection(SolutionItems) = preProject
 		casos-de-uso-federacion-tiro.svg = casos-de-uso-federacion-tiro.svg
+		diagrama_federacion_tiro.svg = diagrama_federacion_tiro.svg
+		esquema_red.pkt = esquema_red.pkt
 		icono-federacion-tiro-olimpico.ico = icono-federacion-tiro-olimpico.ico
 		icono-federacion-tiro-olimpico.svg = icono-federacion-tiro-olimpico.svg
 		logo-federacion-tiro-olimpico.svg = logo-federacion-tiro-olimpico.svg
 		modelo-er-federacion-tiro.svg = modelo-er-federacion-tiro.svg
 		Notas.txt = Notas.txt
+		topologia_red_federacion.svg = topologia_red_federacion.svg
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoFake", "FederacionTiroOlimpicoFake\FederacionTiroOlimpicoFake.csproj", "{237D4FCF-E639-4B56-AD92-D77B0E58C104}"
@@ -48,6 +51,7 @@ Global
 		{96E8FDD1-9924-437C-8F06-9CED54F99203}.Release|Any CPU.Build.0 = Release|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Release|Any CPU.Build.0 = Release|Any CPU
 		{237D4FCF-E639-4B56-AD92-D77B0E58C104}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
