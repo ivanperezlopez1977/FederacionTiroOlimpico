@@ -16,6 +16,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementos de la solución",
 		casos-de-uso-federacion-tiro.svg = casos-de-uso-federacion-tiro.svg
 		diagrama_federacion_tiro.svg = diagrama_federacion_tiro.svg
 		esquema_red.pkt = esquema_red.pkt
+		gantt_federacion_tiro.svg = gantt_federacion_tiro.svg
 		icono-federacion-tiro-olimpico.ico = icono-federacion-tiro-olimpico.ico
 		icono-federacion-tiro-olimpico.svg = icono-federacion-tiro-olimpico.svg
 		logo-federacion-tiro-olimpico.svg = logo-federacion-tiro-olimpico.svg

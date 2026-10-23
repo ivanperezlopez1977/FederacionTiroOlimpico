@@ -1,0 +1,1640 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1442"
+   height="828"
+   viewBox="0 0 1442 828"
+   font-family="Arial, Helvetica, sans-serif"
+   version="1.1"
+   id="svg148"
+   sodipodi:docname="gantt_federacion_tiro.svg"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs148" />
+  <sodipodi:namedview
+     id="namedview148"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="5.1307941"
+     inkscape:cx="573.98522"
+     inkscape:cy="63.24557"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg148" />
+  <title
+     id="title1">Diagrama de Gantt - Federación de tiro olímpico (DAM)</title>
+  <desc
+     id="desc1">Planificación de 24 jornadas en 5 fases: requisitos, diseño de entidades y base de datos, codificación, pruebas y implementación, con el rol asignado a cada tarea.</desc>
+  <rect
+     width="1442"
+     height="828"
+     fill="#FFFFFF"
+     id="rect1" />
+  <text
+     x="30"
+     y="46"
+     font-size="24px"
+     font-weight="bold"
+     fill="#1f3864"
+     id="text1">Diagrama de Gantt · Federación de tiro olímpico</text>
+  <text
+     x="30"
+     y="70"
+     font-size="13"
+     fill="#64748B"
+     id="text2">Planificación temporal y estimación de recursos por jornadas de trabajo · 24 jornadas · 5 fases · 12 tareas</text>
+  <rect
+     x="30"
+     y="130"
+     width="1382"
+     height="34"
+     rx="6"
+     fill="#1F3864"
+     id="rect2" />
+  <text
+     x="52.0"
+     y="152"
+     font-size="12"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text3">ID</text>
+  <text
+     x="84"
+     y="152"
+     font-size="12"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="start"
+     id="text4">Fase / tarea</text>
+  <text
+     x="414"
+     y="152"
+     font-size="12"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="start"
+     id="text5">Rol / recurso</text>
+  <text
+     x="609.0"
+     y="152"
+     font-size="12"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text6">Jornadas</text>
+  <text
+     x="660.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text7">J1</text>
+  <text
+     x="692.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text8">J2</text>
+  <text
+     x="724.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text9">J3</text>
+  <text
+     x="756.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text10">J4</text>
+  <text
+     x="788.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text11">J5</text>
+  <text
+     x="820.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text12">J6</text>
+  <text
+     x="852.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text13">J7</text>
+  <text
+     x="884.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text14">J8</text>
+  <text
+     x="916.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text15">J9</text>
+  <text
+     x="948.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text16">J10</text>
+  <text
+     x="980.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text17">J11</text>
+  <text
+     x="1012.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text18">J12</text>
+  <text
+     x="1044.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text19">J13</text>
+  <text
+     x="1076.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text20">J14</text>
+  <text
+     x="1108.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text21">J15</text>
+  <text
+     x="1140.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text22">J16</text>
+  <text
+     x="1172.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text23">J17</text>
+  <text
+     x="1204.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text24">J18</text>
+  <text
+     x="1236.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text25">J19</text>
+  <text
+     x="1268.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text26">J20</text>
+  <text
+     x="1300.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text27">J21</text>
+  <text
+     x="1332.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text28">J22</text>
+  <text
+     x="1364.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text29">J23</text>
+  <text
+     x="1396.0"
+     y="152"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text30">J24</text>
+  <rect
+     x="30"
+     y="164"
+     width="1382"
+     height="64"
+     fill="#F8FAFC"
+     id="rect30" />
+  <rect
+     x="30"
+     y="356"
+     width="1382"
+     height="128"
+     fill="#F8FAFC"
+     id="rect31" />
+  <rect
+     x="30"
+     y="612"
+     width="1382"
+     height="96"
+     fill="#F8FAFC"
+     id="rect32" />
+  <rect
+     x="30"
+     y="164"
+     width="1382"
+     height="32"
+     fill="#E0E7F5"
+     id="rect33" />
+  <line
+     x1="30"
+     y1="196"
+     x2="1412"
+     y2="196"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line33" />
+  <text
+     x="52.0"
+     y="184.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#1F3864"
+     text-anchor="middle"
+     id="text33">F1</text>
+  <text
+     x="84"
+     y="184.0"
+     font-size="13"
+     font-weight="bold"
+     fill="#1F3864"
+     id="text34">1. Toma y análisis de requisitos</text>
+  <text
+     x="414"
+     y="184.0"
+     font-size="12"
+     font-style="italic"
+     fill="#64748B"
+     id="text35">Equipo asignado</text>
+  <text
+     x="609.0"
+     y="184.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text36">3</text>
+  <line
+     x1="30"
+     y1="228"
+     x2="1412"
+     y2="228"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line36" />
+  <text
+     x="52.0"
+     y="216.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text37">T1</text>
+  <text
+     x="96"
+     y="216.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text38">Análisis funcional y especificación</text>
+  <circle
+     cx="85"
+     cy="212.0"
+     r="2.5"
+     fill="#3B82F6"
+     id="circle38" />
+  <text
+     x="414"
+     y="216.0"
+     font-size="12"
+     fill="#334155"
+     id="text39">Analista</text>
+  <text
+     x="609.0"
+     y="216.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text40">3</text>
+  <rect
+     x="30"
+     y="228"
+     width="1382"
+     height="32"
+     fill="#E0E7F5"
+     id="rect40" />
+  <line
+     x1="30"
+     y1="260"
+     x2="1412"
+     y2="260"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line40" />
+  <text
+     x="52.0"
+     y="248.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#1F3864"
+     text-anchor="middle"
+     id="text41">F2</text>
+  <text
+     x="84"
+     y="248.0"
+     font-size="13"
+     font-weight="bold"
+     fill="#1F3864"
+     id="text42">2. Diseño de entidades y base de datos</text>
+  <text
+     x="414"
+     y="248.0"
+     font-size="12"
+     font-style="italic"
+     fill="#64748B"
+     id="text43">Equipo asignado</text>
+  <text
+     x="609.0"
+     y="248.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text44">5</text>
+  <line
+     x1="30"
+     y1="292"
+     x2="1412"
+     y2="292"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line44" />
+  <text
+     x="52.0"
+     y="280.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text45">T2</text>
+  <text
+     x="96"
+     y="280.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text46">Diseño del modelo conceptual y lógico</text>
+  <circle
+     cx="85"
+     cy="276.0"
+     r="2.5"
+     fill="#3B82F6"
+     id="circle46" />
+  <text
+     x="414"
+     y="280.0"
+     font-size="12"
+     fill="#334155"
+     id="text47">Analista</text>
+  <text
+     x="609.0"
+     y="280.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text48">5</text>
+  <line
+     x1="30"
+     y1="324"
+     x2="1412"
+     y2="324"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line48" />
+  <text
+     x="52.0"
+     y="312.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text49">T3</text>
+  <text
+     x="96"
+     y="312.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text50">Definición de modelos y arquitectura .NET</text>
+  <circle
+     cx="85"
+     cy="308.0"
+     r="2.5"
+     fill="#F97316"
+     id="circle50" />
+  <text
+     x="414"
+     y="312.0"
+     font-size="12"
+     fill="#334155"
+     id="text51">Programador senior</text>
+  <text
+     x="609.0"
+     y="312.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text52">3</text>
+  <line
+     x1="30"
+     y1="356"
+     x2="1412"
+     y2="356"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line52" />
+  <text
+     x="52.0"
+     y="344.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text53">T4</text>
+  <text
+     x="96"
+     y="344.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text54">Creación física y optimización MySQL</text>
+  <circle
+     cx="85"
+     cy="340.0"
+     r="2.5"
+     fill="#22C55E"
+     id="circle54" />
+  <text
+     x="414"
+     y="344.0"
+     font-size="12"
+     fill="#334155"
+     id="text55">Administrador de BD</text>
+  <text
+     x="609.0"
+     y="344.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text56">2</text>
+  <rect
+     x="30"
+     y="356"
+     width="1382"
+     height="32"
+     fill="#E0E7F5"
+     id="rect56" />
+  <line
+     x1="30"
+     y1="388"
+     x2="1412"
+     y2="388"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line56" />
+  <text
+     x="52.0"
+     y="376.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#1F3864"
+     text-anchor="middle"
+     id="text57">F3</text>
+  <text
+     x="84"
+     y="376.0"
+     font-size="13"
+     font-weight="bold"
+     fill="#1F3864"
+     id="text58">3. Codificación de la solución</text>
+  <text
+     x="414"
+     y="376.0"
+     font-size="12"
+     font-style="italic"
+     fill="#64748B"
+     id="text59">Equipo asignado</text>
+  <text
+     x="609.0"
+     y="376.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text60">10</text>
+  <line
+     x1="30"
+     y1="420"
+     x2="1412"
+     y2="420"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line60" />
+  <text
+     x="52.0"
+     y="408.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text61">T5</text>
+  <text
+     x="96"
+     y="408.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text62">Estructura base, arquitectura y backend</text>
+  <circle
+     cx="85"
+     cy="404.0"
+     r="2.5"
+     fill="#F97316"
+     id="circle62" />
+  <text
+     x="414"
+     y="408.0"
+     font-size="12"
+     fill="#334155"
+     id="text63">Programador senior</text>
+  <text
+     x="609.0"
+     y="408.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text64">10</text>
+  <line
+     x1="30"
+     y1="452"
+     x2="1412"
+     y2="452"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line64" />
+  <text
+     x="52.0"
+     y="440.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text65">T6</text>
+  <text
+     x="96"
+     y="440.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text66">Interfaces MAUI y lógica de presentación</text>
+  <circle
+     cx="85"
+     cy="436.0"
+     r="2.5"
+     fill="#FBBF24"
+     id="circle66" />
+  <text
+     x="414"
+     y="440.0"
+     font-size="12"
+     fill="#334155"
+     id="text67">Programador junior</text>
+  <text
+     x="609.0"
+     y="440.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text68">10</text>
+  <line
+     x1="30"
+     y1="484"
+     x2="1412"
+     y2="484"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line68" />
+  <text
+     x="52.0"
+     y="472.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text69">T7</text>
+  <text
+     x="96"
+     y="472.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text70">Soporte a migraciones EF Core y queries</text>
+  <circle
+     cx="85"
+     cy="468.0"
+     r="2.5"
+     fill="#22C55E"
+     id="circle70" />
+  <text
+     x="414"
+     y="472.0"
+     font-size="12"
+     fill="#334155"
+     id="text71">Administrador de BD</text>
+  <text
+     x="609.0"
+     y="472.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text72">2</text>
+  <rect
+     x="30"
+     y="484"
+     width="1382"
+     height="32"
+     fill="#E0E7F5"
+     id="rect72" />
+  <line
+     x1="30"
+     y1="516"
+     x2="1412"
+     y2="516"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line72" />
+  <text
+     x="52.0"
+     y="504.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#1F3864"
+     text-anchor="middle"
+     id="text73">F4</text>
+  <text
+     x="84"
+     y="504.0"
+     font-size="13"
+     font-weight="bold"
+     fill="#1F3864"
+     id="text74">4. Pruebas y correcciones</text>
+  <text
+     x="414"
+     y="504.0"
+     font-size="12"
+     font-style="italic"
+     fill="#64748B"
+     id="text75">Equipo asignado</text>
+  <text
+     x="609.0"
+     y="504.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text76">5</text>
+  <line
+     x1="30"
+     y1="548"
+     x2="1412"
+     y2="548"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line76" />
+  <text
+     x="52.0"
+     y="536.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text77">T8</text>
+  <text
+     x="96"
+     y="536.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text78">Diseño y ejecución de pruebas de calidad</text>
+  <circle
+     cx="85"
+     cy="532.0"
+     r="2.5"
+     fill="#8B5CF6"
+     id="circle78" />
+  <text
+     x="414"
+     y="536.0"
+     font-size="12"
+     fill="#334155"
+     id="text79">Tester</text>
+  <text
+     x="609.0"
+     y="536.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text80">5</text>
+  <line
+     x1="30"
+     y1="580"
+     x2="1412"
+     y2="580"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line80" />
+  <text
+     x="52.0"
+     y="568.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text81">T9</text>
+  <text
+     x="96"
+     y="568.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text82">Corrección de bugs críticos y arquitectura</text>
+  <circle
+     cx="85"
+     cy="564.0"
+     r="2.5"
+     fill="#F97316"
+     id="circle82" />
+  <text
+     x="414"
+     y="568.0"
+     font-size="12"
+     fill="#334155"
+     id="text83">Programador senior</text>
+  <text
+     x="609.0"
+     y="568.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text84">2</text>
+  <line
+     x1="30"
+     y1="612"
+     x2="1412"
+     y2="612"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line84" />
+  <text
+     x="52.0"
+     y="600.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text85">T10</text>
+  <text
+     x="96"
+     y="600.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text86">Corrección de errores UI y validaciones</text>
+  <circle
+     cx="85"
+     cy="596.0"
+     r="2.5"
+     fill="#FBBF24"
+     id="circle86" />
+  <text
+     x="414"
+     y="600.0"
+     font-size="12"
+     fill="#334155"
+     id="text87">Programador junior</text>
+  <text
+     x="609.0"
+     y="600.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text88">2</text>
+  <rect
+     x="30"
+     y="612"
+     width="1382"
+     height="32"
+     fill="#E0E7F5"
+     id="rect88" />
+  <line
+     x1="30"
+     y1="644"
+     x2="1412"
+     y2="644"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line88" />
+  <text
+     x="52.0"
+     y="632.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#1F3864"
+     text-anchor="middle"
+     id="text89">F5</text>
+  <text
+     x="84"
+     y="632.0"
+     font-size="13"
+     font-weight="bold"
+     fill="#1F3864"
+     id="text90">5. Implementación</text>
+  <text
+     x="414"
+     y="632.0"
+     font-size="12"
+     font-style="italic"
+     fill="#64748B"
+     id="text91">Equipo asignado</text>
+  <text
+     x="609.0"
+     y="632.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text92">1</text>
+  <line
+     x1="30"
+     y1="676"
+     x2="1412"
+     y2="676"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line92" />
+  <text
+     x="52.0"
+     y="664.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text93">T11</text>
+  <text
+     x="96"
+     y="664.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text94">Aceptación del usuario y validación final</text>
+  <circle
+     cx="85"
+     cy="660.0"
+     r="2.5"
+     fill="#3B82F6"
+     id="circle94" />
+  <text
+     x="414"
+     y="664.0"
+     font-size="12"
+     fill="#334155"
+     id="text95">Analista</text>
+  <text
+     x="609.0"
+     y="664.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text96">1</text>
+  <line
+     x1="30"
+     y1="708"
+     x2="1412"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="1"
+     id="line96" />
+  <text
+     x="52.0"
+     y="696.0"
+     font-size="12"
+     font-weight="bold"
+     fill="#64748B"
+     text-anchor="middle"
+     id="text97">T12</text>
+  <text
+     x="96"
+     y="696.0"
+     font-size="13"
+     fill="#0F172A"
+     id="text98">Despliegue y configuración del entorno</text>
+  <circle
+     cx="85"
+     cy="692.0"
+     r="2.5"
+     fill="#FBBF24"
+     id="circle98" />
+  <text
+     x="414"
+     y="696.0"
+     font-size="12"
+     fill="#334155"
+     id="text99">Programador junior</text>
+  <text
+     x="609.0"
+     y="696.0"
+     font-size="12"
+     font-weight="normal"
+     fill="#0F172A"
+     text-anchor="middle"
+     id="text100">1</text>
+  <line
+     x1="644"
+     y1="164"
+     x2="644"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line100" />
+  <line
+     x1="676"
+     y1="164"
+     x2="676"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line101" />
+  <line
+     x1="708"
+     y1="164"
+     x2="708"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line102" />
+  <line
+     x1="740"
+     y1="164"
+     x2="740"
+     y2="708"
+     stroke="#94A3B8"
+     stroke-width="1.5"
+     stroke-dasharray="4 3"
+     id="line103" />
+  <line
+     x1="772"
+     y1="164"
+     x2="772"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line104" />
+  <line
+     x1="804"
+     y1="164"
+     x2="804"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line105" />
+  <line
+     x1="836"
+     y1="164"
+     x2="836"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line106" />
+  <line
+     x1="868"
+     y1="164"
+     x2="868"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line107" />
+  <line
+     x1="900"
+     y1="164"
+     x2="900"
+     y2="708"
+     stroke="#94A3B8"
+     stroke-width="1.5"
+     stroke-dasharray="4 3"
+     id="line108" />
+  <line
+     x1="932"
+     y1="164"
+     x2="932"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line109" />
+  <line
+     x1="964"
+     y1="164"
+     x2="964"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line110" />
+  <line
+     x1="996"
+     y1="164"
+     x2="996"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line111" />
+  <line
+     x1="1028"
+     y1="164"
+     x2="1028"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line112" />
+  <line
+     x1="1060"
+     y1="164"
+     x2="1060"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line113" />
+  <line
+     x1="1092"
+     y1="164"
+     x2="1092"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line114" />
+  <line
+     x1="1124"
+     y1="164"
+     x2="1124"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line115" />
+  <line
+     x1="1156"
+     y1="164"
+     x2="1156"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line116" />
+  <line
+     x1="1188"
+     y1="164"
+     x2="1188"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line117" />
+  <line
+     x1="1220"
+     y1="164"
+     x2="1220"
+     y2="708"
+     stroke="#94A3B8"
+     stroke-width="1.5"
+     stroke-dasharray="4 3"
+     id="line118" />
+  <line
+     x1="1252"
+     y1="164"
+     x2="1252"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line119" />
+  <line
+     x1="1284"
+     y1="164"
+     x2="1284"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line120" />
+  <line
+     x1="1316"
+     y1="164"
+     x2="1316"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line121" />
+  <line
+     x1="1348"
+     y1="164"
+     x2="1348"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line122" />
+  <line
+     x1="1380"
+     y1="164"
+     x2="1380"
+     y2="708"
+     stroke="#94A3B8"
+     stroke-width="1.5"
+     stroke-dasharray="4 3"
+     id="line123" />
+  <line
+     x1="1412"
+     y1="164"
+     x2="1412"
+     y2="708"
+     stroke="#E2E8F0"
+     stroke-width="0.8"
+     stroke-dasharray="0"
+     id="line124" />
+  <rect
+     x="646"
+     y="175"
+     width="92"
+     height="9"
+     rx="2"
+     fill="#1F3864"
+     id="rect124" />
+  <path
+     d="M646 184 v7 l5 -7 Z"
+     fill="#1F3864"
+     id="path124" />
+  <path
+     d="M738 184 v7 l-5 -7 Z"
+     fill="#1F3864"
+     id="path125" />
+  <rect
+     x="646"
+     y="202"
+     width="92"
+     height="20"
+     rx="5"
+     fill="#3B82F6"
+     id="rect125" />
+  <text
+     x="692.0"
+     y="216.0"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text125">3 j</text>
+  <rect
+     x="742"
+     y="239"
+     width="156"
+     height="9"
+     rx="2"
+     fill="#1F3864"
+     id="rect126" />
+  <path
+     d="M742 248 v7 l5 -7 Z"
+     fill="#1F3864"
+     id="path126" />
+  <path
+     d="M898 248 v7 l-5 -7 Z"
+     fill="#1F3864"
+     id="path127" />
+  <rect
+     x="742"
+     y="266"
+     width="156"
+     height="20"
+     rx="5"
+     fill="#3B82F6"
+     id="rect127" />
+  <text
+     x="820.0"
+     y="280.0"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text127">5 j</text>
+  <rect
+     x="806"
+     y="298"
+     width="92"
+     height="20"
+     rx="5"
+     fill="#F97316"
+     id="rect128" />
+  <text
+     x="852.0"
+     y="312.0"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text128">3 j</text>
+  <rect
+     x="838"
+     y="330"
+     width="60"
+     height="20"
+     rx="5"
+     fill="#22C55E"
+     id="rect129" />
+  <text
+     x="868.0"
+     y="344.0"
+     font-size="11"
+     font-weight="bold"
+     fill="#052E16"
+     text-anchor="middle"
+     id="text129">2 j</text>
+  <rect
+     x="902"
+     y="367"
+     width="316"
+     height="9"
+     rx="2"
+     fill="#1F3864"
+     id="rect130" />
+  <path
+     d="M902 376 v7 l5 -7 Z"
+     fill="#1F3864"
+     id="path130" />
+  <path
+     d="M1218 376 v7 l-5 -7 Z"
+     fill="#1F3864"
+     id="path131" />
+  <rect
+     x="902"
+     y="394"
+     width="316"
+     height="20"
+     rx="5"
+     fill="#F97316"
+     id="rect131" />
+  <text
+     x="1060.0"
+     y="408.0"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text131">10 j</text>
+  <rect
+     x="902"
+     y="426"
+     width="316"
+     height="20"
+     rx="5"
+     fill="#FBBF24"
+     id="rect132" />
+  <text
+     x="1060.0"
+     y="440.0"
+     font-size="11"
+     font-weight="bold"
+     fill="#422006"
+     text-anchor="middle"
+     id="text132">10 j</text>
+  <rect
+     x="902"
+     y="458"
+     width="60"
+     height="20"
+     rx="5"
+     fill="#22C55E"
+     id="rect133" />
+  <text
+     x="932.0"
+     y="472.0"
+     font-size="11"
+     font-weight="bold"
+     fill="#052E16"
+     text-anchor="middle"
+     id="text133">2 j</text>
+  <rect
+     x="1222"
+     y="495"
+     width="156"
+     height="9"
+     rx="2"
+     fill="#1F3864"
+     id="rect134" />
+  <path
+     d="M1222 504 v7 l5 -7 Z"
+     fill="#1F3864"
+     id="path134" />
+  <path
+     d="M1378 504 v7 l-5 -7 Z"
+     fill="#1F3864"
+     id="path135" />
+  <rect
+     x="1222"
+     y="522"
+     width="156"
+     height="20"
+     rx="5"
+     fill="#8B5CF6"
+     id="rect135" />
+  <text
+     x="1300.0"
+     y="536.0"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text135">5 j</text>
+  <rect
+     x="1318"
+     y="554"
+     width="60"
+     height="20"
+     rx="5"
+     fill="#F97316"
+     id="rect136" />
+  <text
+     x="1348.0"
+     y="568.0"
+     font-size="11"
+     font-weight="bold"
+     fill="#FFFFFF"
+     text-anchor="middle"
+     id="text136">2 j</text>
+  <rect
+     x="1318"
+     y="586"
+     width="60"
+     height="20"
+     rx="5"
+     fill="#FBBF24"
+     id="rect137" />
+  <text
+     x="1348.0"
+     y="600.0"
+     font-size="11"
+     font-weight="bold"
+     fill="#422006"
+     text-anchor="middle"
+     id="text137">2 j</text>
+  <rect
+     x="1382"
+     y="623"
+     width="28"
+     height="9"
+     rx="2"
+     fill="#1F3864"
+     id="rect138" />
+  <path
+     d="M1382 632 v7 l5 -7 Z"
+     fill="#1F3864"
+     id="path138" />
+  <path
+     d="M1410 632 v7 l-5 -7 Z"
+     fill="#1F3864"
+     id="path139" />
+  <rect
+     x="1382"
+     y="650"
+     width="28"
+     height="20"
+     rx="5"
+     fill="#3B82F6"
+     id="rect139" />
+  <rect
+     x="1382"
+     y="682"
+     width="28"
+     height="20"
+     rx="5"
+     fill="#FBBF24"
+     id="rect140" />
+  <line
+     x1="30"
+     y1="708"
+     x2="1412"
+     y2="708"
+     stroke="#1F3864"
+     stroke-width="1.5"
+     id="line140" />
+  <text
+     x="30"
+     y="748"
+     font-size="12"
+     font-weight="bold"
+     fill="#1F3864"
+     id="text140">LEYENDA DE ROLES</text>
+  <rect
+     x="30"
+     y="762"
+     width="26"
+     height="14"
+     rx="4"
+     fill="#3B82F6"
+     id="rect141" />
+  <text
+     x="64"
+     y="774"
+     font-size="12"
+     fill="#334155"
+     id="text141">Analista</text>
+  <rect
+     x="154"
+     y="762"
+     width="26"
+     height="14"
+     rx="4"
+     fill="#F97316"
+     id="rect142" />
+  <text
+     x="188"
+     y="774"
+     font-size="12"
+     fill="#334155"
+     id="text142">Programador senior</text>
+  <rect
+     x="348"
+     y="762"
+     width="26"
+     height="14"
+     rx="4"
+     fill="#FBBF24"
+     id="rect143" />
+  <text
+     x="382"
+     y="774"
+     font-size="12"
+     fill="#334155"
+     id="text143">Programador junior</text>
+  <rect
+     x="542"
+     y="762"
+     width="26"
+     height="14"
+     rx="4"
+     fill="#22C55E"
+     id="rect144" />
+  <text
+     x="576"
+     y="774"
+     font-size="12"
+     fill="#334155"
+     id="text144">Administrador de BD</text>
+  <rect
+     x="743"
+     y="762"
+     width="26"
+     height="14"
+     rx="4"
+     fill="#8B5CF6"
+     id="rect145" />
+  <text
+     x="777"
+     y="774"
+     font-size="12"
+     fill="#334155"
+     id="text145">Tester</text>
+  <rect
+     x="853"
+     y="764"
+     width="26"
+     height="9"
+     rx="2"
+     fill="#1F3864"
+     id="rect146" />
+  <text
+     x="887"
+     y="774"
+     font-size="12"
+     fill="#334155"
+     id="text146">Resumen de fase</text>
+  <line
+     x1="1043"
+     y1="762"
+     x2="1043"
+     y2="778"
+     stroke="#94A3B8"
+     stroke-width="1.5"
+     stroke-dasharray="4 3"
+     id="line146" />
+  <text
+     x="1053"
+     y="774"
+     font-size="12"
+     fill="#334155"
+     id="text147">Fin de fase</text>
+  <text
+     x="30"
+     y="804"
+     font-size="11"
+     fill="#64748B"
+     id="text148">J = jornada de trabajo · &quot;n j&quot; = duración en jornadas · La implementación (J24) cierra el proyecto tras 23 jornadas de desarrollo y pruebas.</text>
+</svg>
