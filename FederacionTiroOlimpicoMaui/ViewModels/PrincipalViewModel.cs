@@ -29,7 +29,7 @@ public partial class PrincipalViewModel : ObservableObject
 
     // El coordinador puede acceder a las competiciones y tiradas para dar altas y modificar, y a los datos de los deportistas, pero no puede modificarlos
     private static readonly Integrante.Perfil[] Coordinador =
-        [Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
+        [Integrante.Perfil.Coordinador, Integrante.Perfil.Director];
 
     // El depoportista solo puede acceder a sus datos y consultar los de las competiciones, modalidades y tiradas.
     private static readonly Integrante.Perfil[] Deportista =
@@ -52,11 +52,15 @@ public partial class PrincipalViewModel : ObservableObject
         new() { Titulo = "Solicitar alta en tirada",
             Descripcion = "Solicitar alta como deportista",
             Ruta = "//solicitar-alta",
-            PerfilesPermitidos = Deportista },
+            PerfilesPermitidos = Todos },
 
         new() { Titulo = "Coordinador",
             Descripcion = "Alta de competiciones y puntuación de tiradas para desportistas",
             Ruta = "//competiciones",
+            PerfilesPermitidos = Coordinador },
+        new () { Titulo = "Gestión de tiradas",
+            Descripcion = "Alta de tiradas y puntuación de tiradas para deportistas",
+            Ruta = "//gestion-tiradas",
             PerfilesPermitidos = Coordinador },
 
         new() { Titulo = "Director",

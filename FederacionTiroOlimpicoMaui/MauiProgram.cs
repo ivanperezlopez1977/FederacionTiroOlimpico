@@ -50,6 +50,7 @@ public static class MauiProgram
         builder.Services.AddTransient<ICompeticionesDeportistaService, CompeticionesDeportistaService>();
         builder.Services.AddTransient<ICambioPasswordService, CambioPasswordService>();
         builder.Services.AddTransient<ISolicitudAltaService, SolicitudAltaService>();
+        builder.Services.AddTransient<IGestionTiradasService, GestionTiradasService>();
 
         // --- ViewModels ---
         builder.Services.AddTransient<LoginViewModel>();
@@ -58,7 +59,8 @@ public static class MauiProgram
         builder.Services.AddTransient<MisCompeticionesViewModel>();
         builder.Services.AddTransient<CambiarPasswordViewModel>();
         builder.Services.AddTransient<SolicitarAltaViewModel>();
-
+        builder.Services.AddTransient<GestionTiradasViewModel>();
+        
         // --- Views ---
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<PrincipalPage>();
@@ -66,6 +68,7 @@ public static class MauiProgram
         builder.Services.AddTransient<MisCompeticionesPage>();
         builder.Services.AddTransient<CambiarPasswordPage>();
         builder.Services.AddTransient<SolicitarAltaPage>();
+        builder.Services.AddTransient<GestionTiradasPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

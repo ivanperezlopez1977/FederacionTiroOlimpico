@@ -22,5 +22,8 @@
     
     <ShellContent Route="solicitar-alta"
               ContentTemplate="{DataTemplate views:SolicitarAltaPage}" />
+    
+    <ShellContent Route="gestion-tiradas"
+              ContentTemplate="{DataTemplate views:GestionTiradasPage}" />
 
 </Shell>
