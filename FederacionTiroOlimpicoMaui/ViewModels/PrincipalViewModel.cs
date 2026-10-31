@@ -1,8 +1,8 @@
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FederacionTiroOlimpicoMaui.Services;
 using FederacionTiroOlimpicoModelo;
+using System.Collections.ObjectModel;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
@@ -24,12 +24,12 @@ public partial class PrincipalViewModel : ObservableObject
     private readonly AuthState _authState;
 
     // El director puede acceder a todo y hacer modificaciones sobre todos los campos
-    private static readonly Integrante.Perfil[] Director =
-        [Integrante.Perfil.Director];
+    private static readonly Integrante.Perfil[] Todos =
+        [Integrante.Perfil.Director, Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
 
     // El coordinador puede acceder a las competiciones y tiradas para dar altas y modificar, y a los datos de los deportistas, pero no puede modificarlos
-    private static readonly Integrante.Perfil[] Coordinador=
-        [Integrante.Perfil.Coordinador];
+    private static readonly Integrante.Perfil[] Coordinador =
+        [Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
 
     // El depoportista solo puede acceder a sus datos y consultar los de las competiciones, modalidades y tiradas.
     private static readonly Integrante.Perfil[] Deportista =
@@ -37,31 +37,28 @@ public partial class PrincipalViewModel : ObservableObject
 
     private static readonly OpcionMenu[] Catalogo =
     [
-        //Deportista
         new() { Titulo = "Mi información personal",
             Descripcion = "Datos personales y de contacto",
             Ruta = "//informacion-personal",
-            PerfilesPermitidos = Deportista },
+            PerfilesPermitidos = Todos },
         new () { Titulo = "Competiciones",
             Descripcion = "Consulta de competiciones, modalidades y tiradas",
             Ruta = "//competiciones-tiradas",
-            PerfilesPermitidos = Deportista },
+            PerfilesPermitidos = Todos },
         new() { Titulo = "Cambiar contraseña",
             Descripcion = "Cambiar mi contraseña",
             Ruta = "//cambiar-password",
-            PerfilesPermitidos = Deportista },
+            PerfilesPermitidos = Todos },
 
-        //Coordinador
-        new() { Titulo = "Coordinador", 
-            Descripcion = "Alta de competiciones y puntuación de tiradas para desportistas", 
-            Ruta = "//competiciones", 
+        new() { Titulo = "Coordinador",
+            Descripcion = "Alta de competiciones y puntuación de tiradas para desportistas",
+            Ruta = "//competiciones",
             PerfilesPermitidos = Coordinador },
 
-        //Director
         new() { Titulo = "Director",
             Descripcion = "Gestión de competiciones, modalidades y tiradas. Alta de nuevos deportistas",
             Ruta = "//gestion",
-            PerfilesPermitidos = Director }
+            PerfilesPermitidos = Todos }
     ];
 
     [ObservableProperty]
@@ -104,7 +101,7 @@ public partial class PrincipalViewModel : ObservableObject
     [RelayCommand]
     private async Task AbrirOpcionAsync(OpcionMenu? opcion)
     {
-        if (opcion is null) 
+        if (opcion is null)
             return;
 
         try
