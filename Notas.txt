@@ -6,8 +6,9 @@ docker run --name MySql_FederacionTiroOlimpico -e MYSQL_ROOT_PASSWORD=1234 -p 33
 
 docker ps -a
 
-Entity Core Migrations: 
-dotnet tool install --global dotnet-ef --version 8.0.10  
+Entity Core Migrations:     
+dotnet tool install --global dotnet-ef --version 9.0.0  
+dotnet tool update --global dotnet-ef --version 9.0.0
 dotnet ef migrations add Inicial --project .\FederacionTiroOlimpicoEntity\FederacionTiroOlimpicoEntity.csproj --startup-project .\FederacionTiroOlimpicoMaui\FederacionTiroOlimpicoMaui.csproj --framework net10.0-windows10.0.19041.0
 
 OLD-NO USAR

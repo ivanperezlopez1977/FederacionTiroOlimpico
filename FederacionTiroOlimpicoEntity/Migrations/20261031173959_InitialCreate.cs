@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace FederacionTiroOlimpicoEntity.Migrations
 {
     /// <inheritdoc />
-    public partial class Inicial : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -150,7 +150,8 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     Puesto = table.Column<int>(type: "int", nullable: false),
                     Puntuacion = table.Column<int>(type: "int", nullable: false),
                     DeportistaId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
-                    CompeticionId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
+                    CompeticionId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
+                    Admitido = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {

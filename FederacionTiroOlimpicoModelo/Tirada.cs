@@ -40,5 +40,10 @@
         /// Competición en la que se inscribe un deportista
         /// </summary>
         public Competicion? Competicion { get; set; }
+
+        /// <summary>
+        /// True si está admitido el deportista
+        /// </summary>
+        public bool Admitido { get; set; }
     }
 }

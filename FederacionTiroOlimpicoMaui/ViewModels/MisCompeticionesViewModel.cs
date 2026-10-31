@@ -44,6 +44,7 @@ public partial class MisCompeticionesViewModel : ObservableObject
         _authState = authState;
     }
 
+    // Se llama desde OnAppearing: si se registra una tirada nueva, al volver a la pantalla se ve.
     public async Task CargarAsync()
     {
         var integrante = _authState.IntegranteActual;
@@ -91,18 +92,22 @@ public partial class MisCompeticionesViewModel : ObservableObject
                     Tiradas = g.OrderBy(t => t.Tanda).ThenBy(t => t.Puesto)
                         .Select(t => new TiradaFila
                         {
-                            Descripcion = $"Tanda {t.Tanda}, puesto {t.Puesto}",
-                            Puntuacion = max is null ? $"{t.Puntuacion}" : $"{t.Puntuacion} / {max}"
+                            // Admitido = false: solicitud de alta pendiente de que un coordinador la admita
+                            Descripcion = !t.Admitido ? "Solicitud pendiente de admisión" : $"Tanda {t.Tanda}, puesto {t.Puesto}",
+                            Puntuacion = !t.Admitido ? "Solicitada" : max is null ? $"{t.Puntuacion}" : $"{t.Puntuacion} / {max}"
                         })
                         .ToList()
                 });
             }
 
+            var nTiradas = tiradas.Count;
             Resumen = Competiciones.Count == 0
                 ? string.Empty
-                : $"{Competiciones.Count} {(Competiciones.Count == 1 ? "competición" : "competiciones")} " ;
+                : $"{Competiciones.Count} {(Competiciones.Count == 1 ? "competición" : "competiciones")}, " +
+                  $"{nTiradas} {(nTiradas == 1 ? "tirada" : "tiradas")}";
             Mensaje = "Todavía no has participado en ninguna competición.";
             MostrarMensaje = Competiciones.Count == 0;
+            System.Diagnostics.Debug.WriteLine($"[MisCompeticiones] {Competiciones.Count} competiciones, {nTiradas} tiradas.");
         }
         catch (Exception ex)
         {
@@ -116,6 +121,6 @@ public partial class MisCompeticionesViewModel : ObservableObject
     }
 
     // "FinalRegional" -> "Final regional"
-    private static string Separar(string nombre)
+    internal static string Separar(string nombre)
         => Regex.Replace(nombre, "(?<!^)([A-Z])", m => " " + m.Value.ToLowerInvariant());
 }

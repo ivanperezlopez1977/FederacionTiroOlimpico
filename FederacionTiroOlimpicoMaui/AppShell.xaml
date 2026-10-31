@@ -19,5 +19,8 @@
     
     <ShellContent Route="cambiar-password"
               ContentTemplate="{DataTemplate views:CambiarPasswordPage}" />
+    
+    <ShellContent Route="solicitar-alta"
+              ContentTemplate="{DataTemplate views:SolicitarAltaPage}" />
 
 </Shell>
