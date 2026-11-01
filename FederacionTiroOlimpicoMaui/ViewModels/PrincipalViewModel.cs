@@ -6,14 +6,11 @@ using System.Collections.ObjectModel;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
-// Una opción del menú principal y los perfiles que pueden verla.
 public class OpcionMenu
 {
     public string Titulo { get; init; } = string.Empty;
     public string Descripcion { get; init; } = string.Empty;
 
-    // Ruta de Shell a la que navega el botón (se registra con Routing.RegisterRoute
-    // o como ShellContent cuando exista la pantalla).
     public string Ruta { get; init; } = string.Empty;
 
     public Integrante.Perfil[] PerfilesPermitidos { get; init; } = [];
@@ -25,6 +22,9 @@ public partial class PrincipalViewModel : ObservableObject
 
     // El director puede acceder a todo y hacer modificaciones sobre todos los campos
     private static readonly Integrante.Perfil[] Todos =
+        [Integrante.Perfil.Director, Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
+
+    private static readonly Integrante.Perfil[] Director =
         [Integrante.Perfil.Director, Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
 
     // El coordinador puede acceder a las competiciones y tiradas para dar altas y modificar, y a los datos de los deportistas, pero no puede modificarlos
@@ -66,7 +66,7 @@ public partial class PrincipalViewModel : ObservableObject
         new() { Titulo = "Director",
             Descripcion = "Gestión de competiciones, modalidades y tiradas. Alta de nuevos deportistas",
             Ruta = "//gestion",
-            PerfilesPermitidos = Todos }
+            PerfilesPermitidos = Director }
     ];
 
     [ObservableProperty]

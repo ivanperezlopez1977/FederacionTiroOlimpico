@@ -8,7 +8,7 @@ namespace FederacionTiroOlimpicoEntity
     {
         public static void Seed(FederacionTiroOlimpicoContexto context)
         {
-            if (context.IntegranteDB.Any()) 
+            if (context.IntegranteDB.Any())
                 return;
 
             // Generar datos de prueba para Integrantes
@@ -22,19 +22,19 @@ namespace FederacionTiroOlimpicoEntity
                 .RuleFor(i => i.Direccion, f => f.Address.FullAddress())
                 .RuleFor(i => i.Telefono, f => f.Phone.PhoneNumber())
                 .RuleFor(i => i.Email, f => f.Internet.Email());
-            var integrantes = integranteFaker.Generate(30);
+            var integrantes = integranteFaker.Generate(10);
             int conta = 0;
-            integrantes.ForEach(x => 
+            integrantes.ForEach(x =>
             {
-                x.Usuario = $"usuario-{conta++}";
+                x.Usuario = $"usuario-{x.PerfilUsuario}-{conta++}";
                 x.EstablecerPassword("1234");
             });
             context.IntegranteDB?.AddRange(integrantes);
             context.SaveChanges();
 
             var integrantesBarajados = integrantes.OrderBy(_ => Guid.NewGuid()).ToList();
-            var integrantesDeportistas = integrantesBarajados.Take(20).ToList();
-            var integrantesArbitros = integrantesBarajados.Skip(20).Take(10).ToList();
+            var integrantesDeportistas = integrantesBarajados.Take(5).ToList();
+            var integrantesArbitros = integrantesBarajados.Skip(5).Take(2).ToList();
 
             var rutaJson = Path.Combine(AppContext.BaseDirectory, "", ".\\modalidades.json");
             var json = File.ReadAllText(rutaJson);
@@ -92,7 +92,14 @@ namespace FederacionTiroOlimpicoEntity
                 .RuleFor(i => i.CompeticionId, f => f.PickRandom(competiciones).Id)
                 .RuleFor(i => i.DeportistaId, f => f.PickRandom(deportistas).Id);
 
+
             var inscripciones = tiradaFaker.Generate(20);
+            inscripciones.ForEach(x =>
+            {
+                if (x.Puntuacion > 0)
+                    x.Admitido = true;
+            });
+
             context.TiradaDB?.AddRange(inscripciones);
             context.SaveChanges();
         }
