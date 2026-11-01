@@ -12,6 +12,10 @@ public class TiradaFila
 {
     public string Descripcion { get; init; } = string.Empty;   // "Tanda 2, puesto 14"
     public string Puntuacion { get; init; } = string.Empty;    // "372 / 400"
+
+    // true = solicitud de alta todavía sin admitir (no es un resultado conseguido)
+    public bool Pendiente { get; init; }
+    public bool Admitida => !Pendiente;
 }
 
 // Una competición en la que ha participado el deportista, con sus tiradas
@@ -94,7 +98,8 @@ public partial class MisCompeticionesViewModel : ObservableObject
                         {
                             // Admitido = false: solicitud de alta pendiente de que un coordinador la admita
                             Descripcion = !t.Admitido ? "Solicitud pendiente de admisión" : $"Tanda {t.Tanda}, puesto {t.Puesto}",
-                            Puntuacion = !t.Admitido ? "Solicitada" : max is null ? $"{t.Puntuacion}" : $"{t.Puntuacion} / {max}"
+                            Puntuacion = !t.Admitido ? "Solicitada" : max is null ? $"{t.Puntuacion}" : $"{t.Puntuacion} / {max}",
+                            Pendiente = !t.Admitido
                         })
                         .ToList()
                 });

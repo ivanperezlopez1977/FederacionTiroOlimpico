@@ -52,8 +52,15 @@
                                         <DataTemplate x:DataType="vm:TiradaFila">
                                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                                 <Label Text="{Binding Descripcion}" Style="{StaticResource ValorCampo}" FontSize="16" />
-                                                <Label Grid.Column="1" Text="{Binding Puntuacion}" FontAttributes="Bold" TextColor="Green"
-                                                       Style="{StaticResource ValorCampo}" />
+                                                <!-- Resultado conseguido: en verde (con versión clara para el modo oscuro) -->
+                                                <Label Grid.Column="1" Text="{Binding Puntuacion}" FontAttributes="Bold"
+                                                       IsVisible="{Binding Admitida}"
+                                                       Style="{StaticResource ValorCampo}"
+                                                       TextColor="{AppThemeBinding Light=#1B6E3A, Dark=#8FD6A6}" />
+                                                <!-- Solicitud pendiente: en gris, no es un resultado -->
+                                                <Label Grid.Column="1" Text="{Binding Puntuacion}"
+                                                       IsVisible="{Binding Pendiente}"
+                                                       Style="{StaticResource EtiquetaCampo}" FontSize="16" />
                                             </Grid>
                                         </DataTemplate>
                                     </BindableLayout.ItemTemplate>
