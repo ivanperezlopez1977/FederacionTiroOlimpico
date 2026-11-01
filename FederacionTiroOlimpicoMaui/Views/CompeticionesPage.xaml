@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FederacionTiroOlimpicoMaui.ViewModels"
+             xmlns:controls="clr-namespace:FederacionTiroOlimpicoMaui.Controls"
+             x:Class="FederacionTiroOlimpicoMaui.Views.CompeticionesPage"
+             x:DataType="vm:CompeticionesViewModel"
+             Title="Competiciones"
+             Style="{StaticResource PaginaFederacion}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="640">
+
+            <controls:CabeceraPagina Titulo="Competiciones" Etiqueta="{Binding Resumen}" MostrarVolver="True" />
+
+            <!-- Cargando / sin competiciones / error -->
+            <VerticalStackLayout Spacing="12" IsVisible="{Binding MostrarMensaje}">
+                <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
+                                   Color="{StaticResource FedDiana}" HorizontalOptions="Start" />
+                <Label Text="{Binding Mensaje}" Style="{StaticResource EtiquetaCampo}" FontSize="16" />
+            </VerticalStackLayout>
+
+            <!-- Una ficha por competición -->
+            <VerticalStackLayout Spacing="16" BindableLayout.ItemsSource="{Binding Competiciones}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CompeticionFila">
+                        <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                            <VerticalStackLayout Spacing="10">
+
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Titulo}" FontSize="19" FontAttributes="Bold"
+                                               TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                        <Label Text="{Binding Detalle}" Style="{StaticResource EtiquetaCampo}" />
+                                    </VerticalStackLayout>
+
+                                    <Border Grid.Column="1" VerticalOptions="Start"
+                                            StrokeShape="RoundRectangle 12" StrokeThickness="1"
+                                            Stroke="{AppThemeBinding Light={StaticResource FedLineaClaro}, Dark={StaticResource FedLineaOscuro}}"
+                                            BackgroundColor="Transparent" Padding="10,4">
+                                        <Label Text="{Binding Estado}" FontSize="13"
+                                               TextColor="{AppThemeBinding Light={StaticResource FedEtiquetaClaro}, Dark={StaticResource FedEtiquetaOscuro}}" />
+                                    </Border>
+                                </Grid>
+
+                                <BoxView Style="{StaticResource Separador}" />
+
+                                <Label Text="{Binding Arbitro}" Style="{StaticResource ValorCampo}" FontSize="16" />
+                                <Label Text="{Binding Participantes}" Style="{StaticResource EtiquetaCampo}" />
+
+                                <Label Text="{Binding Observaciones}"
+                                       IsVisible="{Binding Observaciones, Converter={StaticResource StringToBoolConverter}}"
+                                       Style="{StaticResource ValorCampo}" FontSize="15" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

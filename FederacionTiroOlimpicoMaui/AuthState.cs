@@ -3,6 +3,9 @@ using FederacionTiroOlimpicoModelo;
 
 namespace FederacionTiroOlimpicoMaui.Services;
 
+// Singleton registrado en DI — vive mientras la app esté abierta.
+// Los ViewModels pueden leer esto para saber quién está logueado
+// y qué puede hacer (p.ej. ocultar botones según PerfilUsuario).
 public partial class AuthState : ObservableObject
 {
     [ObservableProperty]
@@ -10,14 +13,12 @@ public partial class AuthState : ObservableObject
 
     public bool HaIniciadoSesion => IntegranteActual is not null;
 
-    public bool EsDeportista =>
-        IntegranteActual?.PerfilUsuario == Integrante.Perfil.Deportista;
-
     public bool EsDirector =>
         IntegranteActual?.PerfilUsuario == Integrante.Perfil.Director;
 
     public bool EsCoordinador =>
-        IntegranteActual?.PerfilUsuario == Integrante.Perfil.Coordinador;
+        IntegranteActual?.PerfilUsuario is Integrante.Perfil.Director
+                                          or Integrante.Perfil.Coordinador;
 
     public void CerrarSesion() => IntegranteActual = null;
 }

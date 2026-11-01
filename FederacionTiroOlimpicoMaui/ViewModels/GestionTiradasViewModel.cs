@@ -82,6 +82,17 @@ public partial class GestionTiradasViewModel : ObservableObject
     [ObservableProperty] private bool mostrarMensaje = true;
     [ObservableProperty] private bool ocupado;
 
+    // ----- Árbitro de la competición seleccionada -----
+    private List<Arbitro> _arbitrosActivos = new();
+    private List<Arbitro?> _opcionesArbitro = new();   // paralela a EtiquetasArbitros; la posición 0 es "sin árbitro"
+
+    public ObservableCollection<string> EtiquetasArbitros { get; } = new();
+
+    [ObservableProperty] private int indiceArbitro = -1;
+    [ObservableProperty] private bool hayCompeticion;
+    [ObservableProperty] private string arbitroError = string.Empty;
+    [ObservableProperty] private string arbitroOk = string.Empty;
+
     public GestionTiradasViewModel(IGestionTiradasService servicio, AuthState authState)
     {
         _servicio = servicio;
@@ -104,7 +115,7 @@ public partial class GestionTiradasViewModel : ObservableObject
             Tiradas.Clear();
             Etiquetas.Clear();
             Resumen = string.Empty;
-            Mensaje = "Esta pantalla es solo para coordinadores y administradores.";
+            Mensaje = "Esta pantalla es solo para coordinadores y directores.";
             MostrarMensaje = true;
             return;
         }
@@ -120,6 +131,7 @@ public partial class GestionTiradasViewModel : ObservableObject
                 : (Guid?)null;
 
             _competiciones = (await _servicio.ObtenerCompeticionesAsync()).ToList();
+            _arbitrosActivos = (await _servicio.ObtenerArbitrosAsync()).ToList();
 
             var indice = previoId is null ? -1 : _competiciones.FindIndex(r => r.Competicion.Id == previoId);
             if (indice < 0) indice = _competiciones.FindIndex(r => r.Pendientes > 0); // la primera con solicitudes
@@ -158,12 +170,14 @@ public partial class GestionTiradasViewModel : ObservableObject
 
         if (IndiceCompeticion < 0 || IndiceCompeticion >= _competiciones.Count)
         {
+            HayCompeticion = false;
             Mensaje = "No hay competiciones.";
             MostrarMensaje = true;
             return;
         }
 
         var competicion = _competiciones[IndiceCompeticion].Competicion;
+        PrepararArbitros(competicion);
 
         try
         {
@@ -187,6 +201,86 @@ public partial class GestionTiradasViewModel : ObservableObject
             System.Diagnostics.Debug.WriteLine($"[GestionTiradas] {ex}");
             Mensaje = $"No se han podido cargar las tiradas ({ex.GetType().Name}: {ex.Message})";
             MostrarMensaje = true;
+        }
+    }
+
+    private static string NombreArbitro(Arbitro a)
+    {
+        var nombre = $"{a.Integrante?.Nombre} {a.Integrante?.Apellidos}".Trim();
+        return nombre.Length == 0 ? "Árbitro" : nombre;
+    }
+
+    // Rellena el selector de árbitro y deja marcado el que tiene la competición
+    private void PrepararArbitros(Competicion competicion)
+    {
+        HayCompeticion = true;
+        ArbitroError = ArbitroOk = string.Empty;
+
+        var opciones = new List<Arbitro?> { null };
+        opciones.AddRange(_arbitrosActivos);
+        var etiquetas = new List<string> { "Sin árbitro asignado" };
+        etiquetas.AddRange(_arbitrosActivos.Select(NombreArbitro));
+
+        var indice = 0;
+        var actual = competicion.Arbitro;
+        if (actual is not null)
+        {
+            indice = opciones.FindIndex(o => o?.Id == actual.Id);
+            if (indice < 0)
+            {
+                // El árbitro asignado se ha dado de baja: se muestra igualmente para no perderlo de vista
+                opciones.Add(actual);
+                etiquetas.Add($"{NombreArbitro(actual)} (de baja)");
+                indice = opciones.Count - 1;
+            }
+        }
+
+        _opcionesArbitro = opciones;
+        EtiquetasArbitros.Clear();
+        foreach (var e in etiquetas) EtiquetasArbitros.Add(e);
+        IndiceArbitro = -1;      // forzar el cambio para que el selector se actualice
+        IndiceArbitro = indice;
+    }
+
+    [RelayCommand]
+    private async Task GuardarArbitroAsync()
+    {
+        if (Ocupado || IndiceCompeticion < 0 || IndiceCompeticion >= _competiciones.Count) return;
+
+        ArbitroError = ArbitroOk = string.Empty;
+
+        if (IndiceArbitro < 0 || IndiceArbitro >= _opcionesArbitro.Count)
+        {
+            ArbitroError = "Elige un árbitro, o «Sin árbitro asignado».";
+            return;
+        }
+
+        var competicion = _competiciones[IndiceCompeticion].Competicion;
+        var elegido = _opcionesArbitro[IndiceArbitro];
+
+        try
+        {
+            Ocupado = true;
+            var resultado = await _servicio.AsignarArbitroAsync(competicion.Id, elegido?.Id);
+
+            if (resultado.Correcto)
+            {
+                competicion.Arbitro = elegido;   // al cambiar de competición y volver se ve el valor guardado
+                ArbitroOk = resultado.Mensaje;
+            }
+            else
+            {
+                ArbitroError = resultado.Mensaje;
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[GestionTiradas] {ex}");
+            ArbitroError = $"No se ha podido guardar el árbitro ({ex.GetType().Name}: {ex.Message})";
+        }
+        finally
+        {
+            Ocupado = false;
         }
     }
 

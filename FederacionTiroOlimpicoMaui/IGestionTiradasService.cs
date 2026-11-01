@@ -13,6 +13,12 @@ public interface IGestionTiradasService
     // Tiradas de una competición con el deportista y su integrante cargados (pendientes primero).
     Task<IReadOnlyList<Tirada>> ObtenerTiradasAsync(Guid competicionId);
 
+    // Árbitros en activo (su integrante no está dado de baja), ordenados por apellidos.
+    Task<IReadOnlyList<Arbitro>> ObtenerArbitrosAsync();
+
+    // Asigna (o quita, con null) el árbitro responsable de una competición.
+    Task<ResultadoGestion> AsignarArbitroAsync(Guid competicionId, Guid? arbitroId);
+
     // Nº total de solicitudes sin admitir.
     Task<int> ContarPendientesAsync();
 

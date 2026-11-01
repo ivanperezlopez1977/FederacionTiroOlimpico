@@ -1,16 +1,19 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FederacionTiroOlimpicoMaui.Services;
 using FederacionTiroOlimpicoModelo;
-using System.Collections.ObjectModel;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
+// Una opción del menú principal y los perfiles que pueden verla.
 public class OpcionMenu
 {
     public string Titulo { get; init; } = string.Empty;
     public string Descripcion { get; init; } = string.Empty;
 
+    // Ruta de Shell a la que navega el botón. Las pantallas están declaradas como ShellContent
+    // en AppShell.xaml, así que la ruta es absoluta: "//" + el Route del ShellContent.
     public string Ruta { get; init; } = string.Empty;
 
     public Integrante.Perfil[] PerfilesPermitidos { get; init; } = [];
@@ -20,53 +23,29 @@ public partial class PrincipalViewModel : ObservableObject
 {
     private readonly AuthState _authState;
 
-    // El director puede acceder a todo y hacer modificaciones sobre todos los campos
+    // ---- Quién ve qué: este es el único sitio que hay que tocar para cambiarlo ----
+    // (el orden de declaración importa: los arrays van antes que el catálogo)
     private static readonly Integrante.Perfil[] Todos =
-        [Integrante.Perfil.Director, Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
+        [Integrante.Perfil.Deportista, Integrante.Perfil.Coordinador, Integrante.Perfil.Director];
 
-    private static readonly Integrante.Perfil[] Director =
-        [Integrante.Perfil.Director, Integrante.Perfil.Coordinador, Integrante.Perfil.Deportista];
-
-    // El coordinador puede acceder a las competiciones y tiradas para dar altas y modificar, y a los datos de los deportistas, pero no puede modificarlos
-    private static readonly Integrante.Perfil[] Coordinador =
+    private static readonly Integrante.Perfil[] CoordinadorYDirector =
         [Integrante.Perfil.Coordinador, Integrante.Perfil.Director];
 
-    // El depoportista solo puede acceder a sus datos y consultar los de las competiciones, modalidades y tiradas.
-    private static readonly Integrante.Perfil[] Deportista =
-        [Integrante.Perfil.Deportista];
+    private static readonly Integrante.Perfil[] SoloDirector =
+        [Integrante.Perfil.Director];
 
     private static readonly OpcionMenu[] Catalogo =
     [
-        new() { Titulo = "Mi información personal",
-            Descripcion = "Datos personales y de contacto",
-            Ruta = "//informacion-personal",
-            PerfilesPermitidos = Todos },
-        new () { Titulo = "Competiciones",
-            Descripcion = "Consulta de competiciones, modalidades y tiradas",
-            Ruta = "//competiciones-tiradas",
-            PerfilesPermitidos = Todos },
-        new() { Titulo = "Cambiar contraseña",
-            Descripcion = "Cambiar mi contraseña",
-            Ruta = "//cambiar-password",
-            PerfilesPermitidos = Todos },
-        new() { Titulo = "Solicitar alta en tirada",
-            Descripcion = "Solicitar alta como deportista",
-            Ruta = "//solicitar-alta",
-            PerfilesPermitidos = Todos },
-
-        new() { Titulo = "Coordinador",
-            Descripcion = "Alta de competiciones y puntuación de tiradas para desportistas",
-            Ruta = "//competiciones",
-            PerfilesPermitidos = Coordinador },
-        new () { Titulo = "Gestión de tiradas",
-            Descripcion = "Alta de tiradas y puntuación de tiradas para deportistas",
-            Ruta = "//gestion-tiradas",
-            PerfilesPermitidos = Coordinador },
-
-        new() { Titulo = "Director",
-            Descripcion = "Gestión de competiciones, modalidades y tiradas. Alta de nuevos deportistas",
-            Ruta = "//gestion",
-            PerfilesPermitidos = Director }
+        new() { Titulo = "Información personal", Descripcion = "Tus datos de contacto y tu perfil", Ruta = "//informacion-personal", PerfilesPermitidos = Todos },
+        new() { Titulo = "Mis competiciones", Descripcion = "Tus competiciones y tiradas", Ruta = "//competiciones-tiradas", PerfilesPermitidos = Todos },
+        new() { Titulo = "Solicitar alta", Descripcion = "Apúntate a una competición abierta", Ruta = "//solicitar-alta", PerfilesPermitidos = Todos },
+        new() { Titulo = "Cambiar contraseña", Descripcion = "Cambia tu contraseña de acceso", Ruta = "//cambiar-password", PerfilesPermitidos = Todos },
+        new() { Titulo = "Competiciones", Descripcion = "Calendario, estado y árbitro responsable", Ruta = "//competiciones", PerfilesPermitidos = Todos },
+        new() { Titulo = "Deportistas", Descripcion = "Federados con licencia de deportista", Ruta = "deportistas", PerfilesPermitidos = CoordinadorYDirector },
+        new() { Titulo = "Modalidades", Descripcion = "Modalidades de tiro y sus características", Ruta = "modalidades", PerfilesPermitidos = CoordinadorYDirector },
+        new() { Titulo = "Gestionar competición", Descripcion = "Árbitro, solicitudes de alta, tandas, puestos y puntuaciones", Ruta = "//gestion-tiradas", PerfilesPermitidos = CoordinadorYDirector },
+        new() { Titulo = "Árbitros", Descripcion = "Árbitros y sus licencias", Ruta = "arbitros", PerfilesPermitidos = CoordinadorYDirector },
+        new() { Titulo = "Integrantes", Descripcion = "Altas, bajas y usuarios de la aplicación", Ruta = "integrantes", PerfilesPermitidos = SoloDirector },
     ];
 
     [ObservableProperty]
@@ -81,9 +60,13 @@ public partial class PrincipalViewModel : ObservableObject
     {
         _authState = authState;
 
+        // Shell crea la página al navegar a ella, es decir, después del login, así que
+        // el usuario ya está en AuthState. Cargar aquí evita depender de OnAppearing.
         CargarMenu();
     }
 
+    // Se llama desde OnAppearing: la página puede reutilizarse tras un cierre de
+    // sesión + nuevo login con otro usuario, así que el menú se reconstruye cada vez.
     public void CargarMenu()
     {
         Opciones.Clear();
@@ -104,22 +87,28 @@ public partial class PrincipalViewModel : ObservableObject
         {
             Opciones.Add(opcion);
         }
+
+        // Traza temporal (ventana Salida de Visual Studio); quítala cuando el menú funcione.
+        System.Diagnostics.Debug.WriteLine($"[Menú] Usuario '{integrante.Usuario}', perfil {integrante.PerfilUsuario}: {Opciones.Count} opciones.");
     }
 
     [RelayCommand]
     private async Task AbrirOpcionAsync(OpcionMenu? opcion)
     {
-        if (opcion is null)
-            return;
+        if (opcion is null) return;
 
         try
         {
             await Shell.Current.GoToAsync(opcion.Ruta);
         }
-        catch (ArgumentException)
+        catch (Exception ex)
         {
-            // Shell lanza ArgumentException si la ruta no está registrada todavía.
-            await Shell.Current.DisplayAlert(opcion.Titulo, "Esta pantalla todavía no está disponible.", "Aceptar");
+            // Antes se capturaba solo ArgumentException y siempre se decía "no disponible", lo que
+            // ocultaba la causa real. Ahora se muestra la excepción (y va completa a la ventana Salida).
+            // Si la ruta no está registrada, el mensaje de Shell lo dice ("unable to figure out route...").
+            System.Diagnostics.Debug.WriteLine($"[Menú] Error al abrir '{opcion.Ruta}': {ex}");
+            await Shell.Current.DisplayAlert(opcion.Titulo,
+                $"No se ha podido abrir la pantalla.\n{ex.GetType().Name}: {ex.Message}", "Aceptar");
         }
     }
 

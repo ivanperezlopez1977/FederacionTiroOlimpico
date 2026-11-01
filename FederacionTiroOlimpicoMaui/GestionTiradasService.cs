@@ -23,6 +23,8 @@ public class GestionTiradasService : IGestionTiradasService
         var competiciones = await _context.Set<Competicion>()
             .AsNoTracking()
             .Include(c => c.Modalidad)
+            .Include(c => c.Arbitro)
+                .ThenInclude(a => a!.Integrante)
             .ToListAsync();
 
         var pendientes = await _context.Set<Tirada>()
@@ -52,6 +54,63 @@ public class GestionTiradasService : IGestionTiradasService
             .ThenBy(t => t.Tanda)
             .ThenBy(t => t.Puesto)
             .ToListAsync();
+    }
+
+    public async Task<IReadOnlyList<Arbitro>> ObtenerArbitrosAsync()
+    {
+        _context.ChangeTracker.Clear();
+
+        return await _context.Set<Arbitro>()
+            .AsNoTracking()
+            .Include(a => a.Integrante)
+            .Where(a => a.Integrante!.FechaBaja == null)
+            .OrderBy(a => a.Integrante!.Apellidos)
+            .ThenBy(a => a.Integrante!.Nombre)
+            .ToListAsync();
+    }
+
+    public async Task<ResultadoGestion> AsignarArbitroAsync(Guid competicionId, Guid? arbitroId)
+    {
+        _context.ChangeTracker.Clear();
+
+        var competicion = await _context.Set<Competicion>()
+            .Include(c => c.Arbitro)
+            .FirstOrDefaultAsync(c => c.Id == competicionId);
+
+        if (competicion is null)
+            return new(false, "La competición ya no existe.");
+
+        // Quitar el árbitro
+        if (arbitroId is null)
+        {
+            competicion.Arbitro = null;
+            await _context.SaveChangesAsync();
+            return new(true, "Árbitro quitado de la competición.");
+        }
+
+        var arbitro = await _context.Set<Arbitro>()
+            .Include(a => a.Integrante)
+            .FirstOrDefaultAsync(a => a.Id == arbitroId);
+
+        if (arbitro is null)
+            return new(false, "El árbitro ya no existe.");
+
+        if (arbitro.Integrante?.FechaBaja is not null)
+            return new(false, "Ese árbitro está dado de baja en la federación.");
+
+        // Un árbitro no puede arbitrar una competición en la que él mismo tira
+        var participa = await _context.Set<Tirada>()
+            .AnyAsync(t => t.CompeticionId == competicionId
+                           && t.Deportista!.IntegranteId == arbitro.IntegranteId);
+
+        if (participa)
+            return new(false, "Ese árbitro participa como deportista en esta competición, así que no puede arbitrarla.");
+
+        // Se asigna por la propiedad de navegación: no depende de cómo se llame la clave foránea
+        competicion.Arbitro = arbitro;
+        await _context.SaveChangesAsync();
+
+        return new(true, "Árbitro guardado.");
     }
 
     public Task<int> ContarPendientesAsync()

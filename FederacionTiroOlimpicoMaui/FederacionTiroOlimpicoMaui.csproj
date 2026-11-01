@@ -108,6 +108,9 @@
 	  <MauiXaml Update="Views\CambiarPasswordPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\CompeticionesPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\GestionTiradasPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

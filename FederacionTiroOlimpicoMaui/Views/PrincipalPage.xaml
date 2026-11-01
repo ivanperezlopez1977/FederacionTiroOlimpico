@@ -10,14 +10,10 @@
 
     <Grid RowDefinitions="Auto,*,Auto" RowSpacing="16" Padding="24" MaximumWidthRequest="760">
 
-        <controls:CabeceraPagina Etiqueta="{Binding PerfilTexto}" MostrarVolver="False">
-            <controls:CabeceraPagina.Titulo>
-                <MultiBinding StringFormat="{}{0} {1}">
-                    <Binding Path="Nombre" />
-                    <Binding Path="Apellidos" />
-                </MultiBinding>
-            </controls:CabeceraPagina.Titulo>
-        </controls:CabeceraPagina>
+        <!-- Saludo ("Hola, nombre apellidos") y perfil: ambos vienen de PrincipalViewModel -->
+        <controls:CabeceraPagina Titulo="{Binding Saludo}"
+                                 Etiqueta="{Binding PerfilTexto}"
+                                 MostrarVolver="False" />
 
 
         <CollectionView Grid.Row="1"
