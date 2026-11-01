@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System.Reflection;
+using System.Text;
 
 namespace FederacionTiroOlimpicoMaui;
 
@@ -36,8 +37,11 @@ public static class MauiProgram
         //   - Dispositivo físico (móvil real) o fuera de tu red local: ninguna de las
         //     dos funciona — necesitas la IP de tu PC en la red, o pasar a una API intermedia.
 
+        byte[] bytesDecodificados = Convert.FromBase64String(builder.Configuration["ConnectionStrings:Password"]);
+        string bd_passwd = Encoding.UTF8.GetString(bytesDecodificados);
+
         var host = DeviceInfo.Platform == DevicePlatform.Android ? builder.Configuration["ConnectionStrings:HostAndroid"] : builder.Configuration["Host"];
-        var connectionString = $"Server={host};Port={builder.Configuration["ConnectionStrings:Port"]};Database={builder.Configuration["ConnectionStrings:Database"]};User={builder.Configuration["ConnectionStrings:User"]};Password={builder.Configuration["ConnectionStrings:Password"]};";
+        var connectionString = $"Server={host};Port={builder.Configuration["ConnectionStrings:Port"]};Database={builder.Configuration["ConnectionStrings:Database"]};User={builder.Configuration["ConnectionStrings:User"]};Password={bd_passwd};";
 
         builder.Services.AddDbContext<FederacionTiroOlimpicoContexto>(options =>
             options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)),
@@ -60,7 +64,7 @@ public static class MauiProgram
         builder.Services.AddTransient<CambiarPasswordViewModel>();
         builder.Services.AddTransient<SolicitarAltaViewModel>();
         builder.Services.AddTransient<GestionTiradasViewModel>();
-        
+
         // --- Views ---
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<PrincipalPage>();
@@ -79,7 +83,7 @@ public static class MauiProgram
         if (isNuevaMigracion)
         {
             builder.Configuration["Inicio:NuevaMigracion"] = "false";
-            
+
             FederacionTiroOlimpicoContexto contexto = new FederacionTiroOlimpicoContexto(connectionString);
             contexto.Database.Migrate(); // aplica migraciones pendientes, crea la BD si no existe
             DbSeeder.Seed(contexto);
