@@ -1,10 +1,38 @@
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FederacionTiroOlimpicoMaui.Services;
 using FederacionTiroOlimpicoModelo;
+using System.Collections.ObjectModel;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
+
+public enum NivelAcceso { Todos, Coordinacion, Direccion }
+
+public static class EstiloNivel
+{
+    public static Color Fondo(NivelAcceso nivel) => nivel switch
+    {
+        NivelAcceso.Todos => Color.FromArgb("#F2C230"),
+        NivelAcceso.Coordinacion => Color.FromArgb("#2A7F8E"),
+        _ => Color.FromArgb("#8E3B46"),
+    };
+
+    public static Color Texto(NivelAcceso nivel)
+        => nivel == NivelAcceso.Todos ? Color.FromArgb("#17202A") : Colors.White;
+
+    public static string Descripcion(NivelAcceso nivel) => nivel switch
+    {
+        NivelAcceso.Todos => "Todos los perfiles",
+        NivelAcceso.Coordinacion => "Coordinación y dirección",
+        _ => "Solo dirección",
+    };
+}
+
+public class LeyendaNivel
+{
+    public string Texto { get; init; } = string.Empty;
+    public Color Color { get; init; } = Colors.Transparent;
+}
 
 public class OpcionMenu
 {
@@ -14,6 +42,14 @@ public class OpcionMenu
     public string Ruta { get; init; } = string.Empty;
 
     public Integrante.Perfil[] PerfilesPermitidos { get; init; } = [];
+
+    public NivelAcceso Nivel =>
+        PerfilesPermitidos.Contains(Integrante.Perfil.Deportista) ? NivelAcceso.Todos
+        : PerfilesPermitidos.Contains(Integrante.Perfil.Coordinador) ? NivelAcceso.Coordinacion
+        : NivelAcceso.Direccion;
+
+    public Color ColorFondo => EstiloNivel.Fondo(Nivel);
+    public Color ColorTexto => EstiloNivel.Texto(Nivel);
 }
 
 public partial class PrincipalViewModel : ObservableObject
@@ -51,6 +87,11 @@ public partial class PrincipalViewModel : ObservableObject
 
     public ObservableCollection<OpcionMenu> Opciones { get; } = new();
 
+    public ObservableCollection<LeyendaNivel> Leyenda { get; } = new();
+
+    [ObservableProperty]
+    private bool mostrarLeyenda;
+
     public PrincipalViewModel(AuthState authState)
     {
         _authState = authState;
@@ -68,6 +109,8 @@ public partial class PrincipalViewModel : ObservableObject
             System.Diagnostics.Debug.WriteLine("[Menú] AuthState no tiene ningún usuario: no se carga el menú.");
             Saludo = string.Empty;
             PerfilTexto = string.Empty;
+            Leyenda.Clear();
+            MostrarLeyenda = false;
             return;
         }
 
@@ -78,6 +121,15 @@ public partial class PrincipalViewModel : ObservableObject
         {
             Opciones.Add(opcion);
         }
+
+        Leyenda.Clear();
+        var niveles = Opciones.Select(o => o.Nivel).Distinct().OrderBy(n => n).ToList();
+        if (niveles.Count > 1)
+        {
+            foreach (var nivel in niveles)
+                Leyenda.Add(new LeyendaNivel { Texto = EstiloNivel.Descripcion(nivel), Color = EstiloNivel.Fondo(nivel) });
+        }
+        MostrarLeyenda = Leyenda.Count > 0;
 
         System.Diagnostics.Debug.WriteLine($"[Menú] Usuario '{integrante.Usuario}', perfil {integrante.PerfilUsuario}: {Opciones.Count} opciones.");
     }
@@ -104,6 +156,8 @@ public partial class PrincipalViewModel : ObservableObject
     {
         _authState.CerrarSesion();
         Opciones.Clear();
+        Leyenda.Clear();
+        MostrarLeyenda = false;
         await Shell.Current.GoToAsync("//login");
     }
 }

@@ -8,7 +8,7 @@
              Title="Federación de Tiro Olímpico"
              Style="{StaticResource PaginaFederacion}">
 
-    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="16" Padding="24" MaximumWidthRequest="760">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="16" Padding="24" MaximumWidthRequest="760">
 
         <!-- Saludo ("Hola, nombre apellidos") y perfil: ambos vienen de PrincipalViewModel -->
         <controls:CabeceraPagina Titulo="{Binding Saludo}"
@@ -17,7 +17,23 @@
                                  MostrarLogo="True" />
 
 
-        <CollectionView Grid.Row="1"
+        <!-- Leyenda de colores: solo aparece si el perfil ve botones de más de un nivel -->
+        <VerticalStackLayout Grid.Row="1" Spacing="6"
+                             IsVisible="{Binding MostrarLeyenda}"
+                             BindableLayout.ItemsSource="{Binding Leyenda}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="vm:LeyendaNivel">
+                    <HorizontalStackLayout Spacing="8">
+                        <BoxView WidthRequest="14" HeightRequest="14" CornerRadius="4"
+                                 Color="{Binding Color}" VerticalOptions="Center" />
+                        <Label Text="{Binding Texto}" Style="{StaticResource EtiquetaCampo}"
+                               FontSize="13" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="2"
                         ItemsSource="{Binding Opciones}"
                         SelectionMode="None">
             <CollectionView.ItemsLayout>
@@ -36,6 +52,10 @@
                 <DataTemplate x:DataType="vm:OpcionMenu">
                     <Button Text="{Binding Titulo}"
                             HeightRequest="50"
+                            CornerRadius="12"
+                            FontAttributes="Bold"
+                            BackgroundColor="{Binding ColorFondo}"
+                            TextColor="{Binding ColorTexto}"
                             ToolTipProperties.Text="{Binding Descripcion}"
                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PrincipalViewModel}}, Path=AbrirOpcionCommand}"
                             CommandParameter="{Binding .}" />
@@ -43,7 +63,7 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button Grid.Row="2"
+        <Button Grid.Row="3"
                 Text="Cerrar sesión"
                 Command="{Binding CerrarSesionCommand}"
                 HorizontalOptions="Start" />
