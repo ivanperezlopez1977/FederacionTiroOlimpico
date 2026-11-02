@@ -1,9 +1,9 @@
-using System.Collections.ObjectModel;
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FederacionTiroOlimpicoMaui.Services;
 using FederacionTiroOlimpicoModelo;
+using System.Collections.ObjectModel;
+using System.Globalization;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
@@ -69,9 +69,7 @@ public partial class GestionTiradasViewModel : ObservableObject
     private readonly AuthState _authState;
 
     private List<ResumenCompeticion> _competiciones = new();
-    private bool _suprimir;   // evita recargar tiradas mientras se rellena el selector
-
-    // El selector trabaja con textos + índice (más simple y robusto que SelectedItem con objetos)
+    private bool _suprimir;
     public ObservableCollection<string> Etiquetas { get; } = new();
     public ObservableCollection<TiradaGestion> Tiradas { get; } = new();
 
@@ -134,14 +132,16 @@ public partial class GestionTiradasViewModel : ObservableObject
             _arbitrosActivos = (await _servicio.ObtenerArbitrosAsync()).ToList();
 
             var indice = previoId is null ? -1 : _competiciones.FindIndex(r => r.Competicion.Id == previoId);
-            if (indice < 0) indice = _competiciones.FindIndex(r => r.Pendientes > 0); // la primera con solicitudes
-            if (indice < 0 && _competiciones.Count > 0) indice = 0;
+            if (indice < 0)
+                indice = _competiciones.FindIndex(r => r.Pendientes > 0);
+            if (indice < 0 && _competiciones.Count > 0)
+                indice = 0;
 
             _suprimir = true;
             Etiquetas.Clear();
             foreach (var r in _competiciones)
                 Etiquetas.Add(Etiqueta(r.Competicion));
-            IndiceCompeticion = -1;        // forzar el cambio para que el selector se actualice
+            IndiceCompeticion = -1;
             IndiceCompeticion = indice;
             _suprimir = false;
 
@@ -210,7 +210,6 @@ public partial class GestionTiradasViewModel : ObservableObject
         return nombre.Length == 0 ? "Árbitro" : nombre;
     }
 
-    // Rellena el selector de árbitro y deja marcado el que tiene la competición
     private void PrepararArbitros(Competicion competicion)
     {
         HayCompeticion = true;
@@ -228,7 +227,6 @@ public partial class GestionTiradasViewModel : ObservableObject
             indice = opciones.FindIndex(o => o?.Id == actual.Id);
             if (indice < 0)
             {
-                // El árbitro asignado se ha dado de baja: se muestra igualmente para no perderlo de vista
                 opciones.Add(actual);
                 etiquetas.Add($"{NombreArbitro(actual)} (de baja)");
                 indice = opciones.Count - 1;
@@ -238,7 +236,7 @@ public partial class GestionTiradasViewModel : ObservableObject
         _opcionesArbitro = opciones;
         EtiquetasArbitros.Clear();
         foreach (var e in etiquetas) EtiquetasArbitros.Add(e);
-        IndiceArbitro = -1;      // forzar el cambio para que el selector se actualice
+        IndiceArbitro = -1;
         IndiceArbitro = indice;
     }
 
@@ -265,7 +263,7 @@ public partial class GestionTiradasViewModel : ObservableObject
 
             if (resultado.Correcto)
             {
-                competicion.Arbitro = elegido;   // al cambiar de competición y volver se ve el valor guardado
+                competicion.Arbitro = elegido;
                 ArbitroOk = resultado.Mensaje;
             }
             else
@@ -300,7 +298,7 @@ public partial class GestionTiradasViewModel : ObservableObject
 
     private static bool TryEntero(string? texto, out int valor)
     {
-        if (string.IsNullOrWhiteSpace(texto)) { valor = 0; return true; }   // vacío = 0
+        if (string.IsNullOrWhiteSpace(texto)) { valor = 0; return true; }
         return int.TryParse(texto.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out valor);
     }
 
@@ -356,11 +354,13 @@ public partial class GestionTiradasViewModel : ObservableObject
         item.MensajeError = item.MensajeOk = string.Empty;
         Aviso = string.Empty;
 
-        var confirmado = await Shell.Current.DisplayAlert(
+        var confirmado = await Shell.Current.DisplayAlertAsync(
             "Rechazar solicitud",
             $"¿Rechazar la solicitud de {item.Deportista}? Se eliminará.",
             "Rechazar", "Cancelar");
-        if (!confirmado) return;
+
+        if (!confirmado)
+            return;
 
         try
         {

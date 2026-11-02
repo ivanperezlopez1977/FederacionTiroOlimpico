@@ -25,7 +25,6 @@ public class SolicitudAltaService : ISolicitudAltaService
         var deportistaId = await ObtenerDeportistaIdAsync(integranteId);
         if (deportistaId is null) return null;
 
-        // Competiciones donde ya tiene alguna tirada (solicitada o con puntuaci√≥n)
         var yaInscritas = _context.Set<Tirada>()
             .Where(t => t.DeportistaId == deportistaId)
             .Select(t => t.CompeticionId);
@@ -52,18 +51,18 @@ public class SolicitudAltaService : ISolicitudAltaService
             .FirstOrDefaultAsync(c => c.Id == competicionId);
 
         if (competicion is null)
-            return new(false, "La competici√≥n ya no existe.");
+            return new(false, "La competiciÛn ya no existe.");
 
         if (competicion.Estado != Competicion.EstadoCompeticiones.Abierta)
-            return new(false, "La competici√≥n ya no est√° abierta.");
+            return new(false, "La competiciÛn ya no est· abierta.");
 
         var yaExiste = await _context.Set<Tirada>()
             .AnyAsync(t => t.DeportistaId == deportistaId && t.CompeticionId == competicionId);
 
         if (yaExiste)
-            return new(false, "Ya tienes una solicitud o una tirada en esta competici√≥n.");
+            return new(false, "Ya tienes una solicitud o una tirada en esta competiciÛn.");
 
-        // Admitido = false: es una solicitud. Un coordinador la admitir√° y le asignar√° tanda y puesto.
+        // Admitido = false: es una solicitud. Un coordinador la admitir‡ y le asignar‡ tanda y puesto.
         // Tanda/Puesto/Puntuacion quedan a 0 mientras tanto (son int no anulables).
         _context.Set<Tirada>().Add(new Tirada
         {
@@ -76,6 +75,6 @@ public class SolicitudAltaService : ISolicitudAltaService
         });
 
         await _context.SaveChangesAsync();
-        return new(true, "Solicitud enviada. Un coordinador te asignar√° tanda y puesto.");
+        return new(true, "Solicitud enviada. Un coordinador te asignar· tanda y puesto.");
     }
 }

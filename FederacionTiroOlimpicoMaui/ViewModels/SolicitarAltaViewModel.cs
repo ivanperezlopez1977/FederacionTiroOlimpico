@@ -6,16 +6,13 @@ using FederacionTiroOlimpicoMaui.Services;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
-// Una competición en la que el deportista puede solicitar el alta
 public class CompeticionDisponible
 {
     public Guid Id { get; init; }
-    public string Titulo { get; init; } = string.Empty;         // nombre de la modalidad
-    public string Detalle { get; init; } = string.Empty;        // "12 may 2026, Final regional"
-    public string Observaciones { get; init; } = string.Empty;  // vacío si no hay
+    public string Titulo { get; init; } = string.Empty;   
+    public string Detalle { get; init; } = string.Empty;    
+    public string Observaciones { get; init; } = string.Empty;  
 
-    // Comando del ViewModel, que cada tarjeta lleva consigo: así el botón no tiene que
-    // buscar el ViewModel subiendo por el árbol visual (RelativeSource), que falla con enlaces compilados.
     public System.Windows.Input.ICommand? Solicitar { get; init; }
 }
 
@@ -41,7 +38,6 @@ public partial class SolicitarAltaViewModel : ObservableObject
         _authState = authState;
     }
 
-    // Se llama desde OnAppearing
     public async Task CargarAsync()
     {
         Disponibles.Clear();
@@ -114,7 +110,7 @@ public partial class SolicitarAltaViewModel : ObservableObject
 
         MensajeError = MensajeOk = string.Empty;
 
-        var confirmado = await Shell.Current.DisplayAlert(
+        var confirmado = await Shell.Current.DisplayAlertAsync(
             "Solicitar alta",
             $"¿Quieres solicitar el alta en {competicion.Titulo} ({competicion.Detalle})?",
             "Solicitar", "Cancelar");
@@ -127,7 +123,7 @@ public partial class SolicitarAltaViewModel : ObservableObject
 
             if (resultado.Correcto)
             {
-                Disponibles.Remove(competicion);   // ya no está disponible
+                Disponibles.Remove(competicion);
                 ActualizarResumen();
                 MensajeOk = resultado.Mensaje;
             }

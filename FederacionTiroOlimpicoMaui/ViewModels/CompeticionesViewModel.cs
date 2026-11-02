@@ -8,12 +8,12 @@ namespace FederacionTiroOlimpicoMaui.ViewModels;
 
 public class CompeticionFila
 {
-    public string Titulo { get; init; } = string.Empty;         // modalidad
-    public string Detalle { get; init; } = string.Empty;        // "12 may 2026, Final regional"
-    public string Estado { get; init; } = string.Empty;         // Abierta / Cerrada / Finalizada
-    public string Arbitro { get; init; } = string.Empty;        // "Árbitro: Nombre Apellidos"
-    public string Participantes { get; init; } = string.Empty;  // "12 deportistas admitidos"
-    public string Observaciones { get; init; } = string.Empty;  // vacío si no hay
+    public string Titulo { get; init; } = string.Empty;
+    public string Detalle { get; init; } = string.Empty;
+    public string Estado { get; init; } = string.Empty;
+    public string Arbitro { get; init; } = string.Empty;
+    public string Participantes { get; init; } = string.Empty;
+    public string Observaciones { get; init; } = string.Empty;
 }
 
 public partial class CompeticionesViewModel : ObservableObject

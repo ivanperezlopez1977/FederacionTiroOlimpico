@@ -50,9 +50,8 @@ public partial class LoginViewModel : ObservableObject
             }
 
             _authState.IntegranteActual = integrante;
-            Password = string.Empty; // no dejar la contraseña en memoria más de lo necesario
+            Password = string.Empty;
 
-            // AppShell define esta ruta como la pantalla principal tras el login
             await Shell.Current.GoToAsync("//principal");
             System.Diagnostics.Debug.WriteLine($"[Login] Ruta actual: {Shell.Current.CurrentState.Location}");
         }

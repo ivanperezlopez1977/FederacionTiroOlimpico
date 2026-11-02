@@ -1,29 +1,25 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using FederacionTiroOlimpicoMaui.Services;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using CommunityToolkit.Mvvm.ComponentModel;
-using FederacionTiroOlimpicoMaui.Services;
-using FederacionTiroOlimpicoModelo;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
-// Una fila de tirada dentro de una competición
 public class TiradaFila
 {
-    public string Descripcion { get; init; } = string.Empty;   // "Tanda 2, puesto 14"
-    public string Puntuacion { get; init; } = string.Empty;    // "372 / 400"
+    public string Descripcion { get; init; } = string.Empty;
+    public string Puntuacion { get; init; } = string.Empty;
 
-    // true = solicitud de alta todavía sin admitir (no es un resultado conseguido)
     public bool Pendiente { get; init; }
     public bool Admitida => !Pendiente;
 }
 
-// Una competición en la que ha participado el deportista, con sus tiradas
 public class CompeticionParticipada
 {
-    public string Titulo { get; init; } = string.Empty;        // nombre de la modalidad
-    public string Detalle { get; init; } = string.Empty;       // "12 may 2026, Final regional"
-    public string Estado { get; init; } = string.Empty;        // "Finalizada"
+    public string Titulo { get; init; } = string.Empty;
+    public string Detalle { get; init; } = string.Empty;
+    public string Estado { get; init; } = string.Empty;
     public IReadOnlyList<TiradaFila> Tiradas { get; init; } = [];
     public DateTime Fecha { get; init; }
 }
@@ -48,7 +44,6 @@ public partial class MisCompeticionesViewModel : ObservableObject
         _authState = authState;
     }
 
-    // Se llama desde OnAppearing: si se registra una tirada nueva, al volver a la pantalla se ve.
     public async Task CargarAsync()
     {
         var integrante = _authState.IntegranteActual;
@@ -96,7 +91,6 @@ public partial class MisCompeticionesViewModel : ObservableObject
                     Tiradas = g.OrderBy(t => t.Tanda).ThenBy(t => t.Puesto)
                         .Select(t => new TiradaFila
                         {
-                            // Admitido = false: solicitud de alta pendiente de que un coordinador la admita
                             Descripcion = !t.Admitido ? "Solicitud pendiente de admisión" : $"Tanda {t.Tanda}, puesto {t.Puesto}",
                             Puntuacion = !t.Admitido ? "Solicitada" : max is null ? $"{t.Puntuacion}" : $"{t.Puntuacion} / {max}",
                             Pendiente = !t.Admitido
@@ -125,7 +119,6 @@ public partial class MisCompeticionesViewModel : ObservableObject
         }
     }
 
-    // "FinalRegional" -> "Final regional"
     internal static string Separar(string nombre)
         => Regex.Replace(nombre, "(?<!^)([A-Z])", m => " " + m.Value.ToLowerInvariant());
 }
