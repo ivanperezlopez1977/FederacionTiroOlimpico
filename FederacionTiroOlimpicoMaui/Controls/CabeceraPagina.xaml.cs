@@ -11,6 +11,16 @@ public partial class CabeceraPagina : ContentView
     public static readonly BindableProperty MostrarVolverProperty =
         BindableProperty.Create(nameof(MostrarVolver), typeof(bool), typeof(CabeceraPagina), false);
 
+    public static readonly BindableProperty MostrarLogoProperty =
+        BindableProperty.Create(nameof(MostrarLogo), typeof(bool), typeof(CabeceraPagina), false);
+
+    // true = muestra el logotipo encima del título
+    public bool MostrarLogo
+    {
+        get => (bool)GetValue(MostrarLogoProperty);
+        set => SetValue(MostrarLogoProperty, value);
+    }
+
     // true = muestra el botón "Volver" en la cabecera
     public bool MostrarVolver
     {

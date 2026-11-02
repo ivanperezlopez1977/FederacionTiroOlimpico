@@ -24,6 +24,13 @@
             </Grid>
 
             <VerticalStackLayout Padding="24" Spacing="14" VerticalOptions="Center" Margin="0,0,56,0">
+                <!-- Solo visible si la página pone MostrarLogo="True" (se usa en el menú principal) -->
+                <Image Source="logo_federacion.png"
+                       WidthRequest="64" HeightRequest="64"
+                       HorizontalOptions="Start"
+                       IsVisible="{Binding MostrarLogo, Source={x:Reference Raiz}}"
+                       SemanticProperties.Description="Logotipo de la Federación de Tiro Olímpico" />
+
                 <!-- Solo visible si la página pone MostrarVolver="True" -->
                 <Button Text="‹ Volver"
                         Clicked="OnVolverClicked"

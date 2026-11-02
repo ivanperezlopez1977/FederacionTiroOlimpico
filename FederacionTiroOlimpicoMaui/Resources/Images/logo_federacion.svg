@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Logotipo: diana sobre fondo oscuro, con los colores de la app -->
+  <circle cx="100" cy="100" r="96" fill="#17202A"/>
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#F2C230" stroke-width="3"/>
+  <circle cx="100" cy="100" r="74" fill="none" stroke="#31414D" stroke-width="3"/>
+  <circle cx="100" cy="100" r="54" fill="none" stroke="#31414D" stroke-width="3"/>
+  <circle cx="100" cy="100" r="34" fill="#22303C" stroke="#31414D" stroke-width="3"/>
+  <!-- Mira: cuatro marcas que salen de los anillos -->
+  <g stroke="#F2C230" stroke-width="4" stroke-linecap="round">
+    <line x1="100" y1="14" x2="100" y2="40"/>
+    <line x1="100" y1="160" x2="100" y2="186"/>
+    <line x1="14" y1="100" x2="40" y2="100"/>
+    <line x1="160" y1="100" x2="186" y2="100"/>
+  </g>
+  <circle cx="100" cy="100" r="10" fill="#F2C230"/>
+</svg>

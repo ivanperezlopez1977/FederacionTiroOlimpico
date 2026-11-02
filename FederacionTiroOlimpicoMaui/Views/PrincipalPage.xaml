@@ -13,7 +13,8 @@
         <!-- Saludo ("Hola, nombre apellidos") y perfil: ambos vienen de PrincipalViewModel -->
         <controls:CabeceraPagina Titulo="{Binding Saludo}"
                                  Etiqueta="{Binding PerfilTexto}"
-                                 MostrarVolver="False" />
+                                 MostrarVolver="False"
+                                 MostrarLogo="True" />
 
 
         <CollectionView Grid.Row="1"

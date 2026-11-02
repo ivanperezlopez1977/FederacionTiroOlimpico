@@ -4,44 +4,75 @@
              xmlns:vm="clr-namespace:FederacionTiroOlimpicoMaui.ViewModels"
              x:Class="FederacionTiroOlimpicoMaui.Views.LoginPage"
              x:DataType="vm:LoginViewModel"
-             Shell.NavBarIsVisible="False">
+             Shell.NavBarIsVisible="False"
+             Style="{StaticResource PaginaFederacion}">
+
+    <ContentPage.Resources>
+        <Style x:Key="CampoLogin" TargetType="Entry">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+        </Style>
+    </ContentPage.Resources>
 
     <Grid>
-        <VerticalStackLayout VerticalOptions="Center"
-                              HorizontalOptions="Center"
-                              WidthRequest="320"
-                              Spacing="16"
-                              Padding="24">
+        <!-- VerticalOptions="Center": si cabe, queda centrado; si la ventana es pequeña, hace scroll -->
+        <ScrollView VerticalOptions="Center">
+            <VerticalStackLayout WidthRequest="340"
+                                 HorizontalOptions="Center"
+                                 Spacing="20"
+                                 Padding="0,24">
 
-            <Label Text="Federación de Tiro Olímpico"
-                   FontSize="22"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"
-                   Margin="0,0,0,24" />
+                <!-- Logotipo: Resources/Images/logo_federacion.svg (MAUI lo convierte a PNG al compilar) -->
+                <Image Source="logo_federacion.png"
+                       WidthRequest="120"
+                       HeightRequest="120"
+                       HorizontalOptions="Center"
+                       SemanticProperties.Description="Logotipo de la Federación de Tiro Olímpico" />
 
-            <Entry Placeholder="Usuario"
-                   Text="{Binding Usuario}"
-                   ReturnType="Next" />
+                <Label Text="Federación de Tiro Olímpico"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}"
+                       SemanticProperties.HeadingLevel="Level1" />
 
-            <Entry Placeholder="Contraseña"
-                   Text="{Binding Password}"
-                   IsPassword="True"
-                   ReturnType="Go"
-                   ReturnCommand="{Binding IniciarSesionCommand}" />
+                <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                    <VerticalStackLayout Spacing="14">
 
-            <Label Text="{Binding MensajeError}"
-                   TextColor="Red"
-                   IsVisible="{Binding MensajeError, Converter={StaticResource StringToBoolConverter}}"
-                   HorizontalOptions="Center" />
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Usuario" Style="{StaticResource EtiquetaCampo}" />
+                            <Entry Text="{Binding Usuario}"
+                                   Style="{StaticResource CampoLogin}"
+                                   ReturnType="Next" />
+                        </VerticalStackLayout>
 
-            <Button Text="Entrar"
-                    Command="{Binding IniciarSesionCommand}"
-                    IsEnabled="{Binding IniciandoSesion, Converter={StaticResource InvertedBoolConverter}}" />
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Contraseña" Style="{StaticResource EtiquetaCampo}" />
+                            <Entry Text="{Binding Password}"
+                                   Style="{StaticResource CampoLogin}"
+                                   IsPassword="True"
+                                   ReturnType="Go"
+                                   ReturnCommand="{Binding IniciarSesionCommand}" />
+                        </VerticalStackLayout>
 
-            <ActivityIndicator IsRunning="{Binding IniciandoSesion}"
-                                IsVisible="{Binding IniciandoSesion}"
-                                HorizontalOptions="Center" />
+                        <Label Text="{Binding MensajeError}"
+                               TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
+                               IsVisible="{Binding MensajeError, Converter={StaticResource StringToBoolConverter}}" />
 
-        </VerticalStackLayout>
+                        <Button Text="Entrar"
+                                Style="{StaticResource BotonPrincipal}"
+                                Command="{Binding IniciarSesionCommand}"
+                                IsEnabled="{Binding IniciandoSesion, Converter={StaticResource InvertedBoolConverter}}" />
+
+                        <ActivityIndicator IsRunning="{Binding IniciandoSesion}"
+                                           IsVisible="{Binding IniciandoSesion}"
+                                           Color="{StaticResource FedDiana}"
+                                           HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
     </Grid>
 </ContentPage>
