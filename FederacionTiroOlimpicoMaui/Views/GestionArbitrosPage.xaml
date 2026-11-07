@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FederacionTiroOlimpicoMaui.ViewModels"
+             xmlns:controls="clr-namespace:FederacionTiroOlimpicoMaui.Controls"
+             x:Class="FederacionTiroOlimpicoMaui.Views.GestionArbitrosPage"
+             x:DataType="vm:GestionArbitrosViewModel"
+             Title="Árbitros"
+             Style="{StaticResource PaginaFederacion}">
+
+    <ContentPage.Resources>
+        <Style x:Key="CampoTexto" TargetType="Entry">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+        </Style>
+        <Style x:Key="TituloGrupo" TargetType="Label">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="640">
+
+            <controls:CabeceraPagina Titulo="Árbitros" Etiqueta="Altas, licencias y bajas" MostrarVolver="True" />
+
+            <!-- Si el usuario no es Coordinador ni Director -->
+            <Label Text="Solo los perfiles Coordinador y Director pueden gestionar árbitros."
+                   IsVisible="{Binding TienePermiso, Converter={StaticResource InvertedBoolConverter}}"
+                   Style="{StaticResource EtiquetaCampo}" FontSize="16" />
+
+            <VerticalStackLayout Spacing="16" IsVisible="{Binding TienePermiso}">
+
+                <!-- ================= LISTADO ================= -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding EnLista}">
+
+                    <Button Text="Nuevo árbitro" Style="{StaticResource BotonPrincipal}"
+                            Command="{Binding NuevoCommand}" />
+
+                    <!-- Buscador -->
+                    <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Buscar" Style="{StaticResource EtiquetaCampo}" />
+                            <Entry Text="{Binding Busqueda}" Style="{StaticResource CampoTexto}"
+                                   Placeholder="Nombre, apellidos, usuario o licencia"
+                                   ReturnType="Search" ClearButtonVisibility="WhileEditing" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Text="{Binding Aviso}"
+                           IsVisible="{Binding Aviso, Converter={StaticResource StringToBoolConverter}}"
+                           TextColor="{AppThemeBinding Light=#1B6E3A, Dark=#8FD6A6}"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding AvisoError}"
+                           IsVisible="{Binding AvisoError, Converter={StaticResource StringToBoolConverter}}"
+                           TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+
+                    <!-- Cargando / sin resultados / error -->
+                    <VerticalStackLayout Spacing="12">
+                        <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
+                                           Color="{StaticResource FedDiana}" HorizontalOptions="Start" />
+                        <Label Text="{Binding Mensaje}"
+                               IsVisible="{Binding Mensaje, Converter={StaticResource StringToBoolConverter}}"
+                               Style="{StaticResource EtiquetaCampo}" FontSize="16" />
+                    </VerticalStackLayout>
+
+                    <!-- Una ficha por árbitro -->
+                    <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Arbitros}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ArbitroFila">
+                                <Border Style="{StaticResource FichaFederacion}" Padding="20,14">
+                                    <VerticalStackLayout Spacing="10">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding NombreCompleto}" FontSize="18" FontAttributes="Bold"
+                                                   TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                            <Label Text="{Binding Detalle}" Style="{StaticResource EtiquetaCampo}" />
+                                            <Label Text="{Binding Licencias}" Style="{StaticResource ValorCampo}" FontSize="15" />
+                                            <Label Text="{Binding Competiciones}" Style="{StaticResource EtiquetaCampo}" />
+                                            <Label Text="Su integrante está dado de baja"
+                                                   IsVisible="{Binding IntegranteDeBaja}"
+                                                   FontSize="14" FontAttributes="Bold"
+                                                   TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+                                        </VerticalStackLayout>
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <Button Text="Modificar" Style="{StaticResource BotonSecundario}"
+                                                    Padding="20,0" Command="{Binding EditarCommand}" />
+                                            <Button Text="Quitar árbitro" Style="{StaticResource BotonSecundario}"
+                                                    Padding="20,0" Command="{Binding QuitarCommand}" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- ================= FORMULARIO (alta / modificación) ================= -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding EnFormulario}">
+
+                    <Label Text="{Binding TituloFormulario}" FontSize="22" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+
+                    <!-- Integrante -->
+                    <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                        <VerticalStackLayout Spacing="14">
+                            <Label Text="Integrante" Style="{StaticResource TituloGrupo}" />
+
+                            <!-- Al modificar: solo se muestra -->
+                            <Label Text="{Binding NombreArbitro}" IsVisible="{Binding EsEdicion}"
+                                   Style="{StaticResource ValorCampo}" FontSize="17" />
+
+                            <!-- Al nombrar un árbitro: se elige entre los integrantes activos que aún no lo son -->
+                            <VerticalStackLayout Spacing="10" IsVisible="{Binding EsAlta}">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Filtrar integrantes" Style="{StaticResource EtiquetaCampo}" />
+                                    <Entry Text="{Binding FiltroCandidatos}" Style="{StaticResource CampoTexto}"
+                                           Placeholder="Nombre, apellidos o usuario" ClearButtonVisibility="WhileEditing" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Integrante" Style="{StaticResource EtiquetaCampo}" />
+                                    <Picker ItemsSource="{Binding OpcionesCandidatos}" SelectedIndex="{Binding IndiceCandidato}"
+                                            FontSize="17"
+                                            TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                </VerticalStackLayout>
+
+                                <Label Text="{Binding AvisoCandidatos}"
+                                       IsVisible="{Binding AvisoCandidatos, Converter={StaticResource StringToBoolConverter}}"
+                                       Style="{StaticResource EtiquetaCampo}" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Datos de árbitro -->
+                    <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                        <VerticalStackLayout Spacing="14">
+                            <Label Text="Datos de árbitro" Style="{StaticResource TituloGrupo}" />
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Fecha de alta como árbitro" Style="{StaticResource EtiquetaCampo}" />
+                                <DatePicker Date="{Binding AltaArbitro}"
+                                            MinimumDate="{Binding FechaMinima}"
+                                            MaximumDate="{Binding FechaMaxima}"
+                                            Format="dd/MM/yyyy"
+                                            FontSize="17"
+                                            TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Licencia nacional (RFETO, opcional)" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding LicenciaNacional}" Style="{StaticResource CampoTexto}" MaxLength="30" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Licencia internacional (ISSF, opcional)" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding LicenciaInternacional}" Style="{StaticResource CampoTexto}" MaxLength="30" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Text="{Binding MensajeError}"
+                           IsVisible="{Binding MensajeError, Converter={StaticResource StringToBoolConverter}}"
+                           TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+
+                    <HorizontalStackLayout Spacing="12">
+                        <Button Text="{Binding TextoGuardar}" Style="{StaticResource BotonPrincipal}"
+                                Padding="28,0" Command="{Binding GuardarCommand}"
+                                IsEnabled="{Binding Ocupado, Converter={StaticResource InvertedBoolConverter}}" />
+                        <Button Text="Cancelar" Style="{StaticResource BotonSecundario}"
+                                Padding="24,0" Command="{Binding CancelarCommand}" />
+                    </HorizontalStackLayout>
+
+                    <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
+                                       Color="{StaticResource FedDiana}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
