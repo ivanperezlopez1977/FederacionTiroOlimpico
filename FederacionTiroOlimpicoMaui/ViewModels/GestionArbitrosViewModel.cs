@@ -103,7 +103,7 @@ public partial class GestionArbitrosViewModel : ObservableObject
     // Se llama desde OnAppearing
     public async Task PrepararAsync()
     {
-        TienePermiso = _authState.EsCoordinador;   // Coordinador o Director
+        TienePermiso = _authState.EsCoordinador; 
         EnFormulario = false;
         Aviso = AvisoError = string.Empty;
 
@@ -319,7 +319,7 @@ public partial class GestionArbitrosViewModel : ObservableObject
     {
         if (!_authState.EsCoordinador || Ocupado) return;
 
-        var confirmado = await Shell.Current.DisplayAlert(
+        var confirmado = await Shell.Current.DisplayAlertAsync(
             "Quitar árbitro",
             $"{fila.NombreCompleto}\n\nDejará de ser árbitro, pero seguirá siendo integrante de la federación. " +
             "No se puede hacer si es el árbitro responsable de alguna competición.\n\n¿Continuar?",

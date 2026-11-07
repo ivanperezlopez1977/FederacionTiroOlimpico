@@ -356,7 +356,7 @@ public partial class GestionIntegrantesViewModel : ObservableObject
     {
         if (!_authState.EsDirector || Ocupado) return;
 
-        var confirmado = await Shell.Current.DisplayAlert(
+        var confirmado = await Shell.Current.DisplayAlertAsync(
             "Dar de baja",
             $"{fila.NombreCompleto}\n\nSi no tiene competiciones se eliminará definitivamente de la base de datos. " +
             "Si las tiene, se registrará su baja con la fecha de hoy y se conservará su historial.\n\n¿Continuar?",

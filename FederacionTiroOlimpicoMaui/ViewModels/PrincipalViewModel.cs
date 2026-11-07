@@ -25,19 +25,22 @@ public static class EstiloNivel
     public static Color Texto(NivelAcceso nivel)
         => nivel == NivelAcceso.Todos ? Color.FromArgb("#17202A") : Colors.White;
 
+    public static string Titulo(NivelAcceso nivel) => nivel switch
+    {
+        NivelAcceso.Todos => "Deportistas",
+        NivelAcceso.Coordinacion => "Coordinación",
+        _ => "Dirección",
+    };
+
+    // Panel que se muestra desplegado al abrir el menú (cámbialo aquí si quieres otro)
+    public static bool ExpandidoPorDefecto(NivelAcceso nivel) => nivel == NivelAcceso.Todos;
+
     public static string Descripcion(NivelAcceso nivel) => nivel switch
     {
         NivelAcceso.Todos => "Todos los perfiles",
         NivelAcceso.Coordinacion => "Coordinación y dirección",
         _ => "Solo dirección",
     };
-}
-
-// Una fila de la leyenda de colores
-public class LeyendaNivel
-{
-    public string Texto { get; init; } = string.Empty;
-    public Color Color { get; init; } = Colors.Transparent;
 }
 
 // Una opción del menú principal y los perfiles que pueden verla.
@@ -59,6 +62,73 @@ public class OpcionMenu
 
     public Color ColorFondo => EstiloNivel.Fondo(Nivel);
     public Color ColorTexto => EstiloNivel.Texto(Nivel);
+}
+
+// Un botón del menú ya preparado para la pantalla: lleva su propio comando
+// (un RelativeSource dentro de un BindableLayout provoca NullReferenceException).
+public class BotonMenu
+{
+    public string Titulo { get; }
+    public string Descripcion { get; }
+    public Color ColorFondo { get; }
+    public Color ColorTexto { get; }
+    public IRelayCommand AbrirCommand { get; }
+
+    public BotonMenu(OpcionMenu opcion, Func<OpcionMenu, Task> abrir)
+    {
+        Titulo = opcion.Titulo;
+        Descripcion = opcion.Descripcion;
+        ColorFondo = opcion.ColorFondo;
+        ColorTexto = opcion.ColorTexto;
+        AbrirCommand = new AsyncRelayCommand(() => abrir(opcion));
+    }
+}
+
+// Dos botones por fila (si el grupo tiene un número impar, la fila final lleva uno solo)
+public class FilaBotones
+{
+    public BotonMenu Izquierda { get; }
+    public BotonMenu? Derecha { get; }
+    public bool TieneDerecha => Derecha is not null;
+
+    public FilaBotones(BotonMenu izquierda, BotonMenu? derecha)
+    {
+        Izquierda = izquierda;
+        Derecha = derecha;
+    }
+}
+
+// Panel colapsable del menú: agrupa las opciones por nivel de acceso (mismo color que sus botones)
+public partial class GrupoMenu : ObservableObject
+{
+    public NivelAcceso Nivel { get; }
+    public string Titulo { get; }
+    public string Descripcion { get; }
+    public Color Color { get; }
+    public IReadOnlyList<FilaBotones> Filas { get; }
+    public IRelayCommand AlternarCommand { get; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Flecha))]
+    private bool expandido;
+
+    public string Flecha => Expandido ? "▾" : "▸";
+
+    public GrupoMenu(NivelAcceso nivel, string titulo, string descripcion, Color color,
+                     IReadOnlyList<FilaBotones> filas, bool expandido, Action<GrupoMenu> alAlternar)
+    {
+        Nivel = nivel;
+        Titulo = titulo;
+        Descripcion = descripcion;
+        Color = color;
+        Filas = filas;
+        this.expandido = expandido;
+        AlternarCommand = new RelayCommand(() =>
+        {
+            Expandido = !Expandido;
+            alAlternar(this);
+        });
+    }
 }
 
 public partial class PrincipalViewModel : ObservableObject
@@ -95,13 +165,14 @@ public partial class PrincipalViewModel : ObservableObject
     [ObservableProperty]
     private string perfilTexto = string.Empty;
 
-    public ObservableCollection<OpcionMenu> Opciones { get; } = new();
-
-    // Qué significa cada color; solo se muestra si hay botones de más de un nivel
-    public ObservableCollection<LeyendaNivel> Leyenda { get; } = new();
+    // Paneles colapsables del menú (solo los que tienen opciones para el perfil actual)
+    public ObservableCollection<GrupoMenu> Grupos { get; } = new();
 
     [ObservableProperty]
-    private bool mostrarLeyenda;
+    private bool sinOpciones;
+
+    // Recuerda qué paneles ha abierto o cerrado el usuario mientras la app está abierta
+    private readonly Dictionary<NivelAcceso, bool> _estadoPaneles = new();
 
     public PrincipalViewModel(AuthState authState)
     {
@@ -116,7 +187,7 @@ public partial class PrincipalViewModel : ObservableObject
     // sesión + nuevo login con otro usuario, así que el menú se reconstruye cada vez.
     public void CargarMenu()
     {
-        Opciones.Clear();
+        Grupos.Clear();
 
         var integrante = _authState.IntegranteActual;
         if (integrante is null)
@@ -124,37 +195,41 @@ public partial class PrincipalViewModel : ObservableObject
             System.Diagnostics.Debug.WriteLine("[Menú] AuthState no tiene ningún usuario: no se carga el menú.");
             Saludo = string.Empty;
             PerfilTexto = string.Empty;
-            Leyenda.Clear();
-            MostrarLeyenda = false;
+            SinOpciones = true;
             return;
         }
 
         Saludo = $"Hola, {integrante.Nombre} {integrante.Apellidos}";
         PerfilTexto = $"Perfil: {integrante.PerfilUsuario}";
 
-        foreach (var opcion in Catalogo.Where(o => o.PerfilesPermitidos.Contains(integrante.PerfilUsuario)))
+        var visibles = Catalogo.Where(o => o.PerfilesPermitidos.Contains(integrante.PerfilUsuario)).ToList();
+
+        foreach (var grupo in visibles.GroupBy(o => o.Nivel).OrderBy(g => g.Key))
         {
-            Opciones.Add(opcion);
+            var botones = grupo.Select(o => new BotonMenu(o, AbrirOpcionAsync)).ToList();
+
+            var filas = new List<FilaBotones>();
+            for (var i = 0; i < botones.Count; i += 2)
+                filas.Add(new FilaBotones(botones[i], i + 1 < botones.Count ? botones[i + 1] : null));
+
+            var expandido = _estadoPaneles.TryGetValue(grupo.Key, out var guardado)
+                ? guardado
+                : EstiloNivel.ExpandidoPorDefecto(grupo.Key);
+
+            Grupos.Add(new GrupoMenu(
+                grupo.Key, EstiloNivel.Titulo(grupo.Key), EstiloNivel.Descripcion(grupo.Key),
+                EstiloNivel.Fondo(grupo.Key), filas, expandido,
+                g => _estadoPaneles[g.Nivel] = g.Expandido));
         }
 
-        Leyenda.Clear();
-        var niveles = Opciones.Select(o => o.Nivel).Distinct().OrderBy(n => n).ToList();
-        if (niveles.Count > 1)
-        {
-            foreach (var nivel in niveles)
-                Leyenda.Add(new LeyendaNivel { Texto = EstiloNivel.Descripcion(nivel), Color = EstiloNivel.Fondo(nivel) });
-        }
-        MostrarLeyenda = Leyenda.Count > 0;
+        SinOpciones = Grupos.Count == 0;
 
         // Traza temporal (ventana Salida de Visual Studio); quítala cuando el menú funcione.
-        System.Diagnostics.Debug.WriteLine($"[Menú] Usuario '{integrante.Usuario}', perfil {integrante.PerfilUsuario}: {Opciones.Count} opciones.");
+        System.Diagnostics.Debug.WriteLine($"[Menú] Usuario '{integrante.Usuario}', perfil {integrante.PerfilUsuario}: {visibles.Count} opciones en {Grupos.Count} paneles.");
     }
 
-    [RelayCommand]
-    private async Task AbrirOpcionAsync(OpcionMenu? opcion)
+    private async Task AbrirOpcionAsync(OpcionMenu opcion)
     {
-        if (opcion is null) return;
-
         try
         {
             await Shell.Current.GoToAsync(opcion.Ruta);
@@ -165,7 +240,7 @@ public partial class PrincipalViewModel : ObservableObject
             // ocultaba la causa real. Ahora se muestra la excepción (y va completa a la ventana Salida).
             // Si la ruta no está registrada, el mensaje de Shell lo dice ("unable to figure out route...").
             System.Diagnostics.Debug.WriteLine($"[Menú] Error al abrir '{opcion.Ruta}': {ex}");
-            await Shell.Current.DisplayAlert(opcion.Titulo,
+            await Shell.Current.DisplayAlertAsync(opcion.Titulo,
                 $"No se ha podido abrir la pantalla.\n{ex.GetType().Name}: {ex.Message}", "Aceptar");
         }
     }
@@ -174,9 +249,7 @@ public partial class PrincipalViewModel : ObservableObject
     private async Task CerrarSesionAsync()
     {
         _authState.CerrarSesion();
-        Opciones.Clear();
-        Leyenda.Clear();
-        MostrarLeyenda = false;
+        Grupos.Clear();
         await Shell.Current.GoToAsync("//login");
     }
 }

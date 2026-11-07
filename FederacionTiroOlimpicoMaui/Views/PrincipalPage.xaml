@@ -8,69 +8,94 @@
              Title="Federación de Tiro Olímpico"
              Style="{StaticResource PaginaFederacion}">
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="16" Padding="24" MaximumWidthRequest="760">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="760">
 
-        <!-- Saludo ("Hola, nombre apellidos") y perfil: ambos vienen de PrincipalViewModel -->
-        <controls:CabeceraPagina Titulo="{Binding Saludo}"
-                                 Etiqueta="{Binding PerfilTexto}"
-                                 MostrarVolver="False"
-                                 MostrarLogo="True" />
+            <!-- Saludo ("Hola, nombre apellidos") y perfil: ambos vienen de PrincipalViewModel -->
+            <controls:CabeceraPagina Titulo="{Binding Saludo}"
+                                     Etiqueta="{Binding PerfilTexto}"
+                                     MostrarVolver="False"
+                                     MostrarLogo="True" />
 
+            <Label Text="No hay opciones disponibles para esta sesión. Cierra sesión y vuelve a entrar."
+                   IsVisible="{Binding SinOpciones}"
+                   Style="{StaticResource EtiquetaCampo}" FontSize="16" />
 
-        <!-- Leyenda de colores: solo aparece si el perfil ve botones de más de un nivel -->
-        <VerticalStackLayout Grid.Row="1" Spacing="6"
-                             IsVisible="{Binding MostrarLeyenda}"
-                             BindableLayout.ItemsSource="{Binding Leyenda}">
-            <BindableLayout.ItemTemplate>
-                <DataTemplate x:DataType="vm:LeyendaNivel">
-                    <HorizontalStackLayout Spacing="8">
-                        <BoxView WidthRequest="14" HeightRequest="14" CornerRadius="4"
-                                 Color="{Binding Color}" VerticalOptions="Center" />
-                        <Label Text="{Binding Texto}" Style="{StaticResource EtiquetaCampo}"
-                               FontSize="13" VerticalOptions="Center" />
-                    </HorizontalStackLayout>
-                </DataTemplate>
-            </BindableLayout.ItemTemplate>
+            <!-- Un panel colapsable por nivel de acceso. El color del panel es el de sus botones. -->
+            <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Grupos}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:GrupoMenu">
+                        <Border Style="{StaticResource FichaFederacion}" Padding="0">
+                            <VerticalStackLayout Spacing="0">
+
+                                <!-- Cabecera: al pulsarla se despliega o se pliega el panel -->
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="20,16"
+                                      BackgroundColor="Transparent"
+                                      SemanticProperties.Description="{Binding Titulo}"
+                                      SemanticProperties.Hint="Pulsa para desplegar o plegar las opciones">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding AlternarCommand}" />
+                                    </Grid.GestureRecognizers>
+
+                                    <BoxView WidthRequest="14" HeightRequest="14" CornerRadius="4"
+                                             Color="{Binding Color}" VerticalOptions="Center" />
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                                        <Label Text="{Binding Titulo}" FontSize="18" FontAttributes="Bold"
+                                               TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                        <Label Text="{Binding Descripcion}" Style="{StaticResource EtiquetaCampo}" FontSize="13" />
+                                    </VerticalStackLayout>
+
+                                    <Label Grid.Column="2" Text="{Binding Flecha}" FontSize="22" VerticalOptions="Center"
+                                           TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                </Grid>
+
+                                <!-- Botones del panel, de dos en dos -->
+                                <VerticalStackLayout Spacing="12" Padding="16,0,16,16"
+                                                     IsVisible="{Binding Expandido}"
+                                                     BindableLayout.ItemsSource="{Binding Filas}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:FilaBotones">
+                                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                                <Button Text="{Binding Izquierda.Titulo}"
+                                                        MinimumHeightRequest="60"
+                                                        Padding="10,6"
+                                                        LineBreakMode="WordWrap"
+                                                        CornerRadius="12"
+                                                        FontAttributes="Bold"
+                                                        BackgroundColor="{Binding Izquierda.ColorFondo}"
+                                                        TextColor="{Binding Izquierda.ColorTexto}"
+                                                        ToolTipProperties.Text="{Binding Izquierda.Descripcion}"
+                                                        Command="{Binding Izquierda.AbrirCommand}" />
+                                                <Button Grid.Column="1"
+                                                        IsVisible="{Binding TieneDerecha}"
+                                                        Text="{Binding Derecha.Titulo}"
+                                                        MinimumHeightRequest="60"
+                                                        Padding="10,6"
+                                                        LineBreakMode="WordWrap"
+                                                        CornerRadius="12"
+                                                        FontAttributes="Bold"
+                                                        BackgroundColor="{Binding Derecha.ColorFondo}"
+                                                        TextColor="{Binding Derecha.ColorTexto}"
+                                                        ToolTipProperties.Text="{Binding Derecha.Descripcion}"
+                                                        Command="{Binding Derecha.AbrirCommand}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button Text="Cerrar sesión"
+                    Style="{StaticResource BotonSecundario}"
+                    Padding="24,0"
+                    Command="{Binding CerrarSesionCommand}"
+                    HorizontalOptions="Start" />
+
         </VerticalStackLayout>
-
-        <CollectionView Grid.Row="2"
-                        ItemsSource="{Binding Opciones}"
-                        SelectionMode="None">
-            <CollectionView.ItemsLayout>
-                <GridItemsLayout Orientation="Vertical"
-                                 Span="2"
-                                 HorizontalItemSpacing="12"
-                                 VerticalItemSpacing="12" />
-            </CollectionView.ItemsLayout>
-
-            <CollectionView.EmptyView>
-                <Label Text="No hay opciones disponibles para esta sesión. Cierra sesión y vuelve a entrar."
-                       TextColor="Gray" />
-            </CollectionView.EmptyView>
-
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="vm:OpcionMenu">
-                    <Button Text="{Binding Titulo}"
-                            MinimumHeightRequest="60"
-                            Padding="10,6"
-                            LineBreakMode="WordWrap"
-                            CornerRadius="12"
-                            FontAttributes="Bold"
-                            BackgroundColor="{Binding ColorFondo}"
-                            TextColor="{Binding ColorTexto}"
-                            ToolTipProperties.Text="{Binding Descripcion}"
-                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PrincipalViewModel}}, Path=AbrirOpcionCommand}"
-                            CommandParameter="{Binding .}" />
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-
-        <Button Grid.Row="3"
-                Text="Cerrar sesión"
-                Style="{StaticResource BotonSecundario}"
-                Padding="24,0"
-                Command="{Binding CerrarSesionCommand}"
-                HorizontalOptions="Start" />
-
-    </Grid>
+    </ScrollView>
 </ContentPage>
