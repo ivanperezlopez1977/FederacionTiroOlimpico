@@ -34,4 +34,7 @@
     
     <ShellContent Route="gestion-arbitros"
                  ContentTemplate="{DataTemplate views:GestionArbitrosPage}" />
+    
+    <ShellContent Route="gestion-modalidades"
+                 ContentTemplate="{DataTemplate views:GestionModalidadesPage}" />
 </Shell>

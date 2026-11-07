@@ -59,6 +59,7 @@ public static class MauiProgram
         builder.Services.AddTransient<IListadoCompeticionesService, ListadoCompeticionesService>();
         builder.Services.AddTransient<IGestionIntegrantesService, GestionIntegrantesService>();
         builder.Services.AddTransient<IGestionArbitrosService, GestionArbitrosService>();
+        builder.Services.AddTransient<IGestionModalidadesService, GestionModalidadesService>();
 
         // --- ViewModels ---
         builder.Services.AddTransient<LoginViewModel>();
@@ -71,6 +72,7 @@ public static class MauiProgram
         builder.Services.AddTransient<CompeticionesViewModel>();
         builder.Services.AddTransient<GestionIntegrantesViewModel>();
         builder.Services.AddTransient<GestionArbitrosViewModel>();
+        builder.Services.AddTransient<GestionModalidadesViewModel>();
 
         // --- Views ---
         builder.Services.AddTransient<LoginPage>();
@@ -83,6 +85,7 @@ public static class MauiProgram
         builder.Services.AddTransient<CompeticionesPage>();
         builder.Services.AddTransient<GestionIntegrantesPage>();
         builder.Services.AddTransient<GestionArbitrosPage>();
+        builder.Services.AddTransient<GestionModalidadesPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

@@ -120,6 +120,9 @@
 	  <MauiXaml Update="Views\GestionIntegrantesPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\GestionModalidadesPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\GestionTiradasPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

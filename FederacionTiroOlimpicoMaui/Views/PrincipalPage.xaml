@@ -51,7 +51,9 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:OpcionMenu">
                     <Button Text="{Binding Titulo}"
-                            HeightRequest="50"
+                            MinimumHeightRequest="60"
+                            Padding="10,6"
+                            LineBreakMode="WordWrap"
                             CornerRadius="12"
                             FontAttributes="Bold"
                             BackgroundColor="{Binding ColorFondo}"
@@ -65,6 +67,8 @@
 
         <Button Grid.Row="3"
                 Text="Cerrar sesión"
+                Style="{StaticResource BotonSecundario}"
+                Padding="24,0"
                 Command="{Binding CerrarSesionCommand}"
                 HorizontalOptions="Start" />
 

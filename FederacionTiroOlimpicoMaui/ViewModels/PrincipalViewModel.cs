@@ -80,11 +80,10 @@ public partial class PrincipalViewModel : ObservableObject
     [
         new() { Titulo = "Información personal", Descripcion = "Tus datos de contacto y tu perfil", Ruta = "//informacion-personal", PerfilesPermitidos = Todos },
         new() { Titulo = "Mis competiciones", Descripcion = "Tus competiciones y tiradas", Ruta = "//competiciones-tiradas", PerfilesPermitidos = Todos },
-        new() { Titulo = "Solicitar alta", Descripcion = "Apúntate a una competición abierta", Ruta = "//solicitar-alta", PerfilesPermitidos = Todos },
+        new() { Titulo = "Solicitar alta competición", Descripcion = "Apúntate a una competición abierta", Ruta = "//solicitar-alta", PerfilesPermitidos = Todos },
         new() { Titulo = "Cambiar contraseña", Descripcion = "Cambia tu contraseña de acceso", Ruta = "//cambiar-password", PerfilesPermitidos = Todos },
         new() { Titulo = "Competiciones", Descripcion = "Calendario, estado y árbitro responsable", Ruta = "//competiciones", PerfilesPermitidos = Todos },
-        new() { Titulo = "Deportistas", Descripcion = "Federados con licencia de deportista", Ruta = "deportistas", PerfilesPermitidos = CoordinadorYDirector },
-        new() { Titulo = "Modalidades", Descripcion = "Modalidades de tiro y sus características", Ruta = "modalidades", PerfilesPermitidos = CoordinadorYDirector },
+        new() { Titulo = "Modalidades", Descripcion = "Crear, modificar y eliminar modalidades de tiro", Ruta = "//gestion-modalidades", PerfilesPermitidos = CoordinadorYDirector },
         new() { Titulo = "Gestionar competición", Descripcion = "Árbitro, solicitudes de alta, tandas, puestos y puntuaciones", Ruta = "//gestion-tiradas", PerfilesPermitidos = CoordinadorYDirector },
         new() { Titulo = "Árbitros", Descripcion = "Nombrar árbitros, modificar sus licencias y darlos de baja", Ruta = "//gestion-arbitros", PerfilesPermitidos = CoordinadorYDirector },
         new() { Titulo = "Integrantes", Descripcion = "Buscar, dar de alta, modificar y dar de baja integrantes", Ruta = "//gestion-integrantes", PerfilesPermitidos = SoloDirector },
@@ -166,7 +165,7 @@ public partial class PrincipalViewModel : ObservableObject
             // ocultaba la causa real. Ahora se muestra la excepción (y va completa a la ventana Salida).
             // Si la ruta no está registrada, el mensaje de Shell lo dice ("unable to figure out route...").
             System.Diagnostics.Debug.WriteLine($"[Menú] Error al abrir '{opcion.Ruta}': {ex}");
-            await Shell.Current.DisplayAlertAsync(opcion.Titulo,
+            await Shell.Current.DisplayAlert(opcion.Titulo,
                 $"No se ha podido abrir la pantalla.\n{ex.GetType().Name}: {ex.Message}", "Aceptar");
         }
     }
