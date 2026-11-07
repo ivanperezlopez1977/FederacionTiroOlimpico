@@ -166,7 +166,7 @@ public partial class PrincipalViewModel : ObservableObject
             // ocultaba la causa real. Ahora se muestra la excepción (y va completa a la ventana Salida).
             // Si la ruta no está registrada, el mensaje de Shell lo dice ("unable to figure out route...").
             System.Diagnostics.Debug.WriteLine($"[Menú] Error al abrir '{opcion.Ruta}': {ex}");
-            await Shell.Current.DisplayAlert(opcion.Titulo,
+            await Shell.Current.DisplayAlertAsync(opcion.Titulo,
                 $"No se ha podido abrir la pantalla.\n{ex.GetType().Name}: {ex.Message}", "Aceptar");
         }
     }
