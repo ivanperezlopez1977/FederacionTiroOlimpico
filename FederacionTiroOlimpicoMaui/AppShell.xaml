@@ -28,4 +28,7 @@
 
     <ShellContent Route="competiciones"
                  ContentTemplate="{DataTemplate views:CompeticionesPage}" />
+    
+    <ShellContent Route="gestion-integrantes"
+                 ContentTemplate="{DataTemplate views:GestionIntegrantesPage}" />
 </Shell>

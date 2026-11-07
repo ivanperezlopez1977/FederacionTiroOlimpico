@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FederacionTiroOlimpicoMaui.ViewModels"
+             xmlns:controls="clr-namespace:FederacionTiroOlimpicoMaui.Controls"
+             x:Class="FederacionTiroOlimpicoMaui.Views.GestionIntegrantesPage"
+             x:DataType="vm:GestionIntegrantesViewModel"
+             Title="Integrantes"
+             Style="{StaticResource PaginaFederacion}">
+
+    <ContentPage.Resources>
+        <Style x:Key="CampoTexto" TargetType="Entry">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+        </Style>
+        <Style x:Key="TituloGrupo" TargetType="Label">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="640">
+
+            <controls:CabeceraPagina Titulo="Integrantes" Etiqueta="Altas, bajas y modificaciones" MostrarVolver="True" />
+
+            <!-- Si el usuario no es Director -->
+            <Label Text="Solo el perfil Director puede gestionar integrantes."
+                   IsVisible="{Binding TienePermiso, Converter={StaticResource InvertedBoolConverter}}"
+                   Style="{StaticResource EtiquetaCampo}" FontSize="16" />
+
+            <VerticalStackLayout Spacing="16" IsVisible="{Binding TienePermiso}">
+
+                <!-- ================= LISTADO ================= -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding EnLista}">
+
+                    <Button Text="Nuevo integrante" Style="{StaticResource BotonPrincipal}"
+                            Command="{Binding NuevoCommand}" />
+
+                    <!-- Buscador -->
+                    <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Buscar" Style="{StaticResource EtiquetaCampo}" />
+                            <Entry Text="{Binding Busqueda}" Style="{StaticResource CampoTexto}"
+                                   Placeholder="Nombre, apellidos, usuario o correo"
+                                   ReturnType="Search" ClearButtonVisibility="WhileEditing" />
+                            <HorizontalStackLayout Spacing="10">
+                                <Switch IsToggled="{Binding IncluirBajas}" OnColor="{StaticResource FedDiana}" VerticalOptions="Center" />
+                                <Label Text="Incluir integrantes dados de baja" VerticalOptions="Center"
+                                       Style="{StaticResource ValorCampo}" FontSize="16" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Text="{Binding Aviso}"
+                           IsVisible="{Binding Aviso, Converter={StaticResource StringToBoolConverter}}"
+                           TextColor="{AppThemeBinding Light=#1B6E3A, Dark=#8FD6A6}"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding AvisoError}"
+                           IsVisible="{Binding AvisoError, Converter={StaticResource StringToBoolConverter}}"
+                           TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+
+                    <!-- Cargando / sin resultados / error -->
+                    <VerticalStackLayout Spacing="12">
+                        <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
+                                           Color="{StaticResource FedDiana}" HorizontalOptions="Start" />
+                        <Label Text="{Binding Mensaje}"
+                               IsVisible="{Binding Mensaje, Converter={StaticResource StringToBoolConverter}}"
+                               Style="{StaticResource EtiquetaCampo}" FontSize="16" />
+                    </VerticalStackLayout>
+
+                    <!-- Una ficha por integrante -->
+                    <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Integrantes}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:IntegranteFila">
+                                <Border Style="{StaticResource FichaFederacion}" Padding="20,14">
+                                    <VerticalStackLayout Spacing="10">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding NombreCompleto}" FontSize="18" FontAttributes="Bold"
+                                                   TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                            <Label Text="{Binding Detalle}" Style="{StaticResource EtiquetaCampo}" />
+                                            <Label Text="{Binding EstadoBaja}"
+                                                   IsVisible="{Binding EstaDeBaja}"
+                                                   FontSize="14" FontAttributes="Bold"
+                                                   TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+                                        </VerticalStackLayout>
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <Button Text="Modificar" Style="{StaticResource BotonSecundario}"
+                                                    Padding="20,0" Command="{Binding EditarCommand}" />
+                                            <Button Text="Dar de baja" Style="{StaticResource BotonSecundario}"
+                                                    Padding="20,0" Command="{Binding BajaCommand}"
+                                                    IsVisible="{Binding PuedeDarBaja}" />
+                                            <Button Text="Reactivar" Style="{StaticResource BotonSecundario}"
+                                                    Padding="20,0" Command="{Binding ReactivarCommand}"
+                                                    IsVisible="{Binding EstaDeBaja}" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- ================= FORMULARIO (alta / modificación) ================= -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding EnFormulario}">
+
+                    <Label Text="{Binding TituloFormulario}" FontSize="22" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+
+                    <!-- Datos personales -->
+                    <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                        <VerticalStackLayout Spacing="14">
+                            <Label Text="Datos personales" Style="{StaticResource TituloGrupo}" />
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Nombre" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding Nombre}" Style="{StaticResource CampoTexto}" MaxLength="50" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Apellidos" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding Apellidos}" Style="{StaticResource CampoTexto}" MaxLength="100" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Fecha de nacimiento" Style="{StaticResource EtiquetaCampo}" />
+                                <DatePicker Date="{Binding FechaNacimiento}"
+                                            MinimumDate="{Binding FechaMinima}"
+                                            MaximumDate="{Binding FechaMaxima}"
+                                            Format="dd/MM/yyyy"
+                                            FontSize="17"
+                                            TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Correo electrónico (opcional)" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding Email}" Style="{StaticResource CampoTexto}" Keyboard="Email" MaxLength="100" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Teléfono (opcional)" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding Telefono}" Style="{StaticResource CampoTexto}" Keyboard="Telephone" MaxLength="20" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Dirección (opcional)" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding Direccion}" Style="{StaticResource CampoTexto}" MaxLength="150" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Acceso a la aplicación -->
+                    <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                        <VerticalStackLayout Spacing="14">
+                            <Label Text="Acceso a la aplicación" Style="{StaticResource TituloGrupo}" />
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Usuario" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding Usuario}" Style="{StaticResource CampoTexto}" MaxLength="30" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding EtiquetaPassword}" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding Password}" Style="{StaticResource CampoTexto}" IsPassword="True" MaxLength="72" />
+                                <Label Text="{Binding AyudaPassword}"
+                                       FontSize="13"
+                                       TextColor="{AppThemeBinding Light={StaticResource FedEtiquetaClaro}, Dark={StaticResource FedEtiquetaOscuro}}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Repite la contraseña" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding PasswordConfirmacion}" Style="{StaticResource CampoTexto}" IsPassword="True" MaxLength="72" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Perfil" Style="{StaticResource EtiquetaCampo}" />
+                                <Picker ItemsSource="{Binding Perfiles}" SelectedIndex="{Binding IndicePerfil}"
+                                        IsEnabled="{Binding PerfilEditable}"
+                                        FontSize="17"
+                                        TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Ficha de deportista -->
+                    <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                        <VerticalStackLayout Spacing="14">
+                            <Label Text="Ficha de deportista" Style="{StaticResource TituloGrupo}" />
+                            <Label Text="Todos los integrantes son también deportistas."
+                                   Style="{StaticResource EtiquetaCampo}" />
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Categoría deportiva" Style="{StaticResource EtiquetaCampo}" />
+                                <Picker ItemsSource="{Binding Categorias}" SelectedIndex="{Binding IndiceCategoria}"
+                                        FontSize="17"
+                                        TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Text="{Binding MensajeError}"
+                           IsVisible="{Binding MensajeError, Converter={StaticResource StringToBoolConverter}}"
+                           TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+
+                    <HorizontalStackLayout Spacing="12">
+                        <Button Text="{Binding TextoGuardar}" Style="{StaticResource BotonPrincipal}"
+                                Padding="28,0" Command="{Binding GuardarCommand}"
+                                IsEnabled="{Binding Ocupado, Converter={StaticResource InvertedBoolConverter}}" />
+                        <Button Text="Cancelar" Style="{StaticResource BotonSecundario}"
+                                Padding="24,0" Command="{Binding CancelarCommand}" />
+                    </HorizontalStackLayout>
+
+                    <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
+                                       Color="{StaticResource FedDiana}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
