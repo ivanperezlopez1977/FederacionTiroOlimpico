@@ -7,7 +7,6 @@ using FederacionTiroOlimpicoModelo;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
-// Una fila del listado. Cada fila lleva sus propios comandos (evita RelativeSource dentro del BindableLayout).
 public partial class IntegranteFila : ObservableObject
 {
     public Guid Id { get; }

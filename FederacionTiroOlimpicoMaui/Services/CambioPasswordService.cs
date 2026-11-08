@@ -14,8 +14,6 @@ public class CambioPasswordService : ICambioPasswordService
 
     public async Task<ResultadoCambioPassword> CambiarAsync(Guid integranteId, string passwordActual, string passwordNueva)
     {
-        // Se vuelve a leer de la BD (con seguimiento) en vez de fiarse del Integrante guardado
-        // en AuthState: así se comprueba contra el hash real y EF detecta el cambio al guardar.
         var integrante = await _context.IntegranteDB
             .FirstOrDefaultAsync(i => i.Id == integranteId && i.FechaBaja == null);
 

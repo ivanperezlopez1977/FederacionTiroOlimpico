@@ -5,7 +5,6 @@ using FederacionTiroOlimpicoMaui.Services;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
-// Una fila del listado, con sus propios comandos (evita RelativeSource dentro del BindableLayout)
 public partial class ArbitroFila : ObservableObject
 {
     public Guid Id { get; }

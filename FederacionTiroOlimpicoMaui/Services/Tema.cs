@@ -2,12 +2,6 @@ using System.Text.Json;
 
 namespace FederacionTiroOlimpicoMaui.Services;
 
-// Tema claro / oscuro de toda la aplicación.
-//
-//  - Valor inicial: appsettings.json → "Apariencia": { "Tema": "Claro" | "Oscuro" | "Sistema" }
-//  - Valor elegido por el usuario: se guarda en Preferences (almacén propio de la app en cada
-//    dispositivo). appsettings.json va empaquetado dentro de la aplicación y es de solo lectura
-//    en ejecución, por eso la elección del usuario no se puede escribir ahí.
 public static class Tema
 {
     private const string Clave = "tema_aplicacion";   // "Claro" | "Oscuro" | "Sistema"

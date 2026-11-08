@@ -5,8 +5,6 @@
              x:Class="FederacionTiroOlimpicoMaui.Controls.CabeceraPagina"
              x:Name="Raiz">
 
-    <!-- Panel oscuro con diana recortada. Se usa igual en todas las pantallas:
-         <controls:CabeceraPagina Titulo="..." Etiqueta="..." /> -->
     <Border BackgroundColor="{StaticResource FedPanel}"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 20"

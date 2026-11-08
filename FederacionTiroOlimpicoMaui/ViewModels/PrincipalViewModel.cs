@@ -7,11 +7,8 @@ using Microsoft.Maui.Graphics;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
-// Quién puede ver una opción. Se deduce de PerfilesPermitidos, así que al cambiar los permisos
-// (los arrays Todos / CoordinadorYDirector / SoloDirector) cambia solo el color del botón.
 public enum NivelAcceso { Todos, Coordinacion, Direccion }
 
-// Colores y textos de cada nivel (único sitio donde se cambian).
 public static class EstiloNivel
 {
     public static Color Fondo(NivelAcceso nivel) => nivel switch
@@ -32,7 +29,6 @@ public static class EstiloNivel
         _ => "Dirección",
     };
 
-    // Panel que se muestra desplegado al abrir el menú (cámbialo aquí si quieres otro)
     public static bool ExpandidoPorDefecto(NivelAcceso nivel) => nivel == NivelAcceso.Todos;
 
     public static string Descripcion(NivelAcceso nivel) => nivel switch
@@ -43,14 +39,11 @@ public static class EstiloNivel
     };
 }
 
-// Una opción del menú principal y los perfiles que pueden verla.
 public class OpcionMenu
 {
     public string Titulo { get; init; } = string.Empty;
     public string Descripcion { get; init; } = string.Empty;
 
-    // Ruta de Shell a la que navega el botón. Las pantallas están declaradas como ShellContent
-    // en AppShell.xaml, así que la ruta es absoluta: "//" + el Route del ShellContent.
     public string Ruta { get; init; } = string.Empty;
 
     public Integrante.Perfil[] PerfilesPermitidos { get; init; } = [];
@@ -64,8 +57,6 @@ public class OpcionMenu
     public Color ColorTexto => EstiloNivel.Texto(Nivel);
 }
 
-// Un botón del menú ya preparado para la pantalla: lleva su propio comando
-// (un RelativeSource dentro de un BindableLayout provoca NullReferenceException).
 public class BotonMenu
 {
     public string Titulo { get; }
@@ -84,7 +75,6 @@ public class BotonMenu
     }
 }
 
-// Dos botones por fila (si el grupo tiene un número impar, la fila final lleva uno solo)
 public class FilaBotones
 {
     public BotonMenu Izquierda { get; }
@@ -98,7 +88,6 @@ public class FilaBotones
     }
 }
 
-// Panel colapsable del menú: agrupa las opciones por nivel de acceso (mismo color que sus botones)
 public partial class GrupoMenu : ObservableObject
 {
     public NivelAcceso Nivel { get; }
@@ -135,8 +124,6 @@ public partial class PrincipalViewModel : ObservableObject
 {
     private readonly AuthState _authState;
 
-    // ---- Quién ve qué: este es el único sitio que hay que tocar para cambiarlo ----
-    // (el orden de declaración importa: los arrays van antes que el catálogo)
     private static readonly Integrante.Perfil[] Todos =
         [Integrante.Perfil.Deportista, Integrante.Perfil.Coordinador, Integrante.Perfil.Director];
 
@@ -166,26 +153,20 @@ public partial class PrincipalViewModel : ObservableObject
     [ObservableProperty]
     private string perfilTexto = string.Empty;
 
-    // Paneles colapsables del menú (solo los que tienen opciones para el perfil actual)
     public ObservableCollection<GrupoMenu> Grupos { get; } = new();
 
     [ObservableProperty]
     private bool sinOpciones;
 
-    // Recuerda qué paneles ha abierto o cerrado el usuario mientras la app está abierta
     private readonly Dictionary<NivelAcceso, bool> _estadoPaneles = new();
 
     public PrincipalViewModel(AuthState authState)
     {
         _authState = authState;
 
-        // Shell crea la página al navegar a ella, es decir, después del login, así que
-        // el usuario ya está en AuthState. Cargar aquí evita depender de OnAppearing.
         CargarMenu();
     }
 
-    // Se llama desde OnAppearing: la página puede reutilizarse tras un cierre de
-    // sesión + nuevo login con otro usuario, así que el menú se reconstruye cada vez.
     public void CargarMenu()
     {
         Grupos.Clear();
@@ -224,9 +205,6 @@ public partial class PrincipalViewModel : ObservableObject
         }
 
         SinOpciones = Grupos.Count == 0;
-
-        // Traza temporal (ventana Salida de Visual Studio); quítala cuando el menú funcione.
-        System.Diagnostics.Debug.WriteLine($"[Menú] Usuario '{integrante.Usuario}', perfil {integrante.PerfilUsuario}: {visibles.Count} opciones en {Grupos.Count} paneles.");
     }
 
     private async Task AbrirOpcionAsync(OpcionMenu opcion)
@@ -237,9 +215,6 @@ public partial class PrincipalViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            // Antes se capturaba solo ArgumentException y siempre se decía "no disponible", lo que
-            // ocultaba la causa real. Ahora se muestra la excepción (y va completa a la ventana Salida).
-            // Si la ruta no está registrada, el mensaje de Shell lo dice ("unable to figure out route...").
             System.Diagnostics.Debug.WriteLine($"[Menú] Error al abrir '{opcion.Ruta}': {ex}");
             await Shell.Current.DisplayAlertAsync(opcion.Titulo,
                 $"No se ha podido abrir la pantalla.\n{ex.GetType().Name}: {ex.Message}", "Aceptar");

@@ -13,8 +13,6 @@ public class CompeticionesDeportistaService : ICompeticionesDeportistaService
         _context = context;
     }
 
-    // Set<T>() en vez de un DbSet concreto: así no depende del nombre que le hayas
-    // dado en tu contexto (TiradaDB, TiradasDB...). Funciona mientras la entidad esté mapeada.
     public Task<bool> EsDeportistaAsync(Guid integranteId)
         => _context.Set<Deportista>().AnyAsync(d => d.IntegranteId == integranteId);
 

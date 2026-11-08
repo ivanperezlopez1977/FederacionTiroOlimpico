@@ -5,7 +5,6 @@ using FederacionTiroOlimpicoMaui.Services;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
-// Una fila del listado, con sus propios comandos (evita RelativeSource dentro del BindableLayout)
 public partial class ModalidadFila : ObservableObject
 {
     public Guid Id { get; }
@@ -277,7 +276,7 @@ public partial class GestionModalidadesViewModel : ObservableObject
     {
         if (!_authState.EsDirector || Ocupado) return;
 
-        var confirmado = await Shell.Current.DisplayAlert(
+        var confirmado = await Shell.Current.DisplayAlertAsync(
             "Eliminar modalidad",
             $"{fila.Nombre}\n\nSe eliminará definitivamente. No se puede hacer si hay competiciones que la usan.\n\n¿Continuar?",
             "Eliminar", "Cancelar");

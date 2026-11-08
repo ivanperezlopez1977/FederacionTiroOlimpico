@@ -2,7 +2,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- ============ Paleta: es el único sitio donde se cambian los colores ============ -->
     <Color x:Key="FedFondoClaro">#F1F3EF</Color>
     <Color x:Key="FedFondoOscuro">#14181C</Color>
     <Color x:Key="FedFichaClaro">#FFFFFF</Color>
@@ -17,12 +16,10 @@
     <Color x:Key="FedPanelLinea">#31414D</Color>
     <Color x:Key="FedDiana">#F2C230</Color>
 
-    <!-- ============ Estilos (se aplican por clave: Style="{StaticResource ...}") ============ -->
     <Style x:Key="PaginaFederacion" TargetType="ContentPage">
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource FedFondoClaro}, Dark={StaticResource FedFondoOscuro}}" />
     </Style>
 
-    <!-- Tarjeta blanca (u oscura) con borde fino: contenedor de listados y fichas -->
     <Style x:Key="FichaFederacion" TargetType="Border">
         <Setter Property="StrokeShape" Value="RoundRectangle 16" />
         <Setter Property="StrokeThickness" Value="1" />
@@ -48,7 +45,6 @@
         <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource FedLineaClaro}, Dark={StaticResource FedLineaOscuro}}" />
     </Style>
 
-    <!-- Botón principal (acción de la pantalla) y secundario -->
     <Style x:Key="BotonPrincipal" TargetType="Button">
         <Setter Property="BackgroundColor" Value="{StaticResource FedDiana}" />
         <Setter Property="TextColor" Value="{StaticResource FedTintaClaro}" />

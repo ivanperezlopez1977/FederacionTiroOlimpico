@@ -6,7 +6,6 @@ using FederacionTiroOlimpicoModelo;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
-// Una competición del listado, con sus propios comandos (evita RelativeSource dentro del BindableLayout)
 public partial class CompeticionAdminFila : ObservableObject
 {
     public Guid Id { get; }

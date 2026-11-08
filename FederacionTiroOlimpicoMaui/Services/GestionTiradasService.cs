@@ -6,7 +6,6 @@ namespace FederacionTiroOlimpicoMaui.Services;
 
 public class GestionTiradasService : IGestionTiradasService
 {
-    // "Puesto dentro de la tanda (1 al 40 según galería)" — ver comentario de Tirada.Puesto
     private const int PuestoMaximo = 40;
 
     private readonly FederacionTiroOlimpicoContexto _context;

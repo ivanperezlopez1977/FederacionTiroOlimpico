@@ -7,8 +7,6 @@ using System.Globalization;
 
 namespace FederacionTiroOlimpicoMaui.ViewModels;
 
-// Una tirada editable en la pantalla del coordinador. Lleva sus propios comandos
-// (en vez de buscar el ViewModel por RelativeSource, que falla con enlaces compilados).
 public partial class TiradaGestion : ObservableObject
 {
     private readonly Func<TiradaGestion, Task> _guardar;
@@ -23,10 +21,8 @@ public partial class TiradaGestion : ObservableObject
     [ObservableProperty] private string puestoTexto;
     [ObservableProperty] private string puntuacionTexto;
 
-    // Lo que marca el interruptor (borrador) ...
     [ObservableProperty] private bool admitido;
 
-    // ... y lo que está guardado en la base de datos
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Estado))]
     private bool pendiente;
@@ -183,7 +179,6 @@ public partial class GestionTiradasViewModel : ObservableObject
         {
             var lista = await _servicio.ObtenerTiradasAsync(competicion.Id);
 
-            // Si mientras tanto se eligió otra competición, esta carga ya no vale
             if (IndiceCompeticion < 0 || IndiceCompeticion >= _competiciones.Count
                 || _competiciones[IndiceCompeticion].Competicion.Id != competicion.Id)
                 return;

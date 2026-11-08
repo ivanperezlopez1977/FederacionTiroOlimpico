@@ -50,8 +50,6 @@ public class SolicitudAltaService : ISolicitudAltaService
 
     public async Task<ResultadoSolicitud> SolicitarAsync(Guid integranteId, Guid competicionId)
     {
-        // Se vuelve a validar todo aquí: desde que se cargó la lista la competición
-        // pudo cerrarse o la solicitud pudo hacerse desde otro dispositivo.
         var deportistaId = await ObtenerDeportistaIdAsync(integranteId);
         if (deportistaId is null)
             return new(false, "Tu usuario no tiene ficha de deportista.");
