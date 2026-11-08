@@ -57,7 +57,7 @@ public partial class CabeceraPagina : ContentView
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"[Volver] {ex}");
-            await Shell.Current.DisplayAlert("Volver", $"{ex.GetType().Name}: {ex.Message}", "Aceptar");
+            await Shell.Current.DisplayAlertAsync("Volver", $"{ex.GetType().Name}: {ex.Message}", "Aceptar");
         }
     }
 }

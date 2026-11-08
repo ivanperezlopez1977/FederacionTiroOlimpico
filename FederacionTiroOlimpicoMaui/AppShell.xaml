@@ -37,4 +37,7 @@
     
     <ShellContent Route="gestion-modalidades"
                  ContentTemplate="{DataTemplate views:GestionModalidadesPage}" />
+
+    <ShellContent Route="gestion-competiciones" 
+                  ContentTemplate="{DataTemplate views:GestionCompeticionesPage}" />
 </Shell>

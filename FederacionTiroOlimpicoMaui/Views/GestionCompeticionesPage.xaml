@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FederacionTiroOlimpicoMaui.ViewModels"
+             xmlns:controls="clr-namespace:FederacionTiroOlimpicoMaui.Controls"
+             x:Class="FederacionTiroOlimpicoMaui.Views.GestionCompeticionesPage"
+             x:DataType="vm:GestionCompeticionesViewModel"
+             Title="Gestión de competiciones"
+             Style="{StaticResource PaginaFederacion}">
+
+    <ContentPage.Resources>
+        <Style x:Key="CampoTexto" TargetType="Entry">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+        </Style>
+        <Style x:Key="CampoNumerico" TargetType="Entry" BasedOn="{StaticResource CampoTexto}">
+            <Setter Property="Keyboard" Value="Numeric" />
+            <Setter Property="MaxLength" Value="3" />
+        </Style>
+        <Style x:Key="CampoLargo" TargetType="Editor">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="AutoSize" Value="TextChanges" />
+            <Setter Property="MinimumHeightRequest" Value="80" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+        </Style>
+        <Style x:Key="Selector" TargetType="Picker">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+        </Style>
+        <Style x:Key="TituloGrupo" TargetType="Label">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="640">
+
+            <controls:CabeceraPagina Titulo="Competiciones" Etiqueta="Alta, estado e inscripciones" MostrarVolver="True" />
+
+            <!-- Si el usuario no es Coordinador ni Director -->
+            <Label Text="Solo los perfiles Coordinador y Director pueden gestionar competiciones."
+                   IsVisible="{Binding TienePermiso, Converter={StaticResource InvertedBoolConverter}}"
+                   Style="{StaticResource EtiquetaCampo}" FontSize="16" />
+
+            <VerticalStackLayout Spacing="16" IsVisible="{Binding TienePermiso}">
+
+                <!-- ================= LISTADO ================= -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding EnLista}">
+
+                    <Button Text="Nueva competición" Style="{StaticResource BotonPrincipal}"
+                            Command="{Binding NuevaCommand}" />
+
+                    <!-- Buscador y filtro por estado -->
+                    <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Buscar" Style="{StaticResource EtiquetaCampo}" />
+                            <Entry Text="{Binding Busqueda}" Style="{StaticResource CampoTexto}"
+                                   Placeholder="Modalidad, tipo, árbitro, fecha u observaciones"
+                                   ReturnType="Search" ClearButtonVisibility="WhileEditing" />
+                            <Label Text="Estado" Style="{StaticResource EtiquetaCampo}" />
+                            <Picker ItemsSource="{Binding FiltrosEstado}" SelectedIndex="{Binding IndiceFiltroEstado}"
+                                    Style="{StaticResource Selector}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Text="{Binding Aviso}"
+                           IsVisible="{Binding Aviso, Converter={StaticResource StringToBoolConverter}}"
+                           TextColor="{AppThemeBinding Light=#1B6E3A, Dark=#8FD6A6}"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding AvisoError}"
+                           IsVisible="{Binding AvisoError, Converter={StaticResource StringToBoolConverter}}"
+                           TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+
+                    <!-- Cargando / sin resultados / error -->
+                    <VerticalStackLayout Spacing="12">
+                        <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
+                                           Color="{StaticResource FedDiana}" HorizontalOptions="Start" />
+                        <Label Text="{Binding Mensaje}"
+                               IsVisible="{Binding Mensaje, Converter={StaticResource StringToBoolConverter}}"
+                               Style="{StaticResource EtiquetaCampo}" FontSize="16" />
+                    </VerticalStackLayout>
+
+                    <!-- Una ficha por competición -->
+                    <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Competiciones}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CompeticionAdminFila">
+                                <Border Style="{StaticResource FichaFederacion}" Padding="20,14">
+                                    <VerticalStackLayout Spacing="10">
+                                        <VerticalStackLayout Spacing="3">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                                <Label Text="{Binding Titulo}" FontSize="18" FontAttributes="Bold"
+                                                       TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                                <Border Grid.Column="1" VerticalOptions="Start"
+                                                        BackgroundColor="{Binding ColorEstado}"
+                                                        StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="10,4">
+                                                    <Label Text="{Binding EstadoTexto}" FontSize="12" FontAttributes="Bold"
+                                                           TextColor="White" />
+                                                </Border>
+                                            </Grid>
+                                            <Label Text="{Binding Detalle}" Style="{StaticResource EtiquetaCampo}" />
+                                            <Label Text="{Binding Plazo}" Style="{StaticResource EtiquetaCampo}" />
+                                            <Label Text="{Binding Participacion}" Style="{StaticResource ValorCampo}" FontSize="15" />
+                                            <Label Text="{Binding Observaciones}"
+                                                   IsVisible="{Binding Observaciones, Converter={StaticResource StringToBoolConverter}}"
+                                                   Style="{StaticResource EtiquetaCampo}" FontSize="13" />
+                                        </VerticalStackLayout>
+
+                                        <!-- Los botones pasan a otra línea si no caben (móvil) -->
+                                        <FlexLayout Wrap="Wrap" Direction="Row">
+                                            <Button Text="Modificar" Style="{StaticResource BotonSecundario}"
+                                                    Padding="18,0" Margin="0,0,8,8"
+                                                    IsVisible="{Binding PuedeEditar}"
+                                                    Command="{Binding EditarCommand}" />
+                                            <Button Text="Cambiar estado" Style="{StaticResource BotonSecundario}"
+                                                    Padding="18,0" Margin="0,0,8,8"
+                                                    IsVisible="{Binding PuedeCambiarEstado}"
+                                                    Command="{Binding CambiarEstadoCommand}" />
+                                            <Button Text="Inscribir deportista" Style="{StaticResource BotonSecundario}"
+                                                    Padding="18,0" Margin="0,0,8,8"
+                                                    IsVisible="{Binding PuedeInscribir}"
+                                                    Command="{Binding InscribirCommand}" />
+                                            <Button Text="Eliminar" Style="{StaticResource BotonSecundario}"
+                                                    Padding="18,0" Margin="0,0,8,8"
+                                                    Command="{Binding EliminarCommand}" />
+                                        </FlexLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- ================= FORMULARIO DE COMPETICIÓN ================= -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding EnFormulario}">
+
+                    <Label Text="{Binding TituloFormulario}" FontSize="22" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+
+                    <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                        <VerticalStackLayout Spacing="14">
+                            <Label Text="Datos de la competición" Style="{StaticResource TituloGrupo}" />
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Fecha de la competición" Style="{StaticResource EtiquetaCampo}" />
+                                <DatePicker Date="{Binding Fecha}"
+                                            MinimumDate="{Binding FechaMinima}"
+                                            MaximumDate="{Binding FechaMaxima}"
+                                            Format="dd/MM/yyyy" FontSize="17"
+                                            TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Tipo" Style="{StaticResource EtiquetaCampo}" />
+                                <Picker ItemsSource="{Binding Tipos}" SelectedIndex="{Binding IndiceTipo}"
+                                        Style="{StaticResource Selector}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Modalidad" Style="{StaticResource EtiquetaCampo}" />
+                                <Picker ItemsSource="{Binding NombresModalidades}" SelectedIndex="{Binding IndiceModalidad}"
+                                        Style="{StaticResource Selector}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Árbitro responsable" Style="{StaticResource EtiquetaCampo}" />
+                                <Picker ItemsSource="{Binding NombresArbitros}" SelectedIndex="{Binding IndiceArbitro}"
+                                        Style="{StaticResource Selector}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Observaciones (opcional)" Style="{StaticResource EtiquetaCampo}" />
+                                <Editor Text="{Binding Observaciones}" Style="{StaticResource CampoLargo}" MaxLength="500" />
+                            </VerticalStackLayout>
+
+                            <Label Text="La competición se crea abierta a inscripciones. El estado se cambia después desde el listado."
+                                   FontSize="13"
+                                   TextColor="{AppThemeBinding Light={StaticResource FedEtiquetaClaro}, Dark={StaticResource FedEtiquetaOscuro}}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Text="{Binding MensajeError}"
+                           IsVisible="{Binding MensajeError, Converter={StaticResource StringToBoolConverter}}"
+                           TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+
+                    <HorizontalStackLayout Spacing="12">
+                        <Button Text="{Binding TextoGuardar}" Style="{StaticResource BotonPrincipal}"
+                                Padding="28,0" Command="{Binding GuardarCommand}"
+                                IsEnabled="{Binding Ocupado, Converter={StaticResource InvertedBoolConverter}}" />
+                        <Button Text="Cancelar" Style="{StaticResource BotonSecundario}"
+                                Padding="24,0" Command="{Binding CancelarCommand}" />
+                    </HorizontalStackLayout>
+
+                    <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
+                                       Color="{StaticResource FedDiana}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- ================= FORMULARIO DE INSCRIPCIÓN ================= -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding EnInscripcion}">
+
+                    <Label Text="Inscribir deportista" FontSize="22" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+
+                    <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                        <VerticalStackLayout Spacing="14">
+                            <Label Text="{Binding TituloInscripcion}" Style="{StaticResource TituloGrupo}" />
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Filtrar deportistas" Style="{StaticResource EtiquetaCampo}" />
+                                <Entry Text="{Binding FiltroCandidatos}" Style="{StaticResource CampoTexto}"
+                                       Placeholder="Nombre o apellidos" ClearButtonVisibility="WhileEditing" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Deportista" Style="{StaticResource EtiquetaCampo}" />
+                                <Picker ItemsSource="{Binding OpcionesCandidatos}" SelectedIndex="{Binding IndiceCandidato}"
+                                        Style="{StaticResource Selector}" />
+                            </VerticalStackLayout>
+
+                            <Label Text="{Binding AvisoCandidatos}"
+                                   IsVisible="{Binding AvisoCandidatos, Converter={StaticResource StringToBoolConverter}}"
+                                   Style="{StaticResource EtiquetaCampo}" />
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Tanda" Style="{StaticResource EtiquetaCampo}" />
+                                    <Entry Text="{Binding TandaTexto}" Style="{StaticResource CampoNumerico}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="Puesto (1 a 40)" Style="{StaticResource EtiquetaCampo}" />
+                                    <Entry Text="{Binding PuestoTexto}" Style="{StaticResource CampoNumerico}" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Label Text="El deportista queda admitido directamente. La puntuación se registra después en «Gestionar competición»."
+                                   FontSize="13"
+                                   TextColor="{AppThemeBinding Light={StaticResource FedEtiquetaClaro}, Dark={StaticResource FedEtiquetaOscuro}}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Text="{Binding MensajeError}"
+                           IsVisible="{Binding MensajeError, Converter={StaticResource StringToBoolConverter}}"
+                           TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+
+                    <HorizontalStackLayout Spacing="12">
+                        <Button Text="Inscribir" Style="{StaticResource BotonPrincipal}"
+                                Padding="28,0" Command="{Binding GuardarInscripcionCommand}"
+                                IsEnabled="{Binding Ocupado, Converter={StaticResource InvertedBoolConverter}}" />
+                        <Button Text="Cancelar" Style="{StaticResource BotonSecundario}"
+                                Padding="24,0" Command="{Binding CancelarCommand}" />
+                    </HorizontalStackLayout>
+
+                    <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
+                                       Color="{StaticResource FedDiana}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

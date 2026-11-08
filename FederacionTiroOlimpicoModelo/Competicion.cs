@@ -19,7 +19,7 @@
             set
             {
                 fechaCompeticion = fechaLimite = value;
-                fechaLimite = fechaLimite.AddDays(7);
+                fechaLimite = fechaLimite.AddDays(-7);
             }
         }
 

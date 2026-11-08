@@ -25,17 +25,27 @@ public class SolicitudAltaService : ISolicitudAltaService
         var deportistaId = await ObtenerDeportistaIdAsync(integranteId);
         if (deportistaId is null) return null;
 
+        // Competiciones donde ya tiene alguna tirada (solicitada o con puntuaci√≥n)
         var yaInscritas = _context.Set<Tirada>()
             .Where(t => t.DeportistaId == deportistaId)
             .Select(t => t.CompeticionId);
 
-        return await _context.Set<Competicion>()
+        // Competiciones que arbitra este integrante: no puede participar en ellas
+        var arbitradas = _context.Set<Competicion>()
+            .Where(c => c.Arbitro != null && c.Arbitro.IntegranteId == integranteId)
+            .Select(c => c.Id);
+
+        var abiertas = await _context.Set<Competicion>()
             .AsNoTracking()
             .Include(c => c.Modalidad)
             .Where(c => c.Estado == Competicion.EstadoCompeticiones.Abierta
-                        && !yaInscritas.Contains(c.Id))
+                        && !yaInscritas.Contains(c.Id)
+                        && !arbitradas.Contains(c.Id))
             .OrderBy(c => c.FechaCompeticion)
             .ToListAsync();
+
+        // FechaLimite es una propiedad calculada del modelo: se comprueba en memoria
+        return abiertas.Where(c => DateTime.Today <= c.FechaLimite.Date).ToList();
     }
 
     public async Task<ResultadoSolicitud> SolicitarAsync(Guid integranteId, Guid competicionId)
@@ -48,21 +58,28 @@ public class SolicitudAltaService : ISolicitudAltaService
 
         var competicion = await _context.Set<Competicion>()
             .AsNoTracking()
+            .Include(c => c.Arbitro)
             .FirstOrDefaultAsync(c => c.Id == competicionId);
 
         if (competicion is null)
-            return new(false, "La competiciÛn ya no existe.");
+            return new(false, "La competici√≥n ya no existe.");
 
         if (competicion.Estado != Competicion.EstadoCompeticiones.Abierta)
-            return new(false, "La competiciÛn ya no est· abierta.");
+            return new(false, "La competici√≥n ya no est√° abierta.");
+
+        if (DateTime.Today > competicion.FechaLimite.Date)
+            return new(false, $"El plazo de inscripci√≥n termin√≥ el {competicion.FechaLimite:dd/MM/yyyy}.");
+
+        if (competicion.Arbitro?.IntegranteId == integranteId)
+            return new(false, "Eres el √°rbitro de esta competici√≥n, as√≠ que no puedes participar en ella.");
 
         var yaExiste = await _context.Set<Tirada>()
             .AnyAsync(t => t.DeportistaId == deportistaId && t.CompeticionId == competicionId);
 
         if (yaExiste)
-            return new(false, "Ya tienes una solicitud o una tirada en esta competiciÛn.");
+            return new(false, "Ya tienes una solicitud o una tirada en esta competici√≥n.");
 
-        // Admitido = false: es una solicitud. Un coordinador la admitir‡ y le asignar‡ tanda y puesto.
+        // Admitido = false: es una solicitud. Un coordinador la admitir√° y le asignar√° tanda y puesto.
         // Tanda/Puesto/Puntuacion quedan a 0 mientras tanto (son int no anulables).
         _context.Set<Tirada>().Add(new Tirada
         {
@@ -75,6 +92,6 @@ public class SolicitudAltaService : ISolicitudAltaService
         });
 
         await _context.SaveChangesAsync();
-        return new(true, "Solicitud enviada. Un coordinador te asignar· tanda y puesto.");
+        return new(true, "Solicitud enviada. Un coordinador te asignar√° tanda y puesto.");
     }
 }

@@ -93,7 +93,7 @@ public partial class GestionModalidadesViewModel : ObservableObject
     // Se llama desde OnAppearing
     public async Task PrepararAsync()
     {
-        TienePermiso = _authState.EsCoordinador;   // Coordinador o Director
+        TienePermiso = _authState.EsDirector;
         EnFormulario = false;
         Aviso = AvisoError = string.Empty;
 
@@ -118,7 +118,7 @@ public partial class GestionModalidadesViewModel : ObservableObject
 
     private async Task CargarAsync()
     {
-        if (!_authState.EsCoordinador) return;
+        if (!_authState.EsDirector) return;
 
         try
         {
@@ -148,7 +148,7 @@ public partial class GestionModalidadesViewModel : ObservableObject
     [RelayCommand]
     private void Nueva()
     {
-        if (!_authState.EsCoordinador) return;
+        if (!_authState.EsDirector) return;
 
         Aviso = AvisoError = string.Empty;
         LimpiarFormulario();
@@ -173,7 +173,7 @@ public partial class GestionModalidadesViewModel : ObservableObject
 
     private async Task EditarAsync(ModalidadFila fila)
     {
-        if (!_authState.EsCoordinador) return;
+        if (!_authState.EsDirector) return;
 
         Aviso = AvisoError = string.Empty;
         try
@@ -214,9 +214,9 @@ public partial class GestionModalidadesViewModel : ObservableObject
         MensajeError = string.Empty;
 
         // Los botones del menú ya están limitados; esta es la segunda barrera
-        if (!_authState.EsCoordinador)
+        if (!_authState.EsDirector)
         {
-            MensajeError = "Solo los perfiles Coordinador y Director pueden gestionar modalidades.";
+            MensajeError = "Solo el perfil Director puede gestionar modalidades.";
             return;
         }
 
@@ -275,7 +275,7 @@ public partial class GestionModalidadesViewModel : ObservableObject
 
     private async Task EliminarAsync(ModalidadFila fila)
     {
-        if (!_authState.EsCoordinador || Ocupado) return;
+        if (!_authState.EsDirector || Ocupado) return;
 
         var confirmado = await Shell.Current.DisplayAlert(
             "Eliminar modalidad",

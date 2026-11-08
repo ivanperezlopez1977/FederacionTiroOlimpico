@@ -36,7 +36,7 @@
             <controls:CabeceraPagina Titulo="Modalidades" Etiqueta="Alta, modificación y baja" MostrarVolver="True" />
 
             <!-- Si el usuario no es Coordinador ni Director -->
-            <Label Text="Solo los perfiles Coordinador y Director pueden gestionar modalidades."
+            <Label Text="Solo el perfil Director puede gestionar modalidades."
                    IsVisible="{Binding TienePermiso, Converter={StaticResource InvertedBoolConverter}}"
                    Style="{StaticResource EtiquetaCampo}" FontSize="16" />
 
