@@ -9,7 +9,7 @@ public class GestionModalidadesService : IGestionModalidadesService
     private readonly FederacionTiroOlimpicoContexto _context;
 
     // El DbContext no admite dos operaciones a la vez: se ejecutan de una en una.
-    private readonly SemaphoreSlim _candado = new(1, 1);
+    private readonly SemaphoreSlim _bloqueo = new(1, 1);
 
     public GestionModalidadesService(FederacionTiroOlimpicoContexto context)
     {
@@ -18,7 +18,7 @@ public class GestionModalidadesService : IGestionModalidadesService
 
     public async Task<IReadOnlyList<ModalidadResumen>> BuscarAsync(string texto)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -51,13 +51,13 @@ public class GestionModalidadesService : IGestionModalidadesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<DatosModalidad?> ObtenerAsync(Guid id)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -70,13 +70,13 @@ public class GestionModalidadesService : IGestionModalidadesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoModalidad> CrearAsync(DatosModalidad datos)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -110,13 +110,13 @@ public class GestionModalidadesService : IGestionModalidadesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoModalidad> ActualizarAsync(Guid id, DatosModalidad datos)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -151,13 +151,13 @@ public class GestionModalidadesService : IGestionModalidadesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoModalidad> EliminarAsync(Guid id)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -186,7 +186,7 @@ public class GestionModalidadesService : IGestionModalidadesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 

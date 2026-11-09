@@ -11,7 +11,7 @@ public class GestionCompeticionesService : IGestionCompeticionesService
     private readonly FederacionTiroOlimpicoContexto _context;
 
     // El DbContext no admite dos operaciones a la vez: se ejecutan de una en una.
-    private readonly SemaphoreSlim _candado = new(1, 1);
+    private readonly SemaphoreSlim _bloqueo = new(1, 1);
 
     public GestionCompeticionesService(FederacionTiroOlimpicoContexto context)
     {
@@ -20,7 +20,7 @@ public class GestionCompeticionesService : IGestionCompeticionesService
 
     public async Task<IReadOnlyList<CompeticionGestionResumen>> ListarAsync()
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -54,13 +54,13 @@ public class GestionCompeticionesService : IGestionCompeticionesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<OpcionesCompeticion> ObtenerOpcionesAsync()
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -82,13 +82,13 @@ public class GestionCompeticionesService : IGestionCompeticionesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<DatosCompeticion?> ObtenerAsync(Guid id)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -104,13 +104,13 @@ public class GestionCompeticionesService : IGestionCompeticionesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoCompeticion> CrearAsync(DatosCompeticion datos)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -155,13 +155,13 @@ public class GestionCompeticionesService : IGestionCompeticionesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoCompeticion> ActualizarAsync(Guid id, DatosCompeticion datos)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -225,13 +225,13 @@ public class GestionCompeticionesService : IGestionCompeticionesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoCompeticion> CambiarEstadoAsync(Guid id, Competicion.EstadoCompeticiones nuevoEstado)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -272,13 +272,13 @@ public class GestionCompeticionesService : IGestionCompeticionesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoCompeticion> EliminarAsync(Guid id)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -307,13 +307,13 @@ public class GestionCompeticionesService : IGestionCompeticionesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<IReadOnlyList<CandidatoInscripcion>> ObtenerCandidatosAsync(Guid competicionId)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -339,13 +339,13 @@ public class GestionCompeticionesService : IGestionCompeticionesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoCompeticion> InscribirAsync(Guid competicionId, Guid deportistaId, int tanda, int puesto)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -421,7 +421,7 @@ public class GestionCompeticionesService : IGestionCompeticionesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 

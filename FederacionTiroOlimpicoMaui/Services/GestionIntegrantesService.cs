@@ -10,7 +10,7 @@ public class GestionIntegrantesService : IGestionIntegrantesService
 
     // El DbContext no admite dos operaciones a la vez (p. ej. una búsqueda mientras se escribe
     // y otra que aún no ha terminado): se ejecutan de una en una.
-    private readonly SemaphoreSlim _candado = new(1, 1);
+    private readonly SemaphoreSlim _bloqueo = new(1, 1);
 
     public GestionIntegrantesService(FederacionTiroOlimpicoContexto context)
     {
@@ -19,7 +19,7 @@ public class GestionIntegrantesService : IGestionIntegrantesService
 
     public async Task<IReadOnlyList<IntegranteResumen>> BuscarAsync(string texto, bool incluirBajas)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -55,13 +55,13 @@ public class GestionIntegrantesService : IGestionIntegrantesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<DatosIntegrante?> ObtenerAsync(Guid id)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -80,13 +80,13 @@ public class GestionIntegrantesService : IGestionIntegrantesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoIntegrante> CrearAsync(DatosIntegrante datos, string password)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -136,13 +136,13 @@ public class GestionIntegrantesService : IGestionIntegrantesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoIntegrante> ActualizarAsync(Guid id, DatosIntegrante datos, string? nuevaPassword, Guid idActual)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -197,13 +197,13 @@ public class GestionIntegrantesService : IGestionIntegrantesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoIntegrante> DarDeBajaAsync(Guid id, Guid idActual)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -258,13 +258,13 @@ public class GestionIntegrantesService : IGestionIntegrantesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoIntegrante> ReactivarAsync(Guid id)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -282,7 +282,7 @@ public class GestionIntegrantesService : IGestionIntegrantesService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 }

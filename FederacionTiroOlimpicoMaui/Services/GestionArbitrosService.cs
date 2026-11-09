@@ -9,7 +9,7 @@ public class GestionArbitrosService : IGestionArbitrosService
     private readonly FederacionTiroOlimpicoContexto _context;
 
     // El DbContext no admite dos operaciones a la vez: se ejecutan de una en una.
-    private readonly SemaphoreSlim _candado = new(1, 1);
+    private readonly SemaphoreSlim _bloqueo = new(1, 1);
 
     public GestionArbitrosService(FederacionTiroOlimpicoContexto context)
     {
@@ -18,7 +18,7 @@ public class GestionArbitrosService : IGestionArbitrosService
 
     public async Task<IReadOnlyList<ArbitroResumen>> BuscarAsync(string texto)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -66,13 +66,13 @@ public class GestionArbitrosService : IGestionArbitrosService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<DatosArbitro?> ObtenerAsync(Guid arbitroId)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -84,13 +84,13 @@ public class GestionArbitrosService : IGestionArbitrosService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<IReadOnlyList<CandidatoArbitro>> ObtenerCandidatosAsync()
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -106,13 +106,13 @@ public class GestionArbitrosService : IGestionArbitrosService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoArbitro> CrearAsync(Guid integranteId, DatosArbitro datos)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -149,13 +149,13 @@ public class GestionArbitrosService : IGestionArbitrosService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoArbitro> ActualizarAsync(Guid arbitroId, DatosArbitro datos)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -185,13 +185,13 @@ public class GestionArbitrosService : IGestionArbitrosService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 
     public async Task<ResultadoArbitro> EliminarAsync(Guid arbitroId)
     {
-        await _candado.WaitAsync();
+        await _bloqueo.WaitAsync();
         try
         {
             _context.ChangeTracker.Clear();
@@ -228,7 +228,7 @@ public class GestionArbitrosService : IGestionArbitrosService
         }
         finally
         {
-            _candado.Release();
+            _bloqueo.Release();
         }
     }
 }
