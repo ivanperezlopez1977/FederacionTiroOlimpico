@@ -30,6 +30,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MemoriaProyecto", "MemoriaProyecto", "{26B3D9D6-2519-4708-8279-F0D353896CED}"
 	ProjectSection(SolutionItems) = preProject
 		Memoria_Proyecto.docx = Memoria_Proyecto.docx
+		Presentacion.odp = Presentacion.odp
 	EndProjectSection
 EndProject
 Global
