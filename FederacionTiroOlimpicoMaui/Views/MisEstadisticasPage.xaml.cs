@@ -2,11 +2,11 @@ using FederacionTiroOlimpicoMaui.ViewModels;
 
 namespace FederacionTiroOlimpicoMaui.Views;
 
-public partial class SolicitarAltaPage : ContentPage
+public partial class MisEstadisticasPage : ContentPage
 {
-    private readonly SolicitarAltaViewModel _viewModel;
+    private readonly MisEstadisticasViewModel _viewModel;
 
-    public SolicitarAltaPage(SolicitarAltaViewModel viewModel)
+    public MisEstadisticasPage(MisEstadisticasViewModel viewModel)
     {
         InitializeComponent();
         BindingContext = _viewModel = viewModel;

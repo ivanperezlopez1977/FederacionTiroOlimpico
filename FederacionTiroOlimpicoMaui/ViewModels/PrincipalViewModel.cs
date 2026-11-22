@@ -29,7 +29,8 @@ public static class EstiloNivel
         _ => "Dirección",
     };
 
-    public static bool ExpandidoPorDefecto(NivelAcceso nivel) => nivel == NivelAcceso.Todos;
+    // Todos los paneles empiezan cerrados; luego se recuerda lo que haga el usuario
+    public static bool ExpandidoPorDefecto(NivelAcceso nivel) => false;
 
     public static string Descripcion(NivelAcceso nivel) => nivel switch
     {
@@ -99,9 +100,12 @@ public partial class GrupoMenu : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Flecha))]
+    [NotifyPropertyChangedFor(nameof(DescripcionAccesible))]
     private bool expandido;
 
     public string Flecha => Expandido ? "▾" : "▸";
+
+    public string DescripcionAccesible => $"{Titulo}: opciones {(Expandido ? "desplegadas" : "plegadas")}";
 
     public GrupoMenu(NivelAcceso nivel, string titulo, string descripcion, Color color,
                      IReadOnlyList<FilaBotones> filas, bool expandido, Action<GrupoMenu> alAlternar)
@@ -137,14 +141,15 @@ public partial class PrincipalViewModel : ObservableObject
     [
         new() { Titulo = "Información personal", Descripcion = "Tus datos de contacto y tu perfil", Ruta = "//informacion-personal", PerfilesPermitidos = Todos },
         new() { Titulo = "Mis competiciones", Descripcion = "Tus competiciones y tiradas", Ruta = "//competiciones-tiradas", PerfilesPermitidos = Todos },
-        new() { Titulo = "Solicitar alta competición", Descripcion = "Apúntate a una competición abierta", Ruta = "//solicitar-alta", PerfilesPermitidos = Todos },
         new() { Titulo = "Cambiar contraseña", Descripcion = "Cambia tu contraseña de acceso", Ruta = "//cambiar-password", PerfilesPermitidos = Todos },
-        new() { Titulo = "Competiciones", Descripcion = "Calendario, estado y árbitro responsable", Ruta = "//competiciones", PerfilesPermitidos = Todos },
+        new() { Titulo = "Competiciones", Descripcion = "Consulta el calendario y solicita el alta", Ruta = "//competiciones", PerfilesPermitidos = Todos },
+        new() { Titulo = "Mis estadísticas", Descripcion = "Tu media, tu mejor tirada y tu evolución", Ruta = "//mis-estadisticas", PerfilesPermitidos = Todos },
         new() { Titulo = "Modalidades", Descripcion = "Crear, modificar y eliminar modalidades de tiro", Ruta = "//gestion-modalidades", PerfilesPermitidos = SoloDirector },
         new() { Titulo = "Administrar competiciones", Descripcion = "Crear, modificar, cambiar el estado e inscribir deportistas", Ruta = "//gestion-competiciones", PerfilesPermitidos = CoordinadorYDirector },
         new() { Titulo = "Gestionar competición", Descripcion = "Árbitro, solicitudes de alta, tandas, puestos y puntuaciones", Ruta = "//gestion-tiradas", PerfilesPermitidos = CoordinadorYDirector },
         new() { Titulo = "Árbitros", Descripcion = "Nombrar árbitros, modificar sus licencias y darlos de baja", Ruta = "//gestion-arbitros", PerfilesPermitidos = CoordinadorYDirector },
         new() { Titulo = "Integrantes", Descripcion = "Buscar, dar de alta, modificar y dar de baja integrantes", Ruta = "//gestion-integrantes", PerfilesPermitidos = SoloDirector },
+        new() { Titulo = "Estadísticas", Descripcion = "Resumen gráfico de los deportistas de la federación", Ruta = "//estadisticas", PerfilesPermitidos = SoloDirector },
     ];
 
     [ObservableProperty]

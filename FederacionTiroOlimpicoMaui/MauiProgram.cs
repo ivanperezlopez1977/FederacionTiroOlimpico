@@ -60,6 +60,8 @@ public static class MauiProgram
         builder.Services.AddTransient<IGestionArbitrosService, GestionArbitrosService>();
         builder.Services.AddTransient<IGestionModalidadesService, GestionModalidadesService>();
         builder.Services.AddTransient<IGestionCompeticionesService, GestionCompeticionesService>();
+        builder.Services.AddTransient<IEstadisticasService, EstadisticasService>();
+        builder.Services.AddTransient<IEstadisticasPersonalesService, EstadisticasPersonalesService>();
 
         // --- ViewModels ---
         builder.Services.AddTransient<LoginViewModel>();
@@ -67,13 +69,14 @@ public static class MauiProgram
         builder.Services.AddTransient<InformacionPersonalViewModel>();
         builder.Services.AddTransient<MisCompeticionesViewModel>();
         builder.Services.AddTransient<CambiarPasswordViewModel>();
-        builder.Services.AddTransient<SolicitarAltaViewModel>();
         builder.Services.AddTransient<GestionTiradasViewModel>();
         builder.Services.AddTransient<CompeticionesViewModel>();
         builder.Services.AddTransient<GestionIntegrantesViewModel>();
         builder.Services.AddTransient<GestionArbitrosViewModel>();
         builder.Services.AddTransient<GestionModalidadesViewModel>();
         builder.Services.AddTransient<GestionCompeticionesViewModel>();
+        builder.Services.AddTransient<EstadisticasViewModel>();
+        builder.Services.AddTransient<MisEstadisticasViewModel>();
 
         // --- Views ---
         builder.Services.AddTransient<LoginPage>();
@@ -81,13 +84,14 @@ public static class MauiProgram
         builder.Services.AddTransient<InformacionPersonalPage>();
         builder.Services.AddTransient<MisCompeticionesPage>();
         builder.Services.AddTransient<CambiarPasswordPage>();
-        builder.Services.AddTransient<SolicitarAltaPage>();
         builder.Services.AddTransient<GestionTiradasPage>();
         builder.Services.AddTransient<CompeticionesPage>();
         builder.Services.AddTransient<GestionIntegrantesPage>();
         builder.Services.AddTransient<GestionArbitrosPage>();
         builder.Services.AddTransient<GestionModalidadesPage>();
         builder.Services.AddTransient<GestionCompeticionesPage>();
+        builder.Services.AddTransient<EstadisticasPage>();
+        builder.Services.AddTransient<MisEstadisticasPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

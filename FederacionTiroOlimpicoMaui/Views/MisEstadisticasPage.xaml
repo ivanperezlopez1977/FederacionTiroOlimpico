@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FederacionTiroOlimpicoMaui.ViewModels"
+             xmlns:controls="clr-namespace:FederacionTiroOlimpicoMaui.Controls"
+             x:Class="FederacionTiroOlimpicoMaui.Views.MisEstadisticasPage"
+             x:DataType="vm:MisEstadisticasViewModel"
+             Title="Mis estadísticas"
+             Style="{StaticResource PaginaFederacion}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="640">
+
+            <controls:CabeceraPagina Titulo="Mis estadísticas" Etiqueta="Tus tiradas" MostrarVolver="True" />
+
+            <!-- Resumen -->
+            <Border Style="{StaticResource FichaFederacion}" Padding="20,14" IsVisible="{Binding HayDatos}">
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="4">
+                    <Label Grid.Row="0" Text="{Binding Competiciones}" FontSize="24" FontAttributes="Bold" VerticalOptions="Center" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                    <Label Grid.Row="0" Grid.Column="1" Text="Competiciones con inscripción admitida" Style="{StaticResource EtiquetaCampo}" FontSize="16" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                    <Label Grid.Row="1" Text="{Binding TiradasPuntuadas}" FontSize="24" FontAttributes="Bold" VerticalOptions="Center" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="Tiradas puntuadas" Style="{StaticResource EtiquetaCampo}" FontSize="16" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                    <Label Grid.Row="2" Text="{Binding PendientesDePuntuar}" FontSize="24" FontAttributes="Bold" VerticalOptions="Center" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="Tiradas sin puntuar" Style="{StaticResource EtiquetaCampo}" FontSize="16" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                </Grid>
+            </Border>
+
+            <!-- Cargando / sin datos / error -->
+            <VerticalStackLayout Spacing="12" IsVisible="{Binding MostrarMensaje}">
+                <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
+                                   Color="{StaticResource FedDiana}" HorizontalOptions="Start" />
+                <Label Text="{Binding Mensaje}" Style="{StaticResource EtiquetaCampo}" FontSize="16" />
+            </VerticalStackLayout>
+
+            <!-- Una ficha por modalidad: cada una puntúa en su propia escala -->
+            <VerticalStackLayout Spacing="16" BindableLayout.ItemsSource="{Binding Modalidades}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PanelModalidad">
+                        <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                            <VerticalStackLayout Spacing="12">
+                                <Label Text="{Binding Titulo}" FontSize="19" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+
+                                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="4">
+                                    <Label Grid.Row="0" Text="{Binding Media}" FontSize="22" FontAttributes="Bold" VerticalOptions="Center" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                    <Label Grid.Row="0" Grid.Column="1" Text="Media" Style="{StaticResource EtiquetaCampo}" FontSize="16" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                    <Label Grid.Row="1" Text="{Binding Mejor}" FontSize="22" FontAttributes="Bold" VerticalOptions="Center" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                    <Label Grid.Row="1" Grid.Column="1" Text="Mejor tirada" Style="{StaticResource EtiquetaCampo}" FontSize="16" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                    <Label Grid.Row="2" Text="{Binding Tiradas}" FontSize="22" FontAttributes="Bold" VerticalOptions="Center" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                    <Label Grid.Row="2" Grid.Column="1" Text="Tiradas" Style="{StaticResource EtiquetaCampo}" FontSize="16" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                </Grid>
+
+                                <Label Text="{Binding Comparacion}" Style="{StaticResource EtiquetaCampo}" />
+
+                                <BoxView Style="{StaticResource Separador}" />
+
+                                <Label Text="Evolución" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                <controls:GraficoLinea Puntos="{Binding Puntos}"
+                                                       Referencia="{Binding Referencia}"
+                                                       TextoReferencia="{Binding TextoReferencia}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

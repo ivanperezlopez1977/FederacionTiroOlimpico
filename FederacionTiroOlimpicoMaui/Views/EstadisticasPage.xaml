@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FederacionTiroOlimpicoMaui.ViewModels"
+             xmlns:controls="clr-namespace:FederacionTiroOlimpicoMaui.Controls"
+             x:Class="FederacionTiroOlimpicoMaui.Views.EstadisticasPage"
+             x:DataType="vm:EstadisticasViewModel"
+             Title="Estadísticas"
+             Style="{StaticResource PaginaFederacion}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="640">
+
+            <controls:CabeceraPagina Titulo="Estadísticas" Etiqueta="Deportistas" MostrarVolver="True" />
+
+            <!-- Cargando / sin deportistas / error -->
+            <VerticalStackLayout Spacing="12" IsVisible="{Binding MostrarMensaje}">
+                <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
+                                   Color="{StaticResource FedDiana}" HorizontalOptions="Start" />
+                <Label Text="{Binding Mensaje}" Style="{StaticResource EtiquetaCampo}" FontSize="16" />
+            </VerticalStackLayout>
+
+            <!-- Cifras generales -->
+            <Border Style="{StaticResource FichaFederacion}" Padding="20,14" IsVisible="{Binding HayDatos}">
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="6">
+                    <Label Grid.Row="0" Text="{Binding Deportistas}" FontSize="26" FontAttributes="Bold"
+                           HorizontalTextAlignment="End" VerticalOptions="Center" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                    <Label Grid.Row="0" Grid.Column="1" Text="Deportistas en activo" Style="{StaticResource EtiquetaCampo}"
+                           FontSize="16" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="{Binding ConInscripcion}" FontSize="26" FontAttributes="Bold"
+                           HorizontalTextAlignment="End" VerticalOptions="Center" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="Con alguna inscripción admitida" Style="{StaticResource EtiquetaCampo}"
+                           FontSize="16" VerticalOptions="Center" />
+                    <Label Grid.Row="2" Text="{Binding Inscripciones}" FontSize="26" FontAttributes="Bold"
+                           HorizontalTextAlignment="End" VerticalOptions="Center" TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="Inscripciones admitidas" Style="{StaticResource EtiquetaCampo}"
+                           FontSize="16" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Un canvas por gráfico -->
+            <VerticalStackLayout Spacing="16" BindableLayout.ItemsSource="{Binding Paneles}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PanelGrafico">
+                        <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
+                            <VerticalStackLayout Spacing="10">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Titulo}" FontSize="19" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                    <Label Text="{Binding Subtitulo}" Style="{StaticResource EtiquetaCampo}" />
+                                </VerticalStackLayout>
+
+                                <controls:GraficoBarras Barras="{Binding Barras}" IsVisible="{Binding ConDatos}" />
+                                <Label Text="Todavía no hay inscripciones admitidas."
+                                       IsVisible="{Binding SinDatos}" Style="{StaticResource EtiquetaCampo}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

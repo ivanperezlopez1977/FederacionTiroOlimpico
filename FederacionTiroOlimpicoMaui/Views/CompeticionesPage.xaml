@@ -13,6 +13,17 @@
 
             <controls:CabeceraPagina Titulo="Competiciones" Etiqueta="{Binding Resumen}" MostrarVolver="True" />
 
+            <Label Text="{Binding Aviso}"
+                   IsVisible="{Binding Aviso, Converter={StaticResource StringToBoolConverter}}"
+                   Style="{StaticResource EtiquetaCampo}" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding MostrarFiltro}">
+                <Label Text="Solo en las que puedo solicitar el alta" Style="{StaticResource EtiquetaCampo}"
+                       FontSize="16" VerticalOptions="Center" />
+                <Switch Grid.Column="1" IsToggled="{Binding SoloDisponibles}"
+                        SemanticProperties.Description="Solo en las que puedo solicitar el alta" />
+            </Grid>
+
             <!-- Cargando / sin competiciones / error -->
             <VerticalStackLayout Spacing="12" IsVisible="{Binding MostrarMensaje}">
                 <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}"
@@ -47,10 +58,26 @@
 
                                 <Label Text="{Binding Arbitro}" Style="{StaticResource ValorCampo}" FontSize="16" />
                                 <Label Text="{Binding Participantes}" Style="{StaticResource EtiquetaCampo}" />
+                                <Label Text="{Binding Plazo}"
+                                       IsVisible="{Binding Plazo, Converter={StaticResource StringToBoolConverter}}"
+                                       Style="{StaticResource EtiquetaCampo}" />
 
                                 <Label Text="{Binding Observaciones}"
                                        IsVisible="{Binding Observaciones, Converter={StaticResource StringToBoolConverter}}"
                                        Style="{StaticResource ValorCampo}" FontSize="15" />
+                                <Label Text="{Binding Situacion}"
+                                       IsVisible="{Binding Situacion, Converter={StaticResource StringToBoolConverter}}"
+                                       Style="{StaticResource ValorCampo}" FontSize="15" FontAttributes="Bold" />
+                                <Label Text="{Binding MensajeError}"
+                                       IsVisible="{Binding MensajeError, Converter={StaticResource StringToBoolConverter}}"
+                                       TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+                                <Button Text="Solicitar alta"
+                                        IsVisible="{Binding PuedeSolicitar}"
+                                        Style="{StaticResource BotonPrincipal}"
+                                        HorizontalOptions="Start"
+                                        Padding="24,0"
+                                        Command="{Binding Solicitar}"
+                                        CommandParameter="{Binding .}" />
                             </VerticalStackLayout>
                         </Border>
                     </DataTemplate>

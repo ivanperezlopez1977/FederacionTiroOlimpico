@@ -30,12 +30,7 @@
 
                                 <!-- Cabecera: al pulsarla se despliega o se pliega el panel -->
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="20,16"
-                                      BackgroundColor="Transparent"
-                                      SemanticProperties.Description="{Binding Titulo}"
-                                      SemanticProperties.Hint="Pulsa para desplegar o plegar las opciones">
-                                    <Grid.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding AlternarCommand}" />
-                                    </Grid.GestureRecognizers>
+                                      BackgroundColor="Transparent">
 
                                     <BoxView WidthRequest="14" HeightRequest="14" CornerRadius="4"
                                              Color="{Binding Color}" VerticalOptions="Center" />
@@ -48,6 +43,13 @@
 
                                     <Label Grid.Column="2" Text="{Binding Flecha}" FontSize="22" VerticalOptions="Center"
                                            TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+
+                                    <!-- Botón transparente sobre toda la cabecera: así también se abre con el teclado y el lector de pantalla -->
+                                    <Button Grid.ColumnSpan="3" Margin="-20,-16"
+                                            BackgroundColor="Transparent" BorderWidth="0" Text=""
+                                            Command="{Binding AlternarCommand}"
+                                            SemanticProperties.Description="{Binding DescripcionAccesible}"
+                                            SemanticProperties.Hint="Despliega o pliega las opciones" />
                                 </Grid>
 
                                 <!-- Botones del panel, de dos en dos -->

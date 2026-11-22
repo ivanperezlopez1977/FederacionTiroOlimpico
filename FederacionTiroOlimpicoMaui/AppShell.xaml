@@ -20,14 +20,17 @@
     <ShellContent Route="cambiar-password"
               ContentTemplate="{DataTemplate views:CambiarPasswordPage}" />
     
-    <ShellContent Route="solicitar-alta"
-              ContentTemplate="{DataTemplate views:SolicitarAltaPage}" />
-
     <ShellContent Route="gestion-tiradas"
               ContentTemplate="{DataTemplate views:GestionTiradasPage}" />
 
     <ShellContent Route="competiciones"
-                 ContentTemplate="{DataTemplate views:CompeticionesPage}" />
+              ContentTemplate="{DataTemplate views:CompeticionesPage}" />
+
+    <ShellContent Route="estadisticas"
+              ContentTemplate="{DataTemplate views:EstadisticasPage}" />
+
+    <ShellContent Route="mis-estadisticas"
+              ContentTemplate="{DataTemplate views:MisEstadisticasPage}" />
     
     <ShellContent Route="gestion-integrantes"
                  ContentTemplate="{DataTemplate views:GestionIntegrantesPage}" />
