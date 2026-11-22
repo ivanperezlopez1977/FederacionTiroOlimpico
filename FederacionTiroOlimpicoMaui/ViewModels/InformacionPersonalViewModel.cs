@@ -33,19 +33,27 @@ namespace FederacionTiroOlimpicoMaui.ViewModels
         private string categoria = string.Empty;
 
 
+        private readonly AuthState _authState;
+
         public InformacionPersonalViewModel(AuthState authState)
         {
-            perfilTexto = $"Perfil: {authState.IntegranteActual?.PerfilUsuario}";
-            nombre = authState.IntegranteActual?.Nombre ?? string.Empty;
-            apellidos = authState.IntegranteActual?.Apellidos ?? string.Empty;
-            email = authState.IntegranteActual?.Email ?? string.Empty;
-            telefono = authState.IntegranteActual?.Telefono ?? string.Empty;
-            direccion = authState.IntegranteActual?.Direccion ?? string.Empty;
-            fechaNacimiento = authState.IntegranteActual?.FechaNacimiento.ToString("dd-MM-yyyy") ?? string.Empty;
-            fechaAlta = authState.IntegranteActual?.FechaAlta.ToString("dd-MM-yyyy") ?? string.Empty;
-            categoria = authState.IntegranteActual is not null && authState.IntegranteActual.Deportista is not null
-                ? $"{authState.IntegranteActual.Deportista.Categoria}"
-                : "N/A";
+            _authState = authState;
+        }
+
+        // Se llama desde OnAppearing: Shell reutiliza la página entre sesiones
+        public void Cargar()
+        {
+            var integrante = _authState.IntegranteActual;
+
+            PerfilTexto = $"Perfil: {integrante?.PerfilUsuario}";
+            Nombre = integrante?.Nombre ?? string.Empty;
+            Apellidos = integrante?.Apellidos ?? string.Empty;
+            Email = integrante?.Email ?? string.Empty;
+            Telefono = integrante?.Telefono ?? string.Empty;
+            Direccion = integrante?.Direccion ?? string.Empty;
+            FechaNacimiento = integrante?.FechaNacimiento.ToString("dd-MM-yyyy") ?? string.Empty;
+            FechaAlta = integrante?.FechaAlta.ToString("dd-MM-yyyy") ?? string.Empty;
+            Categoria = integrante?.Deportista?.Categoria.ToString() ?? "N/A";
         }
     }
 }

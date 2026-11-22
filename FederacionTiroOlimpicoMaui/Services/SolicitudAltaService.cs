@@ -48,7 +48,10 @@ public class SolicitudAltaService : ISolicitudAltaService
         return abiertas.Where(c => DateTime.Today <= c.FechaLimite.Date).ToList();
     }
 
-    public async Task<ResultadoSolicitud> SolicitarAsync(Guid integranteId, Guid competicionId)
+    public Task<ResultadoSolicitud> SolicitarAsync(Guid integranteId, Guid competicionId)
+        => Transaccion.EjecutarAsync(_context, () => SolicitarInternoAsync(integranteId, competicionId));
+
+    private async Task<ResultadoSolicitud> SolicitarInternoAsync(Guid integranteId, Guid competicionId)
     {
         var deportistaId = await ObtenerDeportistaIdAsync(integranteId);
         if (deportistaId is null)

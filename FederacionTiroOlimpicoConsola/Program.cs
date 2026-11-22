@@ -7,7 +7,7 @@ using Newtonsoft.Json.Linq;
 
 ConsoleKeyInfo key;
 
-FederacionTiroOlimpicoContexto contexto = new FederacionTiroOlimpicoContexto();
+using FederacionTiroOlimpicoContexto contexto = new FederacionTiroOlimpicoContextoFactory().CreateDbContext(args);
 contexto.Database.Migrate(); // aplica migraciones pendientes, crea la BD si no existe
 DbSeeder.Seed(contexto);
 
@@ -48,7 +48,7 @@ void InsertarValores()
     {
         Random random = new Random();
 
-        JObject json = JObject.Parse(File.ReadAllText(".\\ValoresTablas\\DatosDePrueba.json"));
+        JObject json = JObject.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "ValoresTablas", "DatosDePrueba.json")));
 
         var integrantes = json["integrantes"].ToList();
 
@@ -58,8 +58,9 @@ void InsertarValores()
         {
             Integrante integrante = i.ToObject<Integrante>();
             integrante.FechaAlta = DateTime.Now;
+            integrante.EstablecerPassword(integrante.Password); // el JSON la trae sin hash
 
-            if (!contexto.IntegranteDB.Any(x => x.Nombre == integrante.Nombre && x.Apellidos == integrante.Apellidos))
+            if (!contexto.IntegranteDB.Any(x => x.Usuario == integrante.Usuario))
             {
                 _ = contexto.IntegranteDB.Add(integrante);
                 Console.WriteLine("Nuevo integrante añadido");
@@ -83,7 +84,9 @@ void InsertarValores()
         List<Guid> idIntegrantes = contexto.IntegranteDB.Select(x => x.Id).ToList();
 
         //Deportistas
-        foreach (var i in idIntegrantes)
+        var yaDeportistas = contexto.DeportistaDB.Select(x => x.IntegranteId).ToHashSet();
+
+        foreach (var i in idIntegrantes.Where(x => !yaDeportistas.Contains(x)))
         {
             Deportista deportista = new Deportista
             {
@@ -98,11 +101,11 @@ void InsertarValores()
         //Árbitros
         if (!contexto.ArbitroDB.Any())
         {
-            for (int i = 0; i < idIntegrantes.Count / 3; i++)
+            foreach (var idIntegrante in idIntegrantes.OrderBy(_ => random.Next()).Take(idIntegrantes.Count / 3))
             {
                 Arbitro arbitro = new Arbitro
                 {
-                    IntegranteId = idIntegrantes[random.Next(0, idIntegrantes.Count - 1)],
+                    IntegranteId = idIntegrante,
                     AltaArbitro = DateTime.Now,
                     LicenciaFederativaNacional = "N_Licencia" + random.Next(1000, 9999).ToString(),
                     LicenciaFederativaInternacional = "I_Licencia" + random.Next(1000, 9999).ToString()
@@ -126,7 +129,7 @@ void InsertarValores()
                 {
                     FechaCompeticion = DateTime.Now.AddDays(random.Next(5, 30)),
                     Tipo = Competicion.TipoCompeticiones.Preparatoria,
-                    ModalidadId = idModalidades[random.Next(0, idModalidades.Count - 1)]
+                    ModalidadId = idModalidades[random.Next(idModalidades.Count)]
                 };
 
                 _ = contexto.CompeticionDB.Add(competicion);
@@ -138,14 +141,21 @@ void InsertarValores()
                 List<Guid> idCompeticiones = contexto.CompeticionDB.Select(x => x.Id).ToList();
                 List<Guid> idDeportista = contexto.DeportistaDB.Select(x => x.Id).ToList();
 
-                for (int i = 0; i < idIntegrantes.Count * 3; i++)
+                var combinaciones = idCompeticiones
+                    .SelectMany(c => idDeportista.Select(d => (Competicion: c, Deportista: d)))
+                    .OrderBy(_ => random.Next())
+                    .Take(idIntegrantes.Count * 3)
+                    .ToList();
+
+                for (int i = 0; i < combinaciones.Count; i++)
                 {
                     Tirada inscripcion = new Tirada
                     {
-                        CompeticionId = idCompeticiones[random.Next(idCompeticiones.Count - 1)],
-                        DeportistaId = idDeportista[random.Next(idDeportista.Count - 1)],
-                        Puesto = random.Next(20),
-                        Tanda = random.Next(3)
+                        CompeticionId = combinaciones[i].Competicion,
+                        DeportistaId = combinaciones[i].Deportista,
+                        Admitido = true,
+                        Puesto = i % 40 + 1,
+                        Tanda = i / 40 + 1
                     };
 
                     _ = contexto.TiradaDB.Add(inscripcion);
@@ -159,7 +169,8 @@ void InsertarValores()
     }
     catch (Exception ex)
     {
-        Console.WriteLine(ex.Message);
+        Console.WriteLine(ex.GetBaseException().Message);
+        Console.ReadKey();
     }
 }
 
@@ -173,9 +184,18 @@ void TruncarValores()
 
     if (key.KeyChar == 'S' || key.KeyChar == 's')
     {
-        contexto.Database.ExecuteSqlRaw("truncate table arbitros");
-        contexto.Database.ExecuteSqlRaw("truncate table modalidades");
-        contexto.Database.ExecuteSqlRaw("truncate table integrantes");
+        // Orden impuesto por las claves foráneas (TRUNCATE no las admite)
+        using (var transaccion = contexto.Database.BeginTransaction())
+        {
+            contexto.TiradaDB.ExecuteDelete();
+            contexto.CompeticionDB.ExecuteDelete();
+            contexto.ArbitroDB.ExecuteDelete();
+            contexto.DeportistaDB.ExecuteDelete();
+            contexto.ModalidadDB.ExecuteDelete();
+            contexto.IntegranteDB.ExecuteDelete();
+            transaccion.Commit();
+        }
+        contexto.ChangeTracker.Clear();
 
         Console.WriteLine("Datos borrados");
     }

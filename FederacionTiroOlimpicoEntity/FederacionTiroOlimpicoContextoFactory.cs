@@ -4,64 +4,38 @@ using Microsoft.Extensions.Configuration;
 
 namespace FederacionTiroOlimpicoEntity;
 
+// La usan dotnet-ef y la consola. Necesita permisos sobre el esquema, por eso lee
+// appsettings.Admin.json (raíz de la solución), que no se versiona ni se empaqueta con la app.
 public class FederacionTiroOlimpicoContextoFactory
     : IDesignTimeDbContextFactory<FederacionTiroOlimpicoContexto>
 {
+    private const string ProyectoMaui = "FederacionTiroOlimpicoMaui";
+
     public FederacionTiroOlimpicoContexto CreateDbContext(string[] args)
     {
-        var directorio = new DirectoryInfo(Directory.GetCurrentDirectory());
-        string? ruta = null;
+        var raiz = BuscarRaiz(Directory.GetCurrentDirectory())
+            ?? BuscarRaiz(AppContext.BaseDirectory)
+            ?? throw new FileNotFoundException("No se encuentra appsettings.json del proyecto MAUI.");
 
-        while (directorio != null)
-        {
-            var candidata = Path.Combine(
-                directorio.FullName,
-                "FederacionTiroOlimpicoMaui",
-                "appsettings.json");
-
-            if (File.Exists(candidata))
-            {
-                ruta = candidata;
-                break;
-            }
-
-            candidata = Path.Combine(
-                directorio.FullName,
-                "appsettings.json");
-
-            if (File.Exists(candidata))
-            {
-                ruta = candidata;
-                break;
-            }
-
-            directorio = directorio.Parent;
-        }
-
-        if (ruta == null)
-            throw new FileNotFoundException(
-                "No se encuentra appsettings.json del proyecto MAUI.");
-
-        var configuration = new ConfigurationBuilder()
-            .AddJsonFile(ruta, optional: false)
+        var configuracion = new ConfigurationBuilder()
+            .AddJsonFile(Path.Combine(raiz, ProyectoMaui, "appsettings.json"), optional: false)
+            .AddJsonFile(Path.Combine(raiz, "appsettings.Admin.json"), optional: true)
             .Build();
 
-        var host = configuration["Host"];
-        var port = configuration["ConnectionStrings:Port"];
-        var database = configuration["ConnectionStrings:Database"];
-        var user = configuration["ConnectionStrings:User"];
-        var password = configuration["ConnectionStrings:Password"];
+        var opciones = new DbContextOptionsBuilder<FederacionTiroOlimpicoContexto>();
+        opciones.UsarMySql(configuracion);
 
-        var connectionString =
-            $"Server={host};Port={port};Database={database};" +
-            $"User={user};Password={password};";
+        return new FederacionTiroOlimpicoContexto(opciones.Options);
+    }
 
-        var options = new DbContextOptionsBuilder<FederacionTiroOlimpicoContexto>()
-            .UseMySql(
-                connectionString,
-                ServerVersion.AutoDetect(connectionString))
-            .Options;
+    private static string? BuscarRaiz(string inicio)
+    {
+        for (var d = new DirectoryInfo(inicio); d is not null; d = d.Parent)
+        {
+            if (File.Exists(Path.Combine(d.FullName, ProyectoMaui, "appsettings.json")))
+                return d.FullName;
+        }
 
-        return new FederacionTiroOlimpicoContexto(options);
+        return null;
     }
 }

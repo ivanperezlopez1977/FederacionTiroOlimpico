@@ -6,7 +6,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System.Reflection;
-using System.Text;
 
 namespace FederacionTiroOlimpicoMaui;
 
@@ -23,6 +22,11 @@ public static class MauiProgram
 
         builder.Configuration.AddJsonStream(stream);
 
+        // Credenciales de este equipo: fichero fuera de Git (ver README)
+        using var streamLocal = assembly.GetManifestResourceStream("FederacionTiroOlimpicoMaui.appsettings.Local.json");
+        if (streamLocal is not null)
+            builder.Configuration.AddJsonStream(streamLocal);
+
         builder
             .UseMauiApp<App>()
             .ConfigureFonts(fonts =>
@@ -37,14 +41,10 @@ public static class MauiProgram
         //   - Dispositivo físico (móvil real) o fuera de tu red local: ninguna de las
         //     dos funciona — necesitas la IP de tu PC en la red, o pasar a una API intermedia.
 
-        byte[] bytesDecodificados = Convert.FromBase64String(builder.Configuration["ConnectionStrings:Password"]);
-        string bd_passwd = Encoding.UTF8.GetString(bytesDecodificados);
-
-        var host = DeviceInfo.Platform == DevicePlatform.Android ? builder.Configuration["ConnectionStrings:HostAndroid"] : builder.Configuration["Host"];
-        var connectionString = $"Server={host};Port={builder.Configuration["ConnectionStrings:Port"]};Database={builder.Configuration["ConnectionStrings:Database"]};User={builder.Configuration["ConnectionStrings:User"]};Password={bd_passwd};";
+        var claveHost = DeviceInfo.Platform == DevicePlatform.Android ? "HostAndroid" : "Host";
 
         builder.Services.AddDbContext<FederacionTiroOlimpicoContexto>(options =>
-            options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)),
+            options.UsarMySql(builder.Configuration, claveHost),
             contextLifetime: ServiceLifetime.Transient,
             optionsLifetime: ServiceLifetime.Transient);
 
@@ -99,7 +99,10 @@ public static class MauiProgram
         {
             builder.Configuration["Inicio:NuevaMigracion"] = "false";
 
-            FederacionTiroOlimpicoContexto contexto = new FederacionTiroOlimpicoContexto(connectionString);
+            var opciones = new DbContextOptionsBuilder<FederacionTiroOlimpicoContexto>();
+            opciones.UsarMySql(builder.Configuration, claveHost);
+
+            using var contexto = new FederacionTiroOlimpicoContexto(opciones.Options);
             contexto.Database.Migrate(); // aplica migraciones pendientes, crea la BD si no existe
             DbSeeder.Seed(contexto);
         }

@@ -8,6 +8,14 @@ public class GestionTiradasService : IGestionTiradasService
 {
     private const int PuestoMaximo = 40;
 
+    // Tope para las modalidades que no definen su puntuación máxima
+    public const int PuntuacionMaximaPorDefecto = 1200;
+
+    private const string CompeticionFinalizada = "La competición está finalizada y no se puede modificar.";
+
+    // El DbContext no admite dos operaciones a la vez: se ejecutan de una en una.
+    private readonly SemaphoreSlim _bloqueo = new(1, 1);
+
     private readonly FederacionTiroOlimpicoContexto _context;
 
     public GestionTiradasService(FederacionTiroOlimpicoContexto context)
@@ -15,7 +23,41 @@ public class GestionTiradasService : IGestionTiradasService
         _context = context;
     }
 
-    public async Task<IReadOnlyList<ResumenCompeticion>> ObtenerCompeticionesAsync()
+    public Task<IReadOnlyList<ResumenCompeticion>> ObtenerCompeticionesAsync()
+        => EnExclusivaAsync(() => ObtenerCompeticionesInternoAsync());
+
+    public Task<IReadOnlyList<Tirada>> ObtenerTiradasAsync(Guid competicionId)
+        => EnExclusivaAsync(() => ObtenerTiradasInternoAsync(competicionId));
+
+    public Task<IReadOnlyList<Arbitro>> ObtenerArbitrosAsync()
+        => EnExclusivaAsync(() => ObtenerArbitrosInternoAsync());
+
+    public Task<ResultadoGestion> AsignarArbitroAsync(Guid competicionId, Guid? arbitroId)
+        => EnExclusivaAsync(() => Transaccion.EjecutarAsync(_context, () => AsignarArbitroInternoAsync(competicionId, arbitroId)));
+
+    public Task<ResultadoGestion> GuardarAsync(Guid tiradaId, bool admitido, int tanda, int puesto, int puntuacion)
+        => EnExclusivaAsync(() => Transaccion.EjecutarAsync(_context, () => GuardarInternoAsync(tiradaId, admitido, tanda, puesto, puntuacion)));
+
+    public Task<ResultadoGestion> RechazarAsync(Guid tiradaId)
+        => EnExclusivaAsync(() => Transaccion.EjecutarAsync(_context, () => RechazarInternoAsync(tiradaId)));
+
+    public Task<int> ContarPendientesAsync()
+        => EnExclusivaAsync(ContarPendientesInternoAsync);
+
+    private async Task<T> EnExclusivaAsync<T>(Func<Task<T>> operacion)
+    {
+        await _bloqueo.WaitAsync();
+        try
+        {
+            return await operacion();
+        }
+        finally
+        {
+            _bloqueo.Release();
+        }
+    }
+
+    private async Task<IReadOnlyList<ResumenCompeticion>> ObtenerCompeticionesInternoAsync()
     {
         _context.ChangeTracker.Clear();
 
@@ -40,7 +82,7 @@ public class GestionTiradasService : IGestionTiradasService
             .ToList();
     }
 
-    public async Task<IReadOnlyList<Tirada>> ObtenerTiradasAsync(Guid competicionId)
+    private async Task<IReadOnlyList<Tirada>> ObtenerTiradasInternoAsync(Guid competicionId)
     {
         _context.ChangeTracker.Clear();
 
@@ -55,7 +97,7 @@ public class GestionTiradasService : IGestionTiradasService
             .ToListAsync();
     }
 
-    public async Task<IReadOnlyList<Arbitro>> ObtenerArbitrosAsync()
+    private async Task<IReadOnlyList<Arbitro>> ObtenerArbitrosInternoAsync()
     {
         _context.ChangeTracker.Clear();
 
@@ -68,7 +110,7 @@ public class GestionTiradasService : IGestionTiradasService
             .ToListAsync();
     }
 
-    public async Task<ResultadoGestion> AsignarArbitroAsync(Guid competicionId, Guid? arbitroId)
+    private async Task<ResultadoGestion> AsignarArbitroInternoAsync(Guid competicionId, Guid? arbitroId)
     {
         _context.ChangeTracker.Clear();
 
@@ -78,6 +120,9 @@ public class GestionTiradasService : IGestionTiradasService
 
         if (competicion is null)
             return new(false, "La competición ya no existe.");
+
+        if (competicion.Estado == Competicion.EstadoCompeticiones.Finalizada)
+            return new(false, CompeticionFinalizada);
 
         // Quitar el árbitro
         if (arbitroId is null)
@@ -112,10 +157,10 @@ public class GestionTiradasService : IGestionTiradasService
         return new(true, "Árbitro guardado.");
     }
 
-    public Task<int> ContarPendientesAsync()
+    private Task<int> ContarPendientesInternoAsync()
         => _context.Set<Tirada>().AsNoTracking().CountAsync(t => !t.Admitido);
 
-    public async Task<ResultadoGestion> GuardarAsync(Guid tiradaId, bool admitido, int tanda, int puesto, int puntuacion)
+    private async Task<ResultadoGestion> GuardarInternoAsync(Guid tiradaId, bool admitido, int tanda, int puesto, int puntuacion)
     {
         // Se limpia el seguimiento para no trabajar con valores antiguos de una carga anterior.
         _context.ChangeTracker.Clear();
@@ -131,9 +176,22 @@ public class GestionTiradasService : IGestionTiradasService
         if (tanda < 0 || puesto < 0 || puntuacion < 0)
             return new(false, "Tanda, puesto y puntuación no pueden ser negativos.");
 
-        var maxima = tirada.Competicion?.Modalidad?.PuntuacionMaxima;
-        if (maxima is not null && puntuacion > maxima)
+        if (tirada.Competicion?.Estado == Competicion.EstadoCompeticiones.Finalizada)
+            return new(false, CompeticionFinalizada);
+
+        var maxima = tirada.Competicion?.Modalidad?.PuntuacionMaxima ?? PuntuacionMaximaPorDefecto;
+        if (puntuacion > maxima)
             return new(false, $"La puntuación máxima de esta modalidad es {maxima}.");
+
+        if (!admitido)
+        {
+            // Desde el día de la competición un 0 también es un resultado
+            if (tirada.Admitido && (tirada.Puntuacion > 0 || tirada.Competicion?.FechaCompeticion.Date <= DateTime.Today))
+                return new(false, "No se puede quitar la admisión a una tirada con resultado o de una competición ya celebrada.");
+
+            if (puntuacion > 0)
+                return new(false, "Para registrar una puntuación, la tirada debe estar admitida.");
+        }
 
         if (admitido)
         {
@@ -171,16 +229,24 @@ public class GestionTiradasService : IGestionTiradasService
             : "Cambios guardados.");
     }
 
-    public async Task<ResultadoGestion> RechazarAsync(Guid tiradaId)
+    private async Task<ResultadoGestion> RechazarInternoAsync(Guid tiradaId)
     {
         _context.ChangeTracker.Clear();
 
-        var tirada = await _context.Set<Tirada>().FirstOrDefaultAsync(t => t.Id == tiradaId);
+        var tirada = await _context.Set<Tirada>()
+            .Include(t => t.Competicion)
+            .FirstOrDefaultAsync(t => t.Id == tiradaId);
         if (tirada is null)
             return new(false, "La solicitud ya no existe.");
 
         if (tirada.Admitido)
             return new(false, "No se puede rechazar una tirada que ya está admitida.");
+
+        if (tirada.Competicion?.Estado == Competicion.EstadoCompeticiones.Finalizada)
+            return new(false, CompeticionFinalizada);
+
+        if (tirada.Puntuacion > 0)
+            return new(false, "No se puede rechazar una tirada que tiene puntuación.");
 
         _context.Set<Tirada>().Remove(tirada);
         await _context.SaveChangesAsync();

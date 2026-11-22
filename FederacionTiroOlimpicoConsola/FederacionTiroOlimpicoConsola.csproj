@@ -8,7 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Docker.DotNet" Version="3.125.15" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -20,6 +19,10 @@
     <ProjectReference Include="..\FederacionTiroOlimpicoEntity\FederacionTiroOlimpicoEntity.csproj" />
     <ProjectReference Include="..\FederacionTiroOlimpicoFake\FederacionTiroOlimpicoFake.csproj" />
     <ProjectReference Include="..\FederacionTiroOlimpicoModelo\FederacionTiroOlimpicoModelo.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="ValoresTablas\DatosDePrueba.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

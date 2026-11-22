@@ -287,6 +287,9 @@ public class GestionCompeticionesService : IGestionCompeticionesService
             if (c is null)
                 return new(false, "La competición ya no existe. Actualiza el listado.");
 
+            if (c.Estado == Competicion.EstadoCompeticiones.Finalizada)
+                return new(false, "Una competición finalizada no se puede eliminar.");
+
             var tiradas = await _context.Set<Tirada>().CountAsync(t => t.CompeticionId == id);
             if (tiradas > 0)
                 return new(false, $"La competición tiene {tiradas} tirada(s) o solicitud(es) y no se puede eliminar.");
@@ -348,81 +351,85 @@ public class GestionCompeticionesService : IGestionCompeticionesService
         await _bloqueo.WaitAsync();
         try
         {
-            _context.ChangeTracker.Clear();
-
-            var c = await _context.Set<Competicion>()
-                .AsNoTracking()
-                .Include(x => x.Arbitro)
-                .FirstOrDefaultAsync(x => x.Id == competicionId);
-
-            if (c is null)
-                return new(false, "La competición ya no existe. Actualiza el listado.");
-
-            if (c.Estado != Competicion.EstadoCompeticiones.Abierta)
-                return new(false, "La competición no está abierta a inscripciones.");
-
-            // Validar fecha límite de inscripción
-            if (DateTime.Today > c.FechaLimite.Date)
-                return new(false, $"El plazo de inscripción terminó el {c.FechaLimite:dd/MM/yyyy}.");
-
-            var deportista = await _context.Set<Deportista>()
-                .AsNoTracking()
-                .Include(d => d.Integrante)
-                .FirstOrDefaultAsync(d => d.Id == deportistaId);
-
-            if (deportista is null)
-                return new(false, "El deportista ya no existe.");
-
-            if (deportista.Integrante?.FechaBaja is not null)
-                return new(false, "Ese deportista está dado de baja en la federación.");
-
-            if (c.Arbitro?.IntegranteId == deportista.IntegranteId)
-                return new(false, "Ese deportista es el árbitro de esta competición, así que no puede participar.");
-
-            if (await _context.Set<Tirada>().AnyAsync(t => t.CompeticionId == competicionId && t.DeportistaId == deportistaId))
-                return new(false, "Ese deportista ya tiene una tirada o solicitud en esta competición.");
-
-            if (tanda < 1)
-                return new(false, "Indica una tanda (1 o mayor).");
-
-            if (puesto < 1 || puesto > PuestoMaximo)
-                return new(false, $"El puesto debe estar entre 1 y {PuestoMaximo}.");
-
-            var ocupadoPor = await _context.Set<Tirada>()
-                .AsNoTracking()
-                .Where(t => t.CompeticionId == competicionId && t.Admitido && t.Tanda == tanda && t.Puesto == puesto)
-                .Select(t => t.Deportista!.Integrante!.Nombre + " " + t.Deportista!.Integrante!.Apellidos)
-                .FirstOrDefaultAsync();
-
-            if (ocupadoPor is not null)
-                return new(false, $"El puesto {puesto} de la tanda {tanda} ya lo ocupa {ocupadoPor}.");
-
-            _context.Set<Tirada>().Add(new Tirada
-            {
-                DeportistaId = deportistaId,
-                CompeticionId = competicionId,
-                Admitido = true,
-                Tanda = tanda,
-                Puesto = puesto,
-                Puntuacion = 0
-            });
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateException ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"[Competiciones] {ex}");
-                return new(false, "No se ha podido guardar la inscripción.");
-            }
-
-            return new(true, $"{deportista.Integrante?.Nombre} {deportista.Integrante?.Apellidos} inscrito: tanda {tanda}, puesto {puesto}.");
+            return await Transaccion.EjecutarAsync(_context,
+                () => InscribirInternoAsync(competicionId, deportistaId, tanda, puesto));
         }
         finally
         {
             _bloqueo.Release();
         }
+    }
+
+    private async Task<ResultadoCompeticion> InscribirInternoAsync(Guid competicionId, Guid deportistaId, int tanda, int puesto)
+    {
+        var c = await _context.Set<Competicion>()
+            .AsNoTracking()
+            .Include(x => x.Arbitro)
+            .FirstOrDefaultAsync(x => x.Id == competicionId);
+
+        if (c is null)
+            return new(false, "La competición ya no existe. Actualiza el listado.");
+
+        if (c.Estado != Competicion.EstadoCompeticiones.Abierta)
+            return new(false, "La competición no está abierta a inscripciones.");
+
+        // Validar fecha límite de inscripción
+        if (DateTime.Today > c.FechaLimite.Date)
+            return new(false, $"El plazo de inscripción terminó el {c.FechaLimite:dd/MM/yyyy}.");
+
+        var deportista = await _context.Set<Deportista>()
+            .AsNoTracking()
+            .Include(d => d.Integrante)
+            .FirstOrDefaultAsync(d => d.Id == deportistaId);
+
+        if (deportista is null)
+            return new(false, "El deportista ya no existe.");
+
+        if (deportista.Integrante?.FechaBaja is not null)
+            return new(false, "Ese deportista está dado de baja en la federación.");
+
+        if (c.Arbitro?.IntegranteId == deportista.IntegranteId)
+            return new(false, "Ese deportista es el árbitro de esta competición, así que no puede participar.");
+
+        if (await _context.Set<Tirada>().AnyAsync(t => t.CompeticionId == competicionId && t.DeportistaId == deportistaId))
+            return new(false, "Ese deportista ya tiene una tirada o solicitud en esta competición.");
+
+        if (tanda < 1)
+            return new(false, "Indica una tanda (1 o mayor).");
+
+        if (puesto < 1 || puesto > PuestoMaximo)
+            return new(false, $"El puesto debe estar entre 1 y {PuestoMaximo}.");
+
+        var ocupadoPor = await _context.Set<Tirada>()
+            .AsNoTracking()
+            .Where(t => t.CompeticionId == competicionId && t.Admitido && t.Tanda == tanda && t.Puesto == puesto)
+            .Select(t => t.Deportista!.Integrante!.Nombre + " " + t.Deportista!.Integrante!.Apellidos)
+            .FirstOrDefaultAsync();
+
+        if (ocupadoPor is not null)
+            return new(false, $"El puesto {puesto} de la tanda {tanda} ya lo ocupa {ocupadoPor}.");
+
+        _context.Set<Tirada>().Add(new Tirada
+        {
+            DeportistaId = deportistaId,
+            CompeticionId = competicionId,
+            Admitido = true,
+            Tanda = tanda,
+            Puesto = puesto,
+            Puntuacion = 0
+        });
+
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (!Transaccion.EsConflicto(ex))
+        {
+            System.Diagnostics.Debug.WriteLine($"[Competiciones] {ex}");
+            return new(false, "No se ha podido guardar la inscripción.");
+        }
+
+        return new(true, $"{deportista.Integrante?.Nombre} {deportista.Integrante?.Apellidos} inscrito: tanda {tanda}, puesto {puesto}.");
     }
 
     // Reglas para asignar un árbitro: existe, está en activo y no tira en esta competición

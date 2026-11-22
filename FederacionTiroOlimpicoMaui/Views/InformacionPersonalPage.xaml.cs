@@ -11,4 +11,10 @@ public partial class InformacionPersonalPage : ContentPage
 		InitializeComponent();
         BindingContext = _viewModel = viewModel;
     }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        _viewModel.Cargar();
+    }
 }

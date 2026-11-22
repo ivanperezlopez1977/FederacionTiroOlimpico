@@ -5,32 +5,19 @@
     /// </summary>
     public class Competicion : ClaseBase
     {
-        private DateTime fechaLimite;
-        private DateTime fechaCompeticion;
 
         public Competicion() => Tipo = TipoCompeticiones.Preparatoria;
 
         /// <summary>
         /// Fecha de la competición
         /// </summary>
-        public DateTime FechaCompeticion
-        {
-            get => fechaCompeticion;
-            set
-            {
-                fechaCompeticion = fechaLimite = value;
-                fechaLimite = fechaLimite.AddDays(-7);
-            }
-        }
+        public DateTime FechaCompeticion { get; set; }
 
-        /// <summary>
-        /// Fecha límite de la inscripción
-        /// </summary>
-        public DateTime FechaLimite { get => fechaLimite; }
+        public const int DiasAntelacionInscripcion = 7;
 
-        /// <summary>
-        /// Observaciones de la competición
-        /// </summary>
+        // Se calcula al leerla: EF Core no pasa por los setters al cargar de la base de datos
+        public DateTime FechaLimite => FechaCompeticion.AddDays(-DiasAntelacionInscripcion);
+
         public string? Observaciones { get; set; }
 
         public enum TipoCompeticiones { Preparatoria, FinalRegional, FinalNacional, Complementaria, Open, InterClubs }

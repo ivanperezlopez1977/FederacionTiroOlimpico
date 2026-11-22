@@ -16,7 +16,10 @@ public class AuthService : IAuthService
     public async Task<Integrante?> LoginAsync(string usuario, string password)
     {
         // Solo los integrantes de la federación activos (sin FechaBaja) pueden entrar
+        // AsNoTracking: la página de login vive toda la sesión y su contexto devolvería la contraseña antigua
         var integrante = await _context.IntegranteDB
+            .AsNoTracking()
+            .Include(i => i.Deportista)
             .FirstOrDefaultAsync(i => i.Usuario == usuario && i.FechaBaja == null);
 
         if (integrante is null)

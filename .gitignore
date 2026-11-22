@@ -362,3 +362,7 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /Resumen_Solucion_FederacionTiroOlimpico.pdf
+
+# Credenciales locales
+appsettings.Local.json
+appsettings.Admin.json

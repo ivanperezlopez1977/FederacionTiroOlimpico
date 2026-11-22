@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FederacionTiroOlimpicoEntity.Migrations
 {
     [DbContext(typeof(FederacionTiroOlimpicoContexto))]
-    [Migration("20261031174440_Inicial")]
-    partial class Inicial
+    [Migration("20261122200804_IntegridadDatos")]
+    partial class IntegridadDatos
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -160,6 +160,9 @@ namespace FederacionTiroOlimpicoEntity.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Usuario")
+                        .IsUnique();
+
                     b.ToTable("Integrantes", (string)null);
                 });
 
@@ -274,13 +277,13 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                     b.HasOne("FederacionTiroOlimpicoModelo.Competicion", "Competicion")
                         .WithMany("Tiradas")
                         .HasForeignKey("CompeticionId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("FederacionTiroOlimpicoModelo.Deportista", "Deportista")
                         .WithMany("Tiradas")
                         .HasForeignKey("DeportistaId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Competicion");

@@ -40,7 +40,9 @@ public static class Tema
     {
         try
         {
-            using var stream = FileSystem.OpenAppPackageFileAsync("appsettings.json").GetAwaiter().GetResult();
+            // appsettings.json es un recurso embebido, no un asset del paquete
+            using var stream = typeof(Tema).Assembly.GetManifestResourceStream("FederacionTiroOlimpicoMaui.appsettings.json");
+            if (stream is null) return "Sistema";
             using var doc = JsonDocument.Parse(stream);
 
             if (doc.RootElement.TryGetProperty("Apariencia", out var apariencia)

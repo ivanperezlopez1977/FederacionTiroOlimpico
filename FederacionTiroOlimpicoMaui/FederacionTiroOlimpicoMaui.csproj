@@ -31,7 +31,7 @@
 		<ApplicationTitle>FederacionTiroOlimpicoMaui</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.federaciontiroolimpicomaui</ApplicationId>
+		<ApplicationId>es.federaciontiroolimpico.app</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
@@ -67,6 +67,7 @@
 
 	<ItemGroup>
 	  <None Remove="appsettings.json" />
+	  <None Remove="appsettings.Local.json" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -85,6 +86,8 @@
 	  <EmbeddedResource Include="appsettings.json">
 	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </EmbeddedResource>
+	  <!-- Se incrusta en la app: solo debe contener el usuario MySQL sin privilegios -->
+	  <EmbeddedResource Include="appsettings.Local.json" Condition="Exists('appsettings.Local.json')" LogicalName="FederacionTiroOlimpicoMaui.appsettings.Local.json" WithCulture="false" />
 	</ItemGroup>
 
 	<ItemGroup>

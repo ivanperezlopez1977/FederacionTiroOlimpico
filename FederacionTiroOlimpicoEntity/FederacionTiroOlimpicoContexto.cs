@@ -5,19 +5,9 @@ namespace FederacionTiroOlimpicoEntity
 {
     public class FederacionTiroOlimpicoContexto : DbContext
     {
-        private readonly string _connectionString = string.Empty;
-
-        public FederacionTiroOlimpicoContexto() { }
-
-        public FederacionTiroOlimpicoContexto(string connectionString)
-        {
-            _connectionString = connectionString;
-        }
-
         public FederacionTiroOlimpicoContexto(DbContextOptions<FederacionTiroOlimpicoContexto> options)
             : base(options)
         {
-            _connectionString = options?.FindExtension<Pomelo.EntityFrameworkCore.MySql.Infrastructure.Internal.MySqlOptionsExtension>()?.ConnectionString ?? string.Empty;
         }
 
         /*
@@ -32,16 +22,6 @@ namespace FederacionTiroOlimpicoEntity
         public virtual DbSet<Competicion> CompeticionDB { get; set; }
         public virtual DbSet<Modalidad> ModalidadDB { get; set; }
         public virtual DbSet<Integrante> IntegranteDB { get; set; }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                //string connectionString = @"Server=127.0.0.1;Port=3306;Database=FederacionTiroOlimpicoDB;User=root;Password=1234;";
-
-                optionsBuilder.UseMySql(_connectionString, ServerVersion.AutoDetect(_connectionString));
-            }
-        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -58,6 +38,7 @@ namespace FederacionTiroOlimpicoEntity
                 x.Property(y => y.Email).IsRequired(false).HasMaxLength(200).IsUnicode(false);
                 x.Property(y => y.FechaAlta).IsRequired(true);
                 x.Property(y => y.Usuario).IsRequired(true).HasMaxLength(100).IsUnicode(false);
+                x.HasIndex(y => y.Usuario).IsUnique();
                 x.Property(y => y.Password).IsRequired(true).HasMaxLength(120).IsUnicode(false);
             });
             #endregion
@@ -87,8 +68,8 @@ namespace FederacionTiroOlimpicoEntity
                 x.ToTable("Tiradas");
                 x.HasKey(y => y.Id);
                 x.Property(t => t.Id).ValueGeneratedNever();
-                x.HasOne(y => y.Deportista).WithMany(y => y.Tiradas).HasForeignKey(y => y.DeportistaId);
-                x.HasOne(y => y.Competicion).WithMany(y => y.Tiradas).HasForeignKey(y => y.CompeticionId);
+                x.HasOne(y => y.Deportista).WithMany(y => y.Tiradas).HasForeignKey(y => y.DeportistaId).OnDelete(DeleteBehavior.Restrict);
+                x.HasOne(y => y.Competicion).WithMany(y => y.Tiradas).HasForeignKey(y => y.CompeticionId).OnDelete(DeleteBehavior.Restrict);
             });
             #endregion
 

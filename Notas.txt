@@ -2,14 +2,14 @@ Enlaces de interés:
 https://www.entityframeworktutorial.net/
 
 Docker - Opcional para ser usado como base de datos:
-docker run --name MySql_FederacionTiroOlimpico -e MYSQL_ROOT_PASSWORD=1234 -p 3306:3306 -d mysql:latest
+docker run --name MySql_FederacionTiroOlimpico -e MYSQL_ROOT_PASSWORD=<TU_PASSWORD> -p 127.0.0.1:3306:3306 -d mysql:latest
 
 docker ps -a
 
 Entity Core Migrations:     
 dotnet tool install --global dotnet-ef --version 9.0.0  
 dotnet tool update --global dotnet-ef --version 9.0.0
-dotnet ef migrations add Inicial --project .\FederacionTiroOlimpicoEntity\FederacionTiroOlimpicoEntity.csproj --startup-project .\FederacionTiroOlimpicoMaui\FederacionTiroOlimpicoMaui.csproj --framework net10.0-windows10.0.19041.0
+dotnet ef migrations add <Nombre> --project FederacionTiroOlimpicoEntity --startup-project FederacionTiroOlimpicoConsola
 
 OLD-NO USAR
 dotnet tool install --global dotnet-ef

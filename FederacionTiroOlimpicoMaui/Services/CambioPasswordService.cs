@@ -14,6 +14,8 @@ public class CambioPasswordService : ICambioPasswordService
 
     public async Task<ResultadoCambioPassword> CambiarAsync(Guid integranteId, string passwordActual, string passwordNueva)
     {
+        _context.ChangeTracker.Clear();
+
         var integrante = await _context.IntegranteDB
             .FirstOrDefaultAsync(i => i.Id == integranteId && i.FechaBaja == null);
 
