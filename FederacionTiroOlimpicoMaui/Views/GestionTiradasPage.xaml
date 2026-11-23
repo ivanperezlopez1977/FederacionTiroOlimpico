@@ -5,7 +5,7 @@
              xmlns:controls="clr-namespace:FederacionTiroOlimpicoMaui.Controls"
              x:Class="FederacionTiroOlimpicoMaui.Views.GestionTiradasPage"
              x:DataType="vm:GestionTiradasViewModel"
-             Title="Gestionar competición"
+             Title="Tiradas de la competición"
              Style="{StaticResource PaginaFederacion}">
 
     <ContentPage.Resources>
@@ -20,43 +20,25 @@
     <ScrollView>
         <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="640">
 
-            <controls:CabeceraPagina Titulo="Gestionar competición" Etiqueta="{Binding Resumen}" MostrarVolver="True" />
+            <controls:CabeceraPagina Titulo="Tiradas de la competición" Etiqueta="{Binding Resumen}" MostrarVolver="True" />
 
-            <!-- Selector de competición -->
+            <!-- Competición abierta desde «Gestionar competiciones» -->
             <Border Style="{StaticResource FichaFederacion}" Padding="20,12">
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="Competición" Style="{StaticResource EtiquetaCampo}" />
-                    <Picker ItemsSource="{Binding Etiquetas}"
-                            SelectedIndex="{Binding IndiceCompeticion}"
-                            Title="Elige una competición"
-                            FontSize="17"
-                            TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
-                </VerticalStackLayout>
-            </Border>
-
-            <!-- Árbitro responsable de la competición elegida -->
-            <Border Style="{StaticResource FichaFederacion}" Padding="20,12" IsVisible="{Binding HayCompeticion}">
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="10">
                     <VerticalStackLayout Spacing="2">
-                        <Label Text="Árbitro responsable" Style="{StaticResource EtiquetaCampo}" />
-                        <Picker ItemsSource="{Binding EtiquetasArbitros}"
-                                SelectedIndex="{Binding IndiceArbitro}"
-                                Title="Elige un árbitro"
-                                FontSize="17"
-                                TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                        <Label Text="Competición" Style="{StaticResource EtiquetaCampo}" />
+                        <Label Text="{Binding Titulo}" FontSize="18" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
                     </VerticalStackLayout>
 
-                    <Label Text="{Binding ArbitroError}"
-                           IsVisible="{Binding ArbitroError, Converter={StaticResource StringToBoolConverter}}"
-                           TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
-                    <Label Text="{Binding ArbitroOk}"
-                           IsVisible="{Binding ArbitroOk, Converter={StaticResource StringToBoolConverter}}"
-                           TextColor="{AppThemeBinding Light=#1B6E3A, Dark=#8FD6A6}"
-                           FontAttributes="Bold" />
-
-                    <Button Text="Guardar árbitro" Style="{StaticResource BotonPrincipal}"
-                            HorizontalOptions="Start" Padding="24,0"
-                            Command="{Binding GuardarArbitroCommand}" />
+                    <VerticalStackLayout Spacing="6" IsVisible="{Binding PuedeDistribuir}">
+                        <Button Text="Distribuir tandas y puestos automáticamente" Style="{StaticResource BotonPrincipal}"
+                                Padding="20,0" Command="{Binding DistribuirCommand}"
+                                IsEnabled="{Binding Ocupado, Converter={StaticResource InvertedBoolConverter}}" />
+                        <Label Text="Sortea a los deportistas en el menor número de tandas posible. Solo antes de registrar puntuaciones."
+                               FontSize="13"
+                               TextColor="{AppThemeBinding Light={StaticResource FedEtiquetaClaro}, Dark={StaticResource FedEtiquetaOscuro}}" />
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
 
@@ -64,6 +46,9 @@
                    IsVisible="{Binding Aviso, Converter={StaticResource StringToBoolConverter}}"
                    TextColor="{AppThemeBinding Light=#1B6E3A, Dark=#8FD6A6}"
                    FontAttributes="Bold" />
+            <Label Text="{Binding AvisoError}"
+                   IsVisible="{Binding AvisoError, Converter={StaticResource StringToBoolConverter}}"
+                   TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
 
             <!-- Cargando / sin tiradas / sin permiso / error -->
             <VerticalStackLayout Spacing="12" IsVisible="{Binding MostrarMensaje}">

@@ -41,6 +41,9 @@ public class GestionTiradasService : IGestionTiradasService
     public Task<ResultadoGestion> RechazarAsync(Guid tiradaId)
         => EnExclusivaAsync(() => Transaccion.EjecutarAsync(_context, () => RechazarInternoAsync(tiradaId)));
 
+    public Task<ResultadoGestion> DistribuirAsync(Guid competicionId, int puestosPorTanda, bool incluirPendientes)
+        => EnExclusivaAsync(() => Transaccion.EjecutarAsync(_context, () => DistribuirInternoAsync(competicionId, puestosPorTanda, incluirPendientes)));
+
     public Task<int> ContarPendientesAsync()
         => EnExclusivaAsync(ContarPendientesInternoAsync);
 
@@ -251,5 +254,57 @@ public class GestionTiradasService : IGestionTiradasService
         _context.Set<Tirada>().Remove(tirada);
         await _context.SaveChangesAsync();
         return new(true, "Solicitud rechazada.");
+    }
+
+    private async Task<ResultadoGestion> DistribuirInternoAsync(Guid competicionId, int puestosPorTanda, bool incluirPendientes)
+    {
+        _context.ChangeTracker.Clear();
+
+        if (puestosPorTanda < 1 || puestosPorTanda > PuestoMaximo)
+            return new(false, $"Los puestos por tanda deben estar entre 1 y {PuestoMaximo}.");
+
+        var competicion = await _context.Set<Competicion>()
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Id == competicionId);
+
+        if (competicion is null)
+            return new(false, "La competición ya no existe.");
+
+        if (competicion.Estado == Competicion.EstadoCompeticiones.Finalizada)
+            return new(false, CompeticionFinalizada);
+
+        var tiradas = await _context.Set<Tirada>()
+            .Where(t => t.CompeticionId == competicionId && (t.Admitido || incluirPendientes))
+            .ToListAsync();
+
+        if (tiradas.Count == 0)
+            return new(false, incluirPendientes
+                ? "No hay deportistas inscritos ni solicitudes que distribuir."
+                : "No hay deportistas admitidos que distribuir.");
+
+        // Recolocar a quien ya tiene resultado descuadraría la hoja de resultados
+        if (tiradas.Any(t => t.Puntuacion > 0))
+            return new(false, "Ya hay puntuaciones registradas: la distribución automática solo se hace antes de tirar.");
+
+        // Sorteo: orden aleatorio
+        var sorteo = tiradas.OrderBy(_ => Random.Shared.Next()).ToList();
+
+        // El menor número de tandas posible; se reparten por turnos para que queden
+        // equilibradas (10 tiradores en tandas de 4 → 4, 3 y 3) y con los puestos seguidos
+        var numeroTandas = (sorteo.Count + puestosPorTanda - 1) / puestosPorTanda;
+        var porTanda = (sorteo.Count + numeroTandas - 1) / numeroTandas;
+
+        for (var i = 0; i < sorteo.Count; i++)
+        {
+            sorteo[i].Admitido = true;
+            sorteo[i].Tanda = i % numeroTandas + 1;
+            sorteo[i].Puesto = i / numeroTandas + 1;
+        }
+
+        await _context.SaveChangesAsync();
+
+        return new(true, numeroTandas == 1
+            ? $"{sorteo.Count} deportista(s) distribuido(s) en 1 tanda."
+            : $"{sorteo.Count} deportistas distribuidos en {numeroTandas} tandas de hasta {porTanda} puestos.");
     }
 }

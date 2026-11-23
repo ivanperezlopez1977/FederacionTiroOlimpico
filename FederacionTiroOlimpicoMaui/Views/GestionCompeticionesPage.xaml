@@ -5,7 +5,7 @@
              xmlns:controls="clr-namespace:FederacionTiroOlimpicoMaui.Controls"
              x:Class="FederacionTiroOlimpicoMaui.Views.GestionCompeticionesPage"
              x:DataType="vm:GestionCompeticionesViewModel"
-             Title="Gestión de competiciones"
+             Title="Gestionar competiciones"
              Style="{StaticResource PaginaFederacion}">
 
     <ContentPage.Resources>
@@ -37,7 +37,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="640">
 
-            <controls:CabeceraPagina Titulo="Competiciones" Etiqueta="Alta, estado e inscripciones" MostrarVolver="True" />
+            <controls:CabeceraPagina Titulo="Gestionar competiciones" Etiqueta="Alta, árbitro, estado, inscripciones y tiradas" MostrarVolver="True" />
 
             <!-- Si el usuario no es Coordinador ni Director -->
             <Label Text="Solo los perfiles Coordinador y Director pueden gestionar competiciones."
@@ -109,6 +109,9 @@
 
                                         <!-- Los botones pasan a otra línea si no caben (móvil) -->
                                         <FlexLayout Wrap="Wrap" Direction="Row">
+                                            <Button Text="Tiradas y resultados" Style="{StaticResource BotonPrincipal}"
+                                                    Padding="18,0" Margin="0,0,8,8"
+                                                    Command="{Binding TiradasCommand}" />
                                             <Button Text="Modificar" Style="{StaticResource BotonSecundario}"
                                                     Padding="18,0" Margin="0,0,8,8"
                                                     IsVisible="{Binding PuedeEditar}"
@@ -233,7 +236,7 @@
                                 </VerticalStackLayout>
                             </Grid>
 
-                            <Label Text="El deportista queda admitido directamente. La puntuación se registra después en «Gestionar competición»."
+                            <Label Text="El deportista queda admitido directamente. Las tandas, los puestos y la puntuación se gestionan en «Tiradas y resultados»."
                                    FontSize="13"
                                    TextColor="{AppThemeBinding Light={StaticResource FedEtiquetaClaro}, Dark={StaticResource FedEtiquetaOscuro}}" />
                         </VerticalStackLayout>

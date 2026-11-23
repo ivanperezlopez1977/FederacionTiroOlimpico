@@ -26,11 +26,13 @@ public partial class CompeticionAdminFila : ObservableObject
     public IRelayCommand CambiarEstadoCommand { get; }
     public IRelayCommand InscribirCommand { get; }
     public IRelayCommand EliminarCommand { get; }
+    public IRelayCommand TiradasCommand { get; }
 
     public CompeticionAdminFila(
         CompeticionGestionResumen r,
         Func<CompeticionAdminFila, Task> editar, Func<CompeticionAdminFila, Task> cambiarEstado,
-        Func<CompeticionAdminFila, Task> inscribir, Func<CompeticionAdminFila, Task> eliminar)
+        Func<CompeticionAdminFila, Task> inscribir, Func<CompeticionAdminFila, Task> eliminar,
+        Func<CompeticionAdminFila, Task> tiradas)
     {
         Id = r.Id;
         Estado = r.Estado;
@@ -58,6 +60,7 @@ public partial class CompeticionAdminFila : ObservableObject
         CambiarEstadoCommand = new AsyncRelayCommand(() => cambiarEstado(this));
         InscribirCommand = new AsyncRelayCommand(() => inscribir(this));
         EliminarCommand = new AsyncRelayCommand(() => eliminar(this));
+        TiradasCommand = new AsyncRelayCommand(() => tiradas(this));
     }
 }
 
@@ -209,7 +212,7 @@ public partial class GestionCompeticionesViewModel : ObservableObject
                 var texto = $"{r.Modalidad} {TextoTipo(r.Tipo)} {r.Arbitro} {r.Observaciones} {r.Fecha:dd/MM/yyyy}";
                 return terminos.All(t => texto.Contains(t, StringComparison.CurrentCultureIgnoreCase));
             })
-            .Select(r => new CompeticionAdminFila(r, EditarAsync, CambiarEstadoAsync, InscribirAsync, EliminarAsync))
+            .Select(r => new CompeticionAdminFila(r, EditarAsync, CambiarEstadoAsync, InscribirAsync, EliminarAsync, AbrirTiradasAsync))
             .ToList();
 
         Competiciones = new ObservableCollection<CompeticionAdminFila>(filas);
@@ -410,6 +413,23 @@ public partial class GestionCompeticionesViewModel : ObservableObject
         }
 
         await EjecutarAsync(() => _servicio.CambiarEstadoAsync(fila.Id, cambio.Item2));
+    }
+
+    // ---------------- Tiradas: solicitudes, tandas, puestos y puntuaciones ----------------
+
+    private async Task AbrirTiradasAsync(CompeticionAdminFila fila)
+    {
+        if (!_authState.EsCoordinador || Ocupado) return;
+
+        try
+        {
+            await Shell.Current.GoToAsync($"gestion-tiradas?id={fila.Id}");
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Competiciones] {ex}");
+            AvisoError = $"No se han podido abrir las tiradas ({ex.GetType().Name}: {ex.Message})";
+        }
     }
 
     // ---------------- Eliminar ----------------

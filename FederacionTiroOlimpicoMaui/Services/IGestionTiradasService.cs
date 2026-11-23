@@ -27,4 +27,8 @@ public interface IGestionTiradasService
 
     // Elimina una solicitud que todavía no está admitida.
     Task<ResultadoGestion> RechazarAsync(Guid tiradaId);
+
+    // Sortea tandas y puestos de los admitidos (y, si se pide, admite también las solicitudes pendientes).
+    // Reparte a los tiradores en el menor número de tandas posible, equilibradas, sin pasar de puestosPorTanda.
+    Task<ResultadoGestion> DistribuirAsync(Guid competicionId, int puestosPorTanda, bool incluirPendientes);
 }

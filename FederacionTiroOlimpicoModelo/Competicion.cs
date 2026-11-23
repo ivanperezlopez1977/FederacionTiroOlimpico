@@ -9,7 +9,7 @@
         public Competicion() => Tipo = TipoCompeticiones.Preparatoria;
 
         /// <summary>
-        /// Fecha de la competición
+        /// Fecha de ejecución de la competición
         /// </summary>
         public DateTime FechaCompeticion { get; set; }
 

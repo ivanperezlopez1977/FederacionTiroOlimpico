@@ -57,35 +57,28 @@ public partial class TiradaGestion : ObservableObject
     private Task RechazarAsync() => _rechazar(this);
 }
 
-public partial class GestionTiradasViewModel : ObservableObject
+// Tiradas de una competición: solicitudes, tandas, puestos y puntuaciones.
+// Se abre desde «Gestionar competiciones» con ?id=<competición>.
+public partial class GestionTiradasViewModel : ObservableObject, IQueryAttributable
 {
     private static readonly CultureInfo Es = new("es-ES");
 
     private readonly IGestionTiradasService _servicio;
     private readonly AuthState _authState;
 
-    private List<ResumenCompeticion> _competiciones = new();
-    private bool _suprimir;
-    public ObservableCollection<string> Etiquetas { get; } = new();
+    private Guid? _competicionId;
+    private Competicion? _competicion;
+
     public ObservableCollection<TiradaGestion> Tiradas { get; } = new();
 
-    [ObservableProperty] private int indiceCompeticion = -1;
+    [ObservableProperty] private string titulo = "Competición";
     [ObservableProperty] private string resumen = string.Empty;
     [ObservableProperty] private string mensaje = "Cargando...";
     [ObservableProperty] private string aviso = string.Empty;
+    [ObservableProperty] private string avisoError = string.Empty;
     [ObservableProperty] private bool mostrarMensaje = true;
     [ObservableProperty] private bool ocupado;
-
-    // ----- Árbitro de la competición seleccionada -----
-    private List<Arbitro> _arbitrosActivos = new();
-    private List<Arbitro?> _opcionesArbitro = new();   // paralela a EtiquetasArbitros; la posición 0 es "sin árbitro"
-
-    public ObservableCollection<string> EtiquetasArbitros { get; } = new();
-
-    [ObservableProperty] private int indiceArbitro = -1;
-    [ObservableProperty] private bool hayCompeticion;
-    [ObservableProperty] private string arbitroError = string.Empty;
-    [ObservableProperty] private string arbitroOk = string.Empty;
+    [ObservableProperty] private bool puedeDistribuir;
 
     public GestionTiradasViewModel(IGestionTiradasService servicio, AuthState authState)
     {
@@ -93,23 +86,31 @@ public partial class GestionTiradasViewModel : ObservableObject
         _authState = authState;
     }
 
-    partial void OnIndiceCompeticionChanged(int value)
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        if (_suprimir) return;
-        _ = CargarTiradasAsync();
+        if (query.TryGetValue("id", out var valor) && Guid.TryParse(valor?.ToString(), out var id))
+            _competicionId = id;
     }
 
     // Se llama desde OnAppearing
     public async Task CargarAsync()
     {
-        Aviso = string.Empty;
+        Aviso = AvisoError = string.Empty;
 
         if (!_authState.EsCoordinador)
         {
             Tiradas.Clear();
-            Etiquetas.Clear();
-            Resumen = string.Empty;
+            PuedeDistribuir = false;
             Mensaje = "Esta pantalla es solo para coordinadores y directores.";
+            MostrarMensaje = true;
+            return;
+        }
+
+        if (_competicionId is null)
+        {
+            Tiradas.Clear();
+            PuedeDistribuir = false;
+            Mensaje = "Elige la competición desde «Gestionar competiciones».";
             MostrarMensaje = true;
             return;
         }
@@ -119,175 +120,133 @@ public partial class GestionTiradasViewModel : ObservableObject
             Ocupado = true;
             Mensaje = "Cargando...";
             MostrarMensaje = true;
-
-            var previoId = IndiceCompeticion >= 0 && IndiceCompeticion < _competiciones.Count
-                ? _competiciones[IndiceCompeticion].Competicion.Id
-                : (Guid?)null;
-
-            _competiciones = (await _servicio.ObtenerCompeticionesAsync()).ToList();
-            _arbitrosActivos = (await _servicio.ObtenerArbitrosAsync()).ToList();
-
-            var indice = previoId is null ? -1 : _competiciones.FindIndex(r => r.Competicion.Id == previoId);
-            if (indice < 0)
-                indice = _competiciones.FindIndex(r => r.Pendientes > 0);
-            if (indice < 0 && _competiciones.Count > 0)
-                indice = 0;
-
-            _suprimir = true;
-            Etiquetas.Clear();
-            foreach (var r in _competiciones)
-                Etiquetas.Add(Etiqueta(r.Competicion));
-            IndiceCompeticion = -1;
-            IndiceCompeticion = indice;
-            _suprimir = false;
-
-            await ActualizarResumenAsync();
-            await CargarTiradasAsync();
+            await RecargarAsync();
         }
         catch (Exception ex)
         {
-            _suprimir = false;
             System.Diagnostics.Debug.WriteLine($"[GestionTiradas] {ex}");
-            Mensaje = $"No se han podido cargar las competiciones ({ex.GetType().Name}: {ex.Message})";
+            Mensaje = $"No se ha podido cargar la competición ({ex.GetType().Name}: {ex.Message})";
             MostrarMensaje = true;
         }
         finally
         {
             Ocupado = false;
         }
+    }
+
+    private async Task RecargarAsync()
+    {
+        Tiradas.Clear();
+
+        var competiciones = await _servicio.ObtenerCompeticionesAsync();
+        var resumenCompeticion = competiciones.FirstOrDefault(r => r.Competicion.Id == _competicionId);
+
+        if (resumenCompeticion is null)
+        {
+            _competicion = null;
+            PuedeDistribuir = false;
+            Titulo = "Competición";
+            Resumen = string.Empty;
+            Mensaje = "La competición ya no existe.";
+            MostrarMensaje = true;
+            return;
+        }
+
+        _competicion = resumenCompeticion.Competicion;
+        Titulo = Etiqueta(_competicion);
+
+        var lista = await _servicio.ObtenerTiradasAsync(_competicion.Id);
+
+        var maximo = _competicion.Modalidad?.PuntuacionMaxima;
+        foreach (var t in lista)
+            Tiradas.Add(new TiradaGestion(t, maximo, GuardarAsync, RechazarAsync));
+
+        ActualizarResumen();
+        PuedeDistribuir = _competicion.Estado != Competicion.EstadoCompeticiones.Finalizada && Tiradas.Count > 0;
+
+        Mensaje = "Esta competición todavía no tiene tiradas ni solicitudes.";
+        MostrarMensaje = Tiradas.Count == 0;
     }
 
     private static string Etiqueta(Competicion c)
         => $"{c.Modalidad?.Nombre ?? "Competición"}, {c.FechaCompeticion.ToString("d MMM yyyy", Es)}, {MisCompeticionesViewModel.Separar(c.Tipo.ToString())}";
 
-    private async Task CargarTiradasAsync()
+    private void ActualizarResumen()
     {
-        Tiradas.Clear();
-
-        if (IndiceCompeticion < 0 || IndiceCompeticion >= _competiciones.Count)
-        {
-            HayCompeticion = false;
-            Mensaje = "No hay competiciones.";
-            MostrarMensaje = true;
-            return;
-        }
-
-        var competicion = _competiciones[IndiceCompeticion].Competicion;
-        PrepararArbitros(competicion);
-
-        try
-        {
-            var lista = await _servicio.ObtenerTiradasAsync(competicion.Id);
-
-            if (IndiceCompeticion < 0 || IndiceCompeticion >= _competiciones.Count
-                || _competiciones[IndiceCompeticion].Competicion.Id != competicion.Id)
-                return;
-
-            var maximo = competicion.Modalidad?.PuntuacionMaxima;
-            Tiradas.Clear();
-            foreach (var t in lista)
-                Tiradas.Add(new TiradaGestion(t, maximo, GuardarAsync, RechazarAsync));
-
-            Mensaje = "Esta competición todavía no tiene tiradas ni solicitudes.";
-            MostrarMensaje = Tiradas.Count == 0;
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"[GestionTiradas] {ex}");
-            Mensaje = $"No se han podido cargar las tiradas ({ex.GetType().Name}: {ex.Message})";
-            MostrarMensaje = true;
-        }
+        var admitidos = Tiradas.Count(t => !t.Pendiente);
+        var pendientes = Tiradas.Count(t => t.Pendiente);
+        Resumen = pendientes == 0
+            ? $"{admitidos} admitido(s)"
+            : $"{admitidos} admitido(s) · {pendientes} solicitud(es) pendiente(s)";
     }
 
-    private static string NombreArbitro(Arbitro a)
-    {
-        var nombre = $"{a.Integrante?.Nombre} {a.Integrante?.Apellidos}".Trim();
-        return nombre.Length == 0 ? "Árbitro" : nombre;
-    }
-
-    private void PrepararArbitros(Competicion competicion)
-    {
-        HayCompeticion = true;
-        ArbitroError = ArbitroOk = string.Empty;
-
-        var opciones = new List<Arbitro?> { null };
-        opciones.AddRange(_arbitrosActivos);
-        var etiquetas = new List<string> { "Sin árbitro asignado" };
-        etiquetas.AddRange(_arbitrosActivos.Select(NombreArbitro));
-
-        var indice = 0;
-        var actual = competicion.Arbitro;
-        if (actual is not null)
-        {
-            indice = opciones.FindIndex(o => o?.Id == actual.Id);
-            if (indice < 0)
-            {
-                opciones.Add(actual);
-                etiquetas.Add($"{NombreArbitro(actual)} (de baja)");
-                indice = opciones.Count - 1;
-            }
-        }
-
-        _opcionesArbitro = opciones;
-        EtiquetasArbitros.Clear();
-        foreach (var e in etiquetas) EtiquetasArbitros.Add(e);
-        IndiceArbitro = -1;
-        IndiceArbitro = indice;
-    }
+    // ---------------- Distribución automática ----------------
 
     [RelayCommand]
-    private async Task GuardarArbitroAsync()
+    private async Task DistribuirAsync()
     {
-        if (Ocupado || IndiceCompeticion < 0 || IndiceCompeticion >= _competiciones.Count) return;
+        if (Ocupado || _competicion is null || !_authState.EsCoordinador) return;
 
-        ArbitroError = ArbitroOk = string.Empty;
+        Aviso = AvisoError = string.Empty;
 
-        if (IndiceArbitro < 0 || IndiceArbitro >= _opcionesArbitro.Count)
+        var admitidos = Tiradas.Count(t => !t.Pendiente);
+        var pendientes = Tiradas.Count(t => t.Pendiente);
+
+        var incluirPendientes = false;
+        if (pendientes > 0)
         {
-            ArbitroError = "Elige un árbitro, o «Sin árbitro asignado».";
-            return;
+            const string soloAdmitidos = "Solo los admitidos";
+            var tambienPendientes = $"Admitir también las {pendientes} solicitud(es) pendiente(s)";
+
+            var opciones = admitidos > 0
+                ? new[] { tambienPendientes, soloAdmitidos }
+                : new[] { tambienPendientes };
+
+            var elegido = await Shell.Current.DisplayActionSheetAsync(
+                "¿A quién se distribuye?", "Cancelar", null, opciones);
+
+            if (elegido == tambienPendientes) incluirPendientes = true;
+            else if (elegido != soloAdmitidos) return;   // canceló
         }
 
-        var competicion = _competiciones[IndiceCompeticion].Competicion;
-        var elegido = _opcionesArbitro[IndiceArbitro];
+        var total = admitidos + (incluirPendientes ? pendientes : 0);
+
+        var texto = await Shell.Current.DisplayPromptAsync(
+            "Distribuir tandas y puestos",
+            $"Se sortearán {total} deportista(s) en el menor número de tandas posible. " +
+            "Las tandas y puestos que ya hubiera se sustituyen.\n\n¿Cuántos puestos hay por tanda? (1 a 40)",
+            "Distribuir", "Cancelar", "40", 2, Keyboard.Numeric, "40");
+
+        if (texto is null) return;   // canceló
+
+        if (!int.TryParse(texto.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var puestos))
+        {
+            AvisoError = "Los puestos por tanda deben ser un número.";
+            return;
+        }
 
         try
         {
             Ocupado = true;
-            var resultado = await _servicio.AsignarArbitroAsync(competicion.Id, elegido?.Id);
+            var resultado = await _servicio.DistribuirAsync(_competicion.Id, puestos, incluirPendientes);
 
-            if (resultado.Correcto)
+            if (!resultado.Correcto)
             {
-                competicion.Arbitro = elegido;
-                ArbitroOk = resultado.Mensaje;
+                AvisoError = resultado.Mensaje;
+                return;
             }
-            else
-            {
-                ArbitroError = resultado.Mensaje;
-            }
+
+            await RecargarAsync();
+            Aviso = resultado.Mensaje;
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"[GestionTiradas] {ex}");
-            ArbitroError = $"No se ha podido guardar el árbitro ({ex.GetType().Name}: {ex.Message})";
+            AvisoError = $"No se ha podido distribuir ({ex.GetType().Name}: {ex.Message})";
         }
         finally
         {
             Ocupado = false;
-        }
-    }
-
-    private async Task ActualizarResumenAsync()
-    {
-        try
-        {
-            var n = await _servicio.ContarPendientesAsync();
-            Resumen = n == 0 ? "Sin solicitudes pendientes"
-                             : $"{n} {(n == 1 ? "solicitud pendiente" : "solicitudes pendientes")}";
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"[GestionTiradas] {ex}");
         }
     }
 
@@ -324,7 +283,7 @@ public partial class GestionTiradasViewModel : ObservableObject
                 item.PuntuacionTexto = puntuacion.ToString();
                 item.Pendiente = !item.Admitido;
                 item.MensajeOk = resultado.Mensaje;
-                await ActualizarResumenAsync();
+                ActualizarResumen();
             }
             else
             {
@@ -371,7 +330,7 @@ public partial class GestionTiradasViewModel : ObservableObject
                     Mensaje = "Esta competición todavía no tiene tiradas ni solicitudes.";
                     MostrarMensaje = true;
                 }
-                await ActualizarResumenAsync();
+                ActualizarResumen();
             }
             else
             {

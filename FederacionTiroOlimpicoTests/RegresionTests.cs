@@ -1,4 +1,4 @@
-using FederacionTiroOlimpicoEntity;
+﻿using FederacionTiroOlimpicoEntity;
 using FederacionTiroOlimpicoMaui.Services;
 using FederacionTiroOlimpicoMaui.ViewModels;
 using FederacionTiroOlimpicoModelo;
@@ -202,6 +202,64 @@ public sealed class RegresionTests : IDisposable
     {
         var t = CrearTirada(CrearCompeticion(), admitido: false, puntuacion: 300);
         Assert.False((await Tiradas().RechazarAsync(t.Id)).Correcto);
+    }
+
+    private void CrearDeportistas(Competicion c, int admitidos, int pendientes)
+    {
+        using var db = Db();
+        for (var i = 0; i < admitidos + pendientes; i++)
+        {
+            var integrante = NuevoIntegrante($"tirador{i}");
+            var deportista = new Deportista { IntegranteId = integrante.Id, Categoria = Deportista.CategoriaDeportiva.Veterano };
+            db.AddRange(integrante, deportista, new Tirada
+            {
+                CompeticionId = c.Id, DeportistaId = deportista.Id, Admitido = i < admitidos
+            });
+        }
+        db.SaveChanges();
+    }
+
+    [Theory]
+    [InlineData(45, 0, 40, false, 2, 23)]   // 45 tiradores, 40 puestos: 2 tandas de 23 y 22
+    [InlineData(10, 5, 40, true, 1, 15)]    // las solicitudes pendientes también entran
+    [InlineData(10, 5, 4, false, 3, 4)]     // solo admitidos: 10 en 3 tandas de 4, 3 y 3
+    public async Task La_distribucion_automatica_reparte_sin_repetir_puestos(
+        int admitidos, int pendientes, int puestos, bool incluirPendientes, int tandas, int maxPorTanda)
+    {
+        var c = CrearCompeticion();
+        CrearDeportistas(c, admitidos, pendientes);
+
+        var resultado = await Tiradas().DistribuirAsync(c.Id, puestos, incluirPendientes);
+        Assert.True(resultado.Correcto, resultado.Mensaje);
+
+        using var db = Db();
+        var tiradas = db.Set<Tirada>().Where(t => t.CompeticionId == c.Id).ToList();
+        var colocadas = tiradas.Where(t => t.Admitido).ToList();
+
+        Assert.Equal(admitidos + (incluirPendientes ? pendientes : 0), colocadas.Count);
+        Assert.Equal(colocadas.Count, colocadas.Select(t => (t.Tanda, t.Puesto)).Distinct().Count());
+        Assert.Equal(tandas, colocadas.Max(t => t.Tanda));
+        Assert.All(colocadas, t => Assert.InRange(t.Puesto, 1, maxPorTanda));
+        Assert.All(colocadas.GroupBy(t => t.Tanda),
+            g => Assert.Equal(Enumerable.Range(1, g.Count()), g.Select(t => t.Puesto).OrderBy(p => p)));
+        var tamanos = colocadas.GroupBy(t => t.Tanda).Select(g => g.Count()).ToList();
+        Assert.True(tamanos.Max() - tamanos.Min() <= 1, "Las tandas deben quedar equilibradas");
+    }
+
+    [Fact]
+    public async Task No_se_distribuye_si_ya_hay_puntuaciones_o_esta_finalizada()
+    {
+        var conResultado = CrearCompeticion();
+        CrearTirada(conResultado, puntuacion: 500);
+        Assert.False((await Tiradas().DistribuirAsync(conResultado.Id, 40, false)).Correcto);
+
+        var finalizada = CrearCompeticion(estado: Competicion.EstadoCompeticiones.Finalizada);
+        CrearTirada(finalizada);
+        Assert.False((await Tiradas().DistribuirAsync(finalizada.Id, 40, false)).Correcto);
+
+        var vacia = CrearCompeticion();
+        Assert.False((await Tiradas().DistribuirAsync(vacia.Id, 40, false)).Correcto);
+        Assert.False((await Tiradas().DistribuirAsync(vacia.Id, 41, false)).Correcto);
     }
 
     [Fact]

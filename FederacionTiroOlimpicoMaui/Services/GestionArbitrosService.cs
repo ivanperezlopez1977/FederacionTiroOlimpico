@@ -210,7 +210,7 @@ public class GestionArbitrosService : IGestionArbitrosService
 
             if (competiciones > 0)
                 return new(false, $"{nombre} es el árbitro de {competiciones} competición(es). " +
-                                  "Asigna otro árbitro desde «Gestionar competición» antes de quitarle esta condición.");
+                                  "Asigna otro árbitro desde «Gestionar competiciones» (Modificar) antes de quitarle esta condición.");
 
             _context.Remove(arbitro);
 
