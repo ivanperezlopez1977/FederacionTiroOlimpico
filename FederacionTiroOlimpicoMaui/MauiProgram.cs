@@ -97,20 +97,7 @@ public static class MauiProgram
         builder.Logging.AddDebug();
 #endif
 
-        bool isNuevaMigracion = bool.Parse(builder.Configuration["Inicio:NuevaMigracion"] ?? "false");
-
-        if (isNuevaMigracion)
-        {
-            builder.Configuration["Inicio:NuevaMigracion"] = "false";
-
-            var opciones = new DbContextOptionsBuilder<FederacionTiroOlimpicoContexto>();
-            opciones.UsarMySql(builder.Configuration, claveHost);
-
-            using var contexto = new FederacionTiroOlimpicoContexto(opciones.Options);
-            contexto.Database.Migrate(); // aplica migraciones pendientes, crea la BD si no existe
-            DbSeeder.Seed(contexto);
-        }
-
+        // El esquema y los datos de prueba se gestionan con FederacionTiroOlimpicoConsola (ver README)
         return builder.Build();
     }
 }

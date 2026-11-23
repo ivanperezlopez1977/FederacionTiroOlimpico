@@ -6,6 +6,16 @@ namespace FederacionTiroOlimpicoEntity
 {
     public static class DbSeeder
     {
+        // Plantilla mínima: un director, un coordinador y tres deportistas.
+        private static readonly Integrante.Perfil[] Perfiles =
+        [
+            Integrante.Perfil.Director,
+            Integrante.Perfil.Coordinador,
+            Integrante.Perfil.Deportista,
+            Integrante.Perfil.Deportista,
+            Integrante.Perfil.Deportista
+        ];
+
         public static void Seed(FederacionTiroOlimpicoContexto context)
         {
             if (context.IntegranteDB.Any())
@@ -17,27 +27,32 @@ namespace FederacionTiroOlimpicoEntity
                 .RuleFor(i => i.Nombre, f => f.Name.FirstName())
                 .RuleFor(i => i.FechaAlta, f => f.Date.Past(5))
                 .RuleFor(i => i.Apellidos, f => f.Name.LastName())
-                .RuleFor(i => i.PerfilUsuario, f => f.PickRandom<Integrante.Perfil>())
                 .RuleFor(i => i.FechaNacimiento, f => f.Date.Past(30, DateTime.Now.AddYears(-18)))
                 .RuleFor(i => i.Direccion, f => f.Address.FullAddress())
                 .RuleFor(i => i.Telefono, f => f.Phone.PhoneNumber())
                 .RuleFor(i => i.Email, f => f.Internet.Email());
-            var integrantes = integranteFaker.Generate(10);
-            int conta = 0;
-            integrantes.ForEach(x =>
+
+            var integrantes = integranteFaker.Generate(Perfiles.Length);
+
+            // Usuarios: usuario-Director-0, usuario-Coordinador-0, usuario-Deportista-0..2
+            var contadores = new Dictionary<Integrante.Perfil, int>();
+            for (var i = 0; i < integrantes.Count; i++)
             {
-                x.Usuario = $"usuario-{x.PerfilUsuario}-{conta++}";
-                x.EstablecerPassword("1234");
-            });
+                var perfil = Perfiles[i];
+                var n = contadores.GetValueOrDefault(perfil);
+                contadores[perfil] = n + 1;
+
+                integrantes[i].PerfilUsuario = perfil;
+                integrantes[i].Usuario = $"usuario-{perfil}-{n}";
+                integrantes[i].EstablecerPassword("1234");
+            }
+
             context.IntegranteDB?.AddRange(integrantes);
             context.SaveChanges();
 
-            var integrantesBarajados = integrantes.OrderBy(_ => Guid.NewGuid()).ToList();
-            var integrantesDeportistas = integrantesBarajados.Take(5).ToList();
-            var integrantesArbitros = integrantesBarajados.Skip(5).Take(2).ToList();
-
             var rutaJson = Path.Combine(AppContext.BaseDirectory, "", ".\\modalidades.json");
             var json = File.ReadAllText(rutaJson);
+
             var modalidadesJson = JsonSerializer.Deserialize<List<ModalidadSeed>>(json);
 
             // Crear instancias de Modalidad a partir de los datos del JSON
@@ -49,12 +64,14 @@ namespace FederacionTiroOlimpicoEntity
                 TipoArma = m.TipoArma,
                 Olimpica = m.Olimpica
             }).ToList();
+
             context.ModalidadDB?.AddRange(modalidades);
             context.SaveChanges();
 
-            // Crear instancias de Deportista y Árbitro a partir de los Integrantes
+            // Ficha de deportista para todos: en la aplicación, todo integrante es además deportista
+            // (GestionIntegrantesService crea la ficha al dar de alta). Así pueden inscribirse a mano.
             var faker = new Faker();
-            var deportistas = integrantesDeportistas.Select(integrante => new Deportista
+            var deportistas = integrantes.Select(integrante => new Deportista
             {
                 Id = Guid.NewGuid(),
                 IntegranteId = integrante.Id,
@@ -64,50 +81,20 @@ namespace FederacionTiroOlimpicoEntity
             context.DeportistaDB?.AddRange(deportistas);
             context.SaveChanges();
 
-            // Árbitros
-            var arbitros = integrantesArbitros.Select(integrante => new Arbitro
-            {
-                Id = Guid.NewGuid(),
-                IntegranteId = integrante.Id
-            }).ToList();
-
-            context.ArbitroDB?.AddRange(arbitros);
-            context.SaveChanges();
-
+            // Competiciones futuras y abiertas, sin árbitro ni tiradas: las inscripciones se hacen a mano
             var competicionFaker = new Faker<Competicion>()
                 .RuleFor(c => c.Id, f => Guid.NewGuid())
-                .RuleFor(c => c.FechaCompeticion, f => f.Date.Future())
+                // Al menos dos semanas vista: el plazo de inscripción (7 días antes) sigue abierto
+                .RuleFor(c => c.FechaCompeticion, f => DateTime.Today.AddDays(f.Random.Int(14, 180)))
                 .RuleFor(c => c.Tipo, f => f.PickRandom<Competicion.TipoCompeticiones>())
                 .RuleFor(c => c.ModalidadId, f => f.PickRandom(modalidades).Id);
 
             var competiciones = competicionFaker.Generate(10);
             context.CompeticionDB?.AddRange(competiciones);
             context.SaveChanges();
-
-            var tiradaFaker = new Faker<Tirada>()
-                .RuleFor(i => i.Id, f => Guid.NewGuid())
-                .RuleFor(i => i.Tanda, f => f.Random.Int(1, 5))
-                .RuleFor(i => i.Puesto, f => f.Random.Int(1, 20))
-                .RuleFor(i => i.Puntuacion, f => f.Random.Int(0, 600))
-                .RuleFor(i => i.CompeticionId, f => f.PickRandom(competiciones).Id)
-                .RuleFor(i => i.DeportistaId, f => f.PickRandom(deportistas).Id);
-
-
-            var inscripciones = tiradaFaker.Generate(20);
-            inscripciones.ForEach(x =>
-            {
-                if (x.Puntuacion > 0)
-                    x.Admitido = true;
-            });
-
-            context.TiradaDB?.AddRange(inscripciones);
-            context.SaveChanges();
         }
     }
 
-    /// <summary>
-    /// Clase auxiliar para cargar las modalidades desde un archivo JSON
-    /// </summary>
     public class ModalidadSeed
     {
         public string Nombre { get; set; }

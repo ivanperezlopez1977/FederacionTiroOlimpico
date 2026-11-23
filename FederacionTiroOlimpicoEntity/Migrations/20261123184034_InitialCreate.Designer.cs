@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FederacionTiroOlimpicoEntity.Migrations
 {
     [DbContext(typeof(FederacionTiroOlimpicoContexto))]
-    [Migration("20261122200804_IntegridadDatos")]
-    partial class IntegridadDatos
+    [Migration("20261123184034_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

@@ -161,13 +161,13 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                         column: x => x.CompeticionId,
                         principalTable: "Competiciones",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Tiradas_Deportistas_DeportistaId",
                         column: x => x.DeportistaId,
                         principalTable: "Deportistas",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -191,6 +191,12 @@ namespace FederacionTiroOlimpicoEntity.Migrations
                 name: "IX_Deportistas_IntegranteId",
                 table: "Deportistas",
                 column: "IntegranteId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Integrantes_Usuario",
+                table: "Integrantes",
+                column: "Usuario",
                 unique: true);
 
             migrationBuilder.CreateIndex(

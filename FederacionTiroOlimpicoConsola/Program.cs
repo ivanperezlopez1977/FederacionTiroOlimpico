@@ -1,217 +1,166 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿// Administración de la base de datos: crea/actualiza el esquema y carga los datos de prueba.
+// Usa la cuenta de administrador de appsettings.Admin.json (ver README); la app MAUI no migra.
 
 using FederacionTiroOlimpicoEntity;
-using FederacionTiroOlimpicoModelo;
 using Microsoft.EntityFrameworkCore;
-using Newtonsoft.Json.Linq;
 
-ConsoleKeyInfo key;
+var interactiva = !Console.IsInputRedirected && !Console.IsOutputRedirected;
 
-using FederacionTiroOlimpicoContexto contexto = new FederacionTiroOlimpicoContextoFactory().CreateDbContext(args);
-contexto.Database.Migrate(); // aplica migraciones pendientes, crea la BD si no existe
-DbSeeder.Seed(contexto);
-
-do
+while (true)
 {
-    Console.Clear();
-    Console.WriteLine("Aplicación de test\n");
-    Console.WriteLine("Inserte la opción de menú que desee: ");
-    Console.WriteLine("1 - Insertar valores en las tablas.");
-    Console.WriteLine("2 - Truncar las tablas");
-    Console.WriteLine("3 - Seleccionar lista de integrantes");
-    Console.WriteLine("Escape - Salir de la ejecución (pulse dos veces para cerrar la ventana)");
+    if (interactiva)
+        Console.Clear();
 
-    key = Console.ReadKey();
-    Console.Write('\n');
+    Console.WriteLine("=== Federación de Tiro Olímpico · Administración de la base de datos ===");
+    Console.WriteLine();
+    MostrarEstado();
+    Console.WriteLine();
+    Console.WriteLine("  1. Crear o actualizar la base de datos (aplica las migraciones pendientes)");
+    Console.WriteLine("  2. Cargar datos de prueba (solo si la base de datos está vacía)");
+    Console.WriteLine("  3. Empezar de cero: borrar la base de datos, crearla y cargar datos de prueba");
+    Console.WriteLine("  0. Salir");
+    Console.WriteLine();
+    Console.Write("Opción: ");
 
-    switch (key.KeyChar)
-    {
-        case '1':
-            InsertarValores();
-            break;
-        case '2':
-            TruncarValores();
-            break;
-        case '3':
-            SeleccionarIntegrantes();
-            break;
-    }
-}
-while (key.Key != ConsoleKey.Escape);
+    var opcion = Console.ReadLine()?.Trim();
+    if (opcion is null or "0")
+        break;
 
-/// <summary>
-/// Inserta valores creados aleatoriamente para pruebas
-/// </summary>
-void InsertarValores()
-{
+    Console.WriteLine();
     try
     {
-        Random random = new Random();
-
-        JObject json = JObject.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "ValoresTablas", "DatosDePrueba.json")));
-
-        var integrantes = json["integrantes"].ToList();
-
-        Console.WriteLine("Añadiendo integrantes");
-
-        foreach (var i in integrantes)
+        switch (opcion)
         {
-            Integrante integrante = i.ToObject<Integrante>();
-            integrante.FechaAlta = DateTime.Now;
-            integrante.EstablecerPassword(integrante.Password); // el JSON la trae sin hash
-
-            if (!contexto.IntegranteDB.Any(x => x.Usuario == integrante.Usuario))
-            {
-                _ = contexto.IntegranteDB.Add(integrante);
-                Console.WriteLine("Nuevo integrante añadido");
-            }
+            case "1": CrearOActualizar(); break;
+            case "2": CargarDatosDePrueba(); break;
+            case "3": EmpezarDeCero(); break;
+            default: Console.WriteLine("Opción no válida."); break;
         }
-        _ = contexto.SaveChanges();
-
-        var modalidades = json["modalidades"].ToList();
-
-        foreach (var m in modalidades)
-        {
-            Modalidad modalidad = m.ToObject<Modalidad>();
-
-            if (!contexto.ModalidadDB.Any(x => x.Nombre == modalidad.Nombre))
-            {
-                contexto.ModalidadDB.Add(modalidad);
-            }
-        }
-        _ = contexto.SaveChanges();
-
-        List<Guid> idIntegrantes = contexto.IntegranteDB.Select(x => x.Id).ToList();
-
-        //Deportistas
-        var yaDeportistas = contexto.DeportistaDB.Select(x => x.IntegranteId).ToHashSet();
-
-        foreach (var i in idIntegrantes.Where(x => !yaDeportistas.Contains(x)))
-        {
-            Deportista deportista = new Deportista
-            {
-                IntegranteId = i,
-                Categoria = Deportista.CategoriaDeportiva.Senior
-            };
-
-            _ = contexto.Add(deportista);
-        }
-        _ = contexto.SaveChanges();
-
-        //Árbitros
-        if (!contexto.ArbitroDB.Any())
-        {
-            foreach (var idIntegrante in idIntegrantes.OrderBy(_ => random.Next()).Take(idIntegrantes.Count / 3))
-            {
-                Arbitro arbitro = new Arbitro
-                {
-                    IntegranteId = idIntegrante,
-                    AltaArbitro = DateTime.Now,
-                    LicenciaFederativaNacional = "N_Licencia" + random.Next(1000, 9999).ToString(),
-                    LicenciaFederativaInternacional = "I_Licencia" + random.Next(1000, 9999).ToString()
-                };
-
-                _ = contexto.ArbitroDB.Add(arbitro);
-            }
-        }
-        _ = contexto.SaveChanges();
-
-        //Competiciones
-        if (!contexto.CompeticionDB.Any())
-        {
-            List<Guid> idModalidades = contexto.ModalidadDB.Select(x => x.Id).ToList();
-
-            int numeroCompeticiones = random.Next(20, 70);
-
-            for (int i = 0; i < numeroCompeticiones; i++)
-            {
-                Competicion competicion = new Competicion
-                {
-                    FechaCompeticion = DateTime.Now.AddDays(random.Next(5, 30)),
-                    Tipo = Competicion.TipoCompeticiones.Preparatoria,
-                    ModalidadId = idModalidades[random.Next(idModalidades.Count)]
-                };
-
-                _ = contexto.CompeticionDB.Add(competicion);
-            }
-            _ = contexto.SaveChanges();
-
-            if (!contexto.TiradaDB.Any())
-            {
-                List<Guid> idCompeticiones = contexto.CompeticionDB.Select(x => x.Id).ToList();
-                List<Guid> idDeportista = contexto.DeportistaDB.Select(x => x.Id).ToList();
-
-                var combinaciones = idCompeticiones
-                    .SelectMany(c => idDeportista.Select(d => (Competicion: c, Deportista: d)))
-                    .OrderBy(_ => random.Next())
-                    .Take(idIntegrantes.Count * 3)
-                    .ToList();
-
-                for (int i = 0; i < combinaciones.Count; i++)
-                {
-                    Tirada inscripcion = new Tirada
-                    {
-                        CompeticionId = combinaciones[i].Competicion,
-                        DeportistaId = combinaciones[i].Deportista,
-                        Admitido = true,
-                        Puesto = i % 40 + 1,
-                        Tanda = i / 40 + 1
-                    };
-
-                    _ = contexto.TiradaDB.Add(inscripcion);
-                }
-                _ = contexto.SaveChanges();
-            }
-        }
-
-        Console.WriteLine("Datos insertados. Presione cualquier tecla para continuar...");
-        Console.ReadKey();
     }
     catch (Exception ex)
     {
-        Console.WriteLine(ex.GetBaseException().Message);
-        Console.ReadKey();
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine($"Error: {ex.GetBaseException().Message}");
+        Console.ResetColor();
     }
+
+    Pausa();
 }
 
-/// <summary>
-/// Borra los datos de todas las tablas
-/// </summary>
-void TruncarValores()
-{
-    Console.WriteLine("¿Desea continuar (S/N)?");
-    key = Console.ReadKey();
+static FederacionTiroOlimpicoContexto NuevoContexto()
+    => new FederacionTiroOlimpicoContextoFactory().CreateDbContext([]);
 
-    if (key.KeyChar == 'S' || key.KeyChar == 's')
+static void MostrarEstado()
+{
+    try
     {
-        // Orden impuesto por las claves foráneas (TRUNCATE no las admite)
-        using (var transaccion = contexto.Database.BeginTransaction())
+        using var contexto = NuevoContexto();
+        var conexion = contexto.Database.GetDbConnection();
+        Console.WriteLine($"Servidor:      {conexion.DataSource}  ·  Base de datos: {conexion.Database}");
+
+        if (contexto.Database.HasPendingModelChanges())
+            Escribir(ConsoleColor.Yellow,
+                "Aviso:         el modelo tiene cambios sin migración. Crea una con 'dotnet ef migrations add' (ver README).");
+
+        if (!contexto.Database.CanConnect())
         {
-            contexto.TiradaDB.ExecuteDelete();
-            contexto.CompeticionDB.ExecuteDelete();
-            contexto.ArbitroDB.ExecuteDelete();
-            contexto.DeportistaDB.ExecuteDelete();
-            contexto.ModalidadDB.ExecuteDelete();
-            contexto.IntegranteDB.ExecuteDelete();
-            transaccion.Commit();
+            Escribir(ConsoleColor.Yellow, "Estado:        la base de datos no existe todavía → opción 1 o 3.");
+            return;
         }
-        contexto.ChangeTracker.Clear();
 
-        Console.WriteLine("Datos borrados");
+        var pendientes = contexto.Database.GetPendingMigrations().ToList();
+        if (pendientes.Count > 0)
+        {
+            Escribir(ConsoleColor.Yellow, $"Estado:        {pendientes.Count} migración(es) pendiente(s) → opción 1.");
+            return;
+        }
+
+        Escribir(ConsoleColor.Green, "Estado:        esquema al día.");
+        Console.WriteLine(
+            $"Datos:         {contexto.IntegranteDB.Count()} integrantes · {contexto.DeportistaDB.Count()} deportistas · " +
+            $"{contexto.ArbitroDB.Count()} árbitros · {contexto.ModalidadDB.Count()} modalidades · " +
+            $"{contexto.CompeticionDB.Count()} competiciones · {contexto.TiradaDB.Count()} tiradas");
+    }
+    catch (Exception ex)
+    {
+        Escribir(ConsoleColor.Red, $"No se puede conectar: {ex.GetBaseException().Message}");
+        Console.WriteLine("Comprueba que MySQL está arrancado y las credenciales de appsettings.Admin.json.");
     }
 }
 
-/// <summary
-/// Ejemplo de lista
-/// </summary>
-void SeleccionarIntegrantes()
+static void CrearOActualizar()
 {
-    List<Integrante> integrantes = contexto.IntegranteDB.ToList();
+    using var contexto = NuevoContexto();
+    var pendientes = contexto.Database.CanConnect()
+        ? contexto.Database.GetPendingMigrations().ToList()
+        : contexto.Database.GetMigrations().ToList();
 
-    foreach (Integrante integrante in integrantes)
+    if (pendientes.Count == 0)
     {
-        Console.WriteLine("{0}, {1} - {2}", integrante.Apellidos, integrante.Nombre, integrante.PerfilUsuario);
+        Console.WriteLine("La base de datos ya está al día. No hay nada que aplicar.");
+        return;
     }
 
-    Console.ReadKey();
+    foreach (var migracion in pendientes)
+        Console.WriteLine($"  · {migracion}");
+
+    contexto.Database.Migrate();
+    Escribir(ConsoleColor.Green, $"Aplicadas {pendientes.Count} migración(es).");
+}
+
+static void CargarDatosDePrueba()
+{
+    using var contexto = NuevoContexto();
+    if (!contexto.Database.CanConnect() || contexto.Database.GetPendingMigrations().Any())
+    {
+        Console.WriteLine("Primero crea o actualiza la base de datos (opción 1).");
+        return;
+    }
+
+    if (contexto.IntegranteDB.Any())
+    {
+        Console.WriteLine("La base de datos ya tiene datos; no se carga nada para no duplicarlos.");
+        Console.WriteLine("Si quieres volver a los datos de prueba, usa la opción 3.");
+        return;
+    }
+
+    DbSeeder.Seed(contexto);
+    Escribir(ConsoleColor.Green, "Datos de prueba cargados.");
+    Console.WriteLine("Usuarios: usuario-Director-0, usuario-Coordinador-0, usuario-Deportista-0..2 · contraseña: 1234");
+}
+
+static void EmpezarDeCero()
+{
+    using (var contexto = NuevoContexto())
+    {
+        var nombre = contexto.Database.GetDbConnection().Database;
+        Escribir(ConsoleColor.Yellow, $"Se borrará la base de datos '{nombre}' con TODOS sus datos.");
+        Console.Write("Escribe BORRAR para confirmar: ");
+        if (Console.ReadLine()?.Trim() != "BORRAR")
+        {
+            Console.WriteLine("Cancelado. No se ha borrado nada.");
+            return;
+        }
+
+        contexto.Database.EnsureDeleted();
+        Console.WriteLine("Base de datos borrada.");
+    }
+
+    CrearOActualizar();
+    CargarDatosDePrueba();
+}
+
+static void Escribir(ConsoleColor color, string texto)
+{
+    Console.ForegroundColor = color;
+    Console.WriteLine(texto);
+    Console.ResetColor();
+}
+
+static void Pausa()
+{
+    Console.WriteLine();
+    Console.Write("Pulsa Intro para volver al menú...");
+    if (Console.ReadLine() is null)
+        Environment.Exit(0);
 }
