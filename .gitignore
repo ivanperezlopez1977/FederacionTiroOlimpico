@@ -366,3 +366,4 @@ FodyWeavers.xsd
 # Credenciales locales
 appsettings.Local.json
 appsettings.Admin.json
+/Filemon.png
