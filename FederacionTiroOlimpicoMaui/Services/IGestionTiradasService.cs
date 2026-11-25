@@ -7,7 +7,7 @@ public record ResultadoGestion(bool Correcto, string Mensaje);
 
 public interface IGestionTiradasService
 {
-    // Todas las competiciones; primero las que tienen solicitudes pendientes.
+    // Todas las competiciones, de la más reciente a la más antigua.
     Task<IReadOnlyList<ResumenCompeticion>> ObtenerCompeticionesAsync();
 
     // Tiradas de una competición con el deportista y su integrante cargados (pendientes primero).

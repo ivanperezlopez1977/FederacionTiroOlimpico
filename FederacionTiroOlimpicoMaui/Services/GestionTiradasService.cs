@@ -80,8 +80,7 @@ public class GestionTiradasService : IGestionTiradasService
 
         return competiciones
             .Select(c => new ResumenCompeticion(c, pendientes.GetValueOrDefault(c.Id)))
-            .OrderByDescending(r => r.Pendientes > 0)
-            .ThenByDescending(r => r.Competicion.FechaCompeticion)
+            .OrderByDescending(r => r.Competicion.FechaCompeticion)
             .ToList();
     }
 
