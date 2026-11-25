@@ -18,7 +18,9 @@
                     </MultiBinding>
                 </controls:CabeceraPagina.Titulo>
             </controls:CabeceraPagina>
-            
+
+            <controls:AvatarIntegrante Tamano="128" HorizontalOptions="Center"
+                                       Foto="{Binding Foto}" Nombre="{Binding NombreAvatar}" />
 
             <Border Style="{StaticResource FichaFederacion}">
                 <VerticalStackLayout>

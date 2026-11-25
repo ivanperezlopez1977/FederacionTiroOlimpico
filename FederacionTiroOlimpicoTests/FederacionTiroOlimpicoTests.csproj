@@ -23,7 +23,7 @@
 
   <!-- Código de la app sin dependencias de MAUI: se enlaza porque una app MAUI no se puede referenciar desde net10.0 -->
   <ItemGroup>
-    <Compile Include="..\FederacionTiroOlimpicoMaui\Services\*.cs" Exclude="..\FederacionTiroOlimpicoMaui\Services\Tema.cs" LinkBase="App\Services" />
+    <Compile Include="..\FederacionTiroOlimpicoMaui\Services\*.cs" Exclude="..\FederacionTiroOlimpicoMaui\Services\Tema.cs;..\FederacionTiroOlimpicoMaui\Services\SelectorFoto.cs" LinkBase="App\Services" />
     <Compile Include="..\FederacionTiroOlimpicoMaui\AuthState.cs" Link="App\AuthState.cs" />
     <Compile Include="..\FederacionTiroOlimpicoMaui\ViewModels\InformacionPersonalViewModel.cs" Link="App\InformacionPersonalViewModel.cs" />
   </ItemGroup>

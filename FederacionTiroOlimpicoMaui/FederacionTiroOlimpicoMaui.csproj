@@ -101,6 +101,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiXaml Update="Controls\AvatarIntegrante.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Controls\BotonTema.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

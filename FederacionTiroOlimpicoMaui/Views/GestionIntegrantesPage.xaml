@@ -76,15 +76,19 @@
                             <DataTemplate x:DataType="vm:IntegranteFila">
                                 <Border Style="{StaticResource FichaFederacion}" Padding="20,14">
                                     <VerticalStackLayout Spacing="10">
-                                        <VerticalStackLayout Spacing="2">
-                                            <Label Text="{Binding NombreCompleto}" FontSize="18" FontAttributes="Bold"
-                                                   TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
-                                            <Label Text="{Binding Detalle}" Style="{StaticResource EtiquetaCampo}" />
-                                            <Label Text="{Binding EstadoBaja}"
-                                                   IsVisible="{Binding EstaDeBaja}"
-                                                   FontSize="14" FontAttributes="Bold"
-                                                   TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
-                                        </VerticalStackLayout>
+                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                                            <controls:AvatarIntegrante Tamano="52" VerticalOptions="Center"
+                                                                       Foto="{Binding Foto}" Nombre="{Binding NombreAvatar}" />
+                                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                                <Label Text="{Binding NombreCompleto}" FontSize="18" FontAttributes="Bold"
+                                                       TextColor="{AppThemeBinding Light={StaticResource FedTintaClaro}, Dark={StaticResource FedTintaOscuro}}" />
+                                                <Label Text="{Binding Detalle}" Style="{StaticResource EtiquetaCampo}" />
+                                                <Label Text="{Binding EstadoBaja}"
+                                                       IsVisible="{Binding EstaDeBaja}"
+                                                       FontSize="14" FontAttributes="Bold"
+                                                       TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+                                            </VerticalStackLayout>
+                                        </Grid>
 
                                         <HorizontalStackLayout Spacing="10">
                                             <Button Text="Modificar" Style="{StaticResource BotonSecundario}"
@@ -113,6 +117,25 @@
                     <Border Style="{StaticResource FichaFederacion}" Padding="20,16">
                         <VerticalStackLayout Spacing="14">
                             <Label Text="Datos personales" Style="{StaticResource TituloGrupo}" />
+
+                            <!-- Foto: avatar con iniciales si no hay -->
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+                                <controls:AvatarIntegrante Tamano="104" VerticalOptions="Center"
+                                                           Foto="{Binding Foto}" Nombre="{Binding NombreAvatar}" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                                    <Button Text="Hacer foto" Style="{StaticResource BotonSecundario}"
+                                            Padding="20,0" HorizontalOptions="Start"
+                                            Command="{Binding HacerFotoCommand}"
+                                            IsVisible="{Binding PuedeHacerFoto}" />
+                                    <Button Text="Elegir foto…" Style="{StaticResource BotonSecundario}"
+                                            Padding="20,0" HorizontalOptions="Start"
+                                            Command="{Binding ElegirFotoCommand}" />
+                                    <Button Text="Quitar foto" Style="{StaticResource BotonSecundario}"
+                                            Padding="20,0" HorizontalOptions="Start"
+                                            Command="{Binding QuitarFotoCommand}"
+                                            IsVisible="{Binding TieneFoto}" />
+                                </VerticalStackLayout>
+                            </Grid>
 
                             <VerticalStackLayout Spacing="2">
                                 <Label Text="Nombre" Style="{StaticResource EtiquetaCampo}" />

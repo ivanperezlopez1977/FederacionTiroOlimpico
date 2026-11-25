@@ -32,6 +32,10 @@ namespace FederacionTiroOlimpicoMaui.ViewModels
         [ObservableProperty]
         private string categoria = string.Empty;
 
+        [ObservableProperty]
+        private byte[]? foto;
+
+        public string NombreAvatar => $"{Nombre} {Apellidos}";
 
         private readonly AuthState _authState;
 
@@ -54,6 +58,8 @@ namespace FederacionTiroOlimpicoMaui.ViewModels
             FechaNacimiento = integrante?.FechaNacimiento.ToString("dd-MM-yyyy") ?? string.Empty;
             FechaAlta = integrante?.FechaAlta.ToString("dd-MM-yyyy") ?? string.Empty;
             Categoria = integrante?.Deportista?.Categoria.ToString() ?? "N/A";
+            Foto = integrante?.Foto;
+            OnPropertyChanged(nameof(NombreAvatar));
         }
     }
 }

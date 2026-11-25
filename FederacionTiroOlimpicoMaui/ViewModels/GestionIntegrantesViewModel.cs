@@ -15,6 +15,8 @@ public partial class IntegranteFila : ObservableObject
     public bool EstaDeBaja { get; }
     public string EstadoBaja { get; }
     public bool PuedeDarBaja { get; }
+    public byte[]? Foto { get; }
+    public string NombreAvatar { get; }
 
     public IRelayCommand EditarCommand { get; }
     public IRelayCommand BajaCommand { get; }
@@ -32,6 +34,8 @@ public partial class IntegranteFila : ObservableObject
         EstaDeBaja = r.FechaBaja is not null;
         EstadoBaja = r.FechaBaja is { } f ? $"Baja desde el {f:dd/MM/yyyy}" : string.Empty;
         PuedeDarBaja = !EstaDeBaja && !esUsuarioActual;
+        Foto = r.Foto;
+        NombreAvatar = $"{r.Nombre} {r.Apellidos}";
 
         EditarCommand = new AsyncRelayCommand(() => editar(this));
         BajaCommand = new AsyncRelayCommand(() => baja(this));
@@ -43,6 +47,11 @@ public partial class GestionIntegrantesViewModel : ObservableObject
 {
     private const int LongitudMinimaPassword = 8;
     private const int LongitudMaximaPassword = 72;   // BCrypt solo usa los primeros 72 bytes
+
+    // La foto se reduce antes de guardarla: un retrato de 600 px en JPEG ocupa unas decenas de KB
+    private const int LadoMaximoFoto = 600;
+    private const int CalidadFoto = 80;
+    private const int TamanoMaximoFoto = 2 * 1024 * 1024;   // red de seguridad si la plataforma no reduce
 
     // El orden de estas listas es el de los selectores de la pantalla
     private static readonly Integrante.Perfil[] PerfilesDisponibles =
@@ -83,8 +92,18 @@ public partial class GestionIntegrantesViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(PerfilEditable))]
     private Guid? idEdicion;
 
-    [ObservableProperty] private string nombre = string.Empty;
-    [ObservableProperty] private string apellidos = string.Empty;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NombreAvatar))]
+    private string nombre = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NombreAvatar))]
+    private string apellidos = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TieneFoto))]
+    private byte[]? foto;
+
     [ObservableProperty] private DateTime fechaNacimiento = new(2000, 1, 1);
     [ObservableProperty] private string email = string.Empty;
     [ObservableProperty] private string telefono = string.Empty;
@@ -108,6 +127,12 @@ public partial class GestionIntegrantesViewModel : ObservableObject
     public string AyudaPassword => EsEdicion
         ? "Déjala en blanco para no cambiarla. Si la rellenas, mínimo 8 caracteres."
         : "Mínimo 8 caracteres. El integrante podrá cambiarla desde «Cambiar contraseña».";
+
+    public string NombreAvatar => $"{Nombre} {Apellidos}";
+    public bool TieneFoto => Foto is { Length: > 0 };
+
+    // La cámara solo se ofrece en móvil; en Windows se elige un archivo
+    public bool PuedeHacerFoto => SelectorFoto.PuedeHacerFoto;
 
     // Nadie puede cambiarse a sí mismo el perfil
     public bool PerfilEditable => !(IdEdicion is { } id && id == _authState.IntegranteActual?.Id);
@@ -203,7 +228,78 @@ public partial class GestionIntegrantesViewModel : ObservableObject
         FechaNacimiento = new DateTime(2000, 1, 1);
         IndicePerfil = 0;
         IndiceCategoria = 0;
+        Foto = null;
         MensajeError = string.Empty;
+    }
+
+    // ---------------- Foto ----------------
+
+    [RelayCommand]
+    private async Task ElegirFotoAsync()
+    {
+        MensajeError = string.Empty;
+        try
+        {
+            AsignarFoto(await SelectorFoto.ElegirAsync(LadoMaximoFoto, CalidadFoto));
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Integrantes] {ex}");
+            RegistrarError(ex);
+            MensajeError = $"No se ha podido cargar la foto ({ex.Message})";
+        }
+    }
+
+    [RelayCommand]
+    private async Task HacerFotoAsync()
+    {
+        if (!PuedeHacerFoto) return;
+
+        MensajeError = string.Empty;
+        try
+        {
+            AsignarFoto(await SelectorFoto.HacerFotoAsync(LadoMaximoFoto, CalidadFoto));
+        }
+        catch (PermissionException)
+        {
+            MensajeError = "La aplicación no tiene permiso para usar la cámara. Concédelo en los ajustes del dispositivo.";
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Integrantes] {ex}");
+            MensajeError = $"No se ha podido hacer la foto ({ex.GetType().Name}: {ex.Message})";
+        }
+    }
+
+    [RelayCommand]
+    private void QuitarFoto() => Foto = null;
+
+    // null = el usuario canceló: se deja la foto que hubiera
+    // Deja el detalle completo (con la pila) en %TEMP%\FederacionTiroOlimpico-errores.log
+    private static void RegistrarError(Exception ex)
+    {
+        try
+        {
+            File.AppendAllText(Path.Combine(Path.GetTempPath(), "FederacionTiroOlimpico-errores.log"),
+                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {ex}{Environment.NewLine}{Environment.NewLine}");
+        }
+        catch
+        {
+            // El registro nunca debe romper la pantalla
+        }
+    }
+
+    private void AsignarFoto(byte[]? bytes)
+    {
+        if (bytes is null) return;
+
+        if (bytes.Length > TamanoMaximoFoto)
+        {
+            MensajeError = "La foto es demasiado grande (máximo 2 MB). Elige otra.";
+            return;
+        }
+
+        Foto = bytes;
     }
 
     private async Task EditarAsync(IntegranteFila fila)
@@ -231,6 +327,7 @@ public partial class GestionIntegrantesViewModel : ObservableObject
             Usuario = datos.Usuario;
             IndicePerfil = Array.IndexOf(PerfilesDisponibles, datos.Perfil);
             IndiceCategoria = Array.IndexOf(CategoriasDisponibles, datos.Categoria);
+            Foto = datos.Foto;
 
             IdEdicion = fila.Id;
             EnFormulario = true;
@@ -314,7 +411,8 @@ public partial class GestionIntegrantesViewModel : ObservableObject
             PerfilesDisponibles[IndicePerfil],
             FechaNacimiento.Date,
             Vacio(Direccion), Vacio(Telefono), Vacio(email),
-            CategoriasDisponibles[IndiceCategoria]);
+            CategoriasDisponibles[IndiceCategoria],
+            TieneFoto ? Foto : null);
 
         try
         {
@@ -330,6 +428,10 @@ public partial class GestionIntegrantesViewModel : ObservableObject
                 MensajeError = resultado.Mensaje;
                 return;
             }
+
+            // Si el Director se ha cambiado su propia foto, que se vea ya en «Información personal»
+            if (IdEdicion is { } editado && _authState.IntegranteActual is { } actual && actual.Id == editado)
+                actual.Foto = datos.Foto;
 
             EnFormulario = false;
             LimpiarFormulario();

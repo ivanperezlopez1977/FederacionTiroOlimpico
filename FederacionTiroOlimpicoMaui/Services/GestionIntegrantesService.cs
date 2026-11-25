@@ -50,7 +50,7 @@ public class GestionIntegrantesService : IGestionIntegrantesService
             return lista
                 .Select(i => new IntegranteResumen(
                     i.Id, i.Nombre, i.Apellidos, i.Usuario, i.PerfilUsuario,
-                    i.Deportista?.Categoria, i.FechaBaja))
+                    i.Deportista?.Categoria, i.FechaBaja, i.Foto))
                 .ToList();
         }
         finally
@@ -76,7 +76,8 @@ public class GestionIntegrantesService : IGestionIntegrantesService
             return new DatosIntegrante(
                 i.Nombre, i.Apellidos, i.Usuario, i.PerfilUsuario, i.FechaNacimiento,
                 i.Direccion, i.Telefono, i.Email,
-                i.Deportista?.Categoria ?? Deportista.CategoriaDeportiva.Junior);
+                i.Deportista?.Categoria ?? Deportista.CategoriaDeportiva.Junior,
+                i.Foto);
         }
         finally
         {
@@ -106,6 +107,7 @@ public class GestionIntegrantesService : IGestionIntegrantesService
                 Direccion = datos.Direccion,
                 Telefono = datos.Telefono,
                 Email = datos.Email,
+                Foto = datos.Foto,
                 FechaAlta = DateTime.Today
             };
             integrante.EstablecerPassword(password);   // guarda el hash BCrypt, nunca la contraseña
@@ -169,6 +171,7 @@ public class GestionIntegrantesService : IGestionIntegrantesService
             integrante.Direccion = datos.Direccion;
             integrante.Telefono = datos.Telefono;
             integrante.Email = datos.Email;
+            integrante.Foto = datos.Foto;
 
             if (!string.IsNullOrEmpty(nuevaPassword))
                 integrante.EstablecerPassword(nuevaPassword);

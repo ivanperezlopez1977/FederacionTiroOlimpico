@@ -12,7 +12,8 @@ public record DatosIntegrante(
     string? Direccion,
     string? Telefono,
     string? Email,
-    Deportista.CategoriaDeportiva Categoria);
+    Deportista.CategoriaDeportiva Categoria,
+    byte[]? Foto = null);
 
 // Una fila del listado
 public record IntegranteResumen(
@@ -22,7 +23,8 @@ public record IntegranteResumen(
     string Usuario,
     Integrante.Perfil Perfil,
     Deportista.CategoriaDeportiva? Categoria,
-    DateTime? FechaBaja);
+    DateTime? FechaBaja,
+    byte[]? Foto);
 
 public record ResultadoIntegrante(bool Correcto, string Mensaje);
 
