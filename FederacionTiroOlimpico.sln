@@ -29,6 +29,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoFake"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MemoriaProyecto", "MemoriaProyecto", "{26B3D9D6-2519-4708-8279-F0D353896CED}"
 	ProjectSection(SolutionItems) = preProject
+		Guia_Rapida_Instalacion_FederacionTiroOlimpico.odt = Guia_Rapida_Instalacion_FederacionTiroOlimpico.odt
 		Memoria_Proyecto.docx = Memoria_Proyecto.docx
 		Presentacion.odp = Presentacion.odp
 		proyecto_tiro_olimpico_memoria.odt = proyecto_tiro_olimpico_memoria.odt
@@ -91,6 +92,7 @@ Global
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Debug|x86.Build.0 = Debug|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Release|Any CPU.Deploy.0 = Release|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Release|x64.ActiveCfg = Release|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Release|x64.Build.0 = Release|Any CPU
 		{08469D78-D669-49C5-AA0C-63C37DD76DC2}.Release|x86.ActiveCfg = Release|Any CPU
