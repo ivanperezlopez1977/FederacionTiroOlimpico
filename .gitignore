@@ -368,3 +368,4 @@ appsettings.Local.json
 appsettings.Admin.json
 /Filemon.png
 *.bak
+*.odt
