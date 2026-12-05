@@ -367,3 +367,4 @@ FodyWeavers.xsd
 appsettings.Local.json
 appsettings.Admin.json
 /Filemon.png
+*.bak
