@@ -1,4 +1,4 @@
--- Ejecutar como administrador de MySQL. Sustituye los dos marcadores y NO guardes aquí las contraseñas.
+-- Ejecutar como administrador de MySQL.
 
 -- 1. Usuario de la aplicación: solo datos, sin permisos sobre el esquema
 CREATE USER IF NOT EXISTS 'federacion_app'@'%' IDENTIFIED BY '<PASSWORD_APP>';
