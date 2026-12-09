@@ -5,6 +5,6 @@ CREATE USER IF NOT EXISTS 'federacion_app'@'%' IDENTIFIED BY '<PASSWORD_APP>';
 ALTER USER 'federacion_app'@'%' IDENTIFIED BY '<PASSWORD_APP>';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `FederacionTiroOlimpicoDB`.* TO 'federacion_app'@'%';
 
--- 2. La contraseña anterior de root está en el historial de Git: hay que cambiarla
+-- 2. 
 ALTER USER IF EXISTS 'root'@'localhost' IDENTIFIED BY '<PASSWORD_ROOT>';
 ALTER USER IF EXISTS 'root'@'%' IDENTIFIED BY '<PASSWORD_ROOT>';
