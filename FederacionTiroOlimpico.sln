@@ -29,10 +29,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoFake"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MemoriaProyecto", "MemoriaProyecto", "{26B3D9D6-2519-4708-8279-F0D353896CED}"
 	ProjectSection(SolutionItems) = preProject
-		Guia_Instalacion_FederacionTiroOlimpico.odt = Guia_Instalacion_FederacionTiroOlimpico.odt
-		Manual de usuario.odt = Manual de usuario.odt
-		Presentacion.odp = Presentacion.odp
-		proyecto_tiro_olimpico_memoria.odt = proyecto_tiro_olimpico_memoria.odt
+		Documentos\Guia_Instalacion_FederacionTiroOlimpico.odt = Documentos\Guia_Instalacion_FederacionTiroOlimpico.odt
+		Documentos\Manual de usuario.odt = Documentos\Manual de usuario.odt
+		Documentos\Presentacion.odp = Documentos\Presentacion.odp
+		Documentos\proyecto_tiro_olimpico_memoria.odt = Documentos\proyecto_tiro_olimpico_memoria.odt
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FederacionTiroOlimpicoTests", "FederacionTiroOlimpicoTests\FederacionTiroOlimpicoTests.csproj", "{85BCC642-F9FE-4C29-9202-C179D722B81D}"
