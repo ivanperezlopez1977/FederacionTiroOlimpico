@@ -260,9 +260,12 @@ public partial class GestionIntegrantesViewModel : ObservableObject
         {
             AsignarFoto(await SelectorFoto.HacerFotoAsync(LadoMaximoFoto, CalidadFoto));
         }
-        catch (PermissionException)
+        catch (PermissionException ex)
         {
-            MensajeError = "La aplicación no tiene permiso para usar la cámara. Concédelo en los ajustes del dispositivo.";
+            // El mensaje indica qué permiso falta (puede ser el de almacenamiento, no el de la cámara)
+            System.Diagnostics.Debug.WriteLine($"[Integrantes] {ex}");
+            RegistrarError(ex);
+            MensajeError = $"La aplicación no tiene los permisos necesarios para hacer la foto. Concédelos en los ajustes del dispositivo. ({ex.Message})";
         }
         catch (Exception ex)
         {

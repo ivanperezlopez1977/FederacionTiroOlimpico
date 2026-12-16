@@ -6,6 +6,10 @@
 
 	<!-- Foto de los integrantes con la cámara (MediaPicker.CapturePhotoAsync) -->
 	<uses-permission android:name="android.permission.CAMERA" />
+	<!-- En Android 12 o inferior, MediaPicker.CapturePhotoAsync también exige el permiso de almacenamiento
+	     (guarda la foto en un archivo); si no se declara, lanza PermissionException aunque la cámara esté concedida -->
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 	<uses-feature android:name="android.hardware.camera" android:required="false" />
 	<queries>
 		<intent>
