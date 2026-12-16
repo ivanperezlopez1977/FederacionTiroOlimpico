@@ -28,3 +28,8 @@ ORDER BY i.Usuario;
 
 select i.Nombre, i.Usuario, i.Password 
 from FederacionTiroOlimpicoDB.Integrantes i where i.fechabaja is NULL;
+
+
+USB:
+adb kill-server
+adb reverse tcp:3306 tcp:3306
